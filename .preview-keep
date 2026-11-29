@@ -1,24 +1,5 @@
-# Paths each preview page's publish script must leave alone.
+# Paths the Men's Health preview rebuild must leave alone.
 # "owner: path". Written by each page's own preview script.
-wellness-iv: services/wellness-iv
-wellness-iv: assets/main-Cm1CXrz3.css
-wellness-iv: assets/optimal_icon_logo-CoqayELe.png
-wellness-iv: assets/revicons-CBqxZnew.ttf
-wellness-iv: assets/revicons-DbTteTvA.woff
-wellness-iv: assets/revicons-BNIKeAUC.eot
-wellness-iv: assets/optimal_logo-leKMCton.png
-wellness-iv: assets/modulepreload-polyfill-B5Qt9EMX.js
-wellness-iv: assets/main-DR1OdXOp.js
-wellness-iv: images/cycle-hormone
-wellness-iv: images/google-reviews
-wellness-iv: images/hbot
-wellness-iv: images/home
-wellness-iv: images/iron
-wellness-iv: images/longevity-protocol
-wellness-iv: images/menopause
-wellness-iv: images/ongoing-care
-wellness-iv: images/services
-wellness-iv: images/wellness-iv
 mens-health: services/mens-health
 mens-health: images/mens-health
 mens-health: assets/cuff-BF_qJsG6.js
@@ -34,3 +15,22 @@ mens-health: assets/revicons-DbTteTvA.woff
 mens-health: assets/rx-CCvpXWDw.js
 mens-health: assets/stage-BJsiU9Yo.js
 mens-health: assets/vials-C4J5Iiu4.js
+wellness-iv: services/wellness-iv
+wellness-iv: assets/main-siBoEk84.css
+wellness-iv: assets/main-CDPF_2PC.js
+wellness-iv: assets/optimal_icon_logo-CoqayELe.png
+wellness-iv: assets/revicons-CBqxZnew.ttf
+wellness-iv: assets/revicons-DbTteTvA.woff
+wellness-iv: assets/revicons-BNIKeAUC.eot
+wellness-iv: assets/optimal_logo-leKMCton.png
+wellness-iv: assets/modulepreload-polyfill-B5Qt9EMX.js
+wellness-iv: images/cycle-hormone
+wellness-iv: images/google-reviews
+wellness-iv: images/hbot
+wellness-iv: images/home
+wellness-iv: images/iron
+wellness-iv: images/longevity-protocol
+wellness-iv: images/menopause
+wellness-iv: images/ongoing-care
+wellness-iv: images/services
+wellness-iv: images/wellness-iv
