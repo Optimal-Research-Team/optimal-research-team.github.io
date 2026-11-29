@@ -1,0 +1,21 @@
+# Paths the Men's Health preview rebuild must leave alone.
+# "owner: path". Written by each page's own preview script.
+wellness-iv: services/wellness-iv
+wellness-iv: assets/optimal_icon_logo-CoqayELe.png
+wellness-iv: assets/revicons-CBqxZnew.ttf
+wellness-iv: assets/revicons-DbTteTvA.woff
+wellness-iv: assets/revicons-BNIKeAUC.eot
+wellness-iv: assets/optimal_logo-leKMCton.png
+wellness-iv: assets/modulepreload-polyfill-B5Qt9EMX.js
+wellness-iv: assets/main-DlYLTKLe.js
+wellness-iv: assets/main-X9bkmjgV.css
+wellness-iv: images/cycle-hormone
+wellness-iv: images/google-reviews
+wellness-iv: images/hbot
+wellness-iv: images/home
+wellness-iv: images/iron
+wellness-iv: images/longevity-protocol
+wellness-iv: images/menopause
+wellness-iv: images/ongoing-care
+wellness-iv: images/services
+wellness-iv: images/wellness-iv
