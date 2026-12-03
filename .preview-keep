@@ -1,4 +1,4 @@
-# Paths the Men's Health preview rebuild must leave alone.
+# Paths each preview page's publish script must leave alone.
 # "owner: path". Written by each page's own preview script.
 wellness-iv: services/wellness-iv
 wellness-iv: assets/main-C2Gs3nx0.js
@@ -19,21 +19,6 @@ wellness-iv: images/menopause
 wellness-iv: images/ongoing-care
 wellness-iv: images/services
 wellness-iv: images/wellness-iv
-mens-health: services/mens-health
-mens-health: images/mens-health
-mens-health: assets/cuff-BF_qJsG6.js
-mens-health: assets/main-DOWJ65vh.css
-mens-health: assets/main-QafxPwxv.js
-mens-health: assets/modulepreload-polyfill-B5Qt9EMX.js
-mens-health: assets/optimal_icon_logo-CoqayELe.png
-mens-health: assets/optimal_logo-leKMCton.png
-mens-health: assets/phone-KwHqHyxb.js
-mens-health: assets/revicons-BNIKeAUC.eot
-mens-health: assets/revicons-CBqxZnew.ttf
-mens-health: assets/revicons-DbTteTvA.woff
-mens-health: assets/rx-CCvpXWDw.js
-mens-health: assets/stage-BJsiU9Yo.js
-mens-health: assets/vials-C4J5Iiu4.js
 membership: membership
 membership: assets/main-oJtsIPUm.css
 membership: assets/optimal_icon_logo-CoqayELe.png
@@ -53,3 +38,18 @@ membership: images/membership
 membership: images/menopause
 membership: images/ongoing-care
 membership: images/services
+mens-health: services/mens-health
+mens-health: images/mens-health
+mens-health: assets/cuff-BF_qJsG6.js
+mens-health: assets/main-DOWJ65vh.css
+mens-health: assets/main-NiObS7sG.js
+mens-health: assets/modulepreload-polyfill-B5Qt9EMX.js
+mens-health: assets/optimal_icon_logo-CoqayELe.png
+mens-health: assets/optimal_logo-leKMCton.png
+mens-health: assets/phone-KwHqHyxb.js
+mens-health: assets/revicons-BNIKeAUC.eot
+mens-health: assets/revicons-CBqxZnew.ttf
+mens-health: assets/revicons-DbTteTvA.woff
+mens-health: assets/rx-CCvpXWDw.js
+mens-health: assets/stage-BJsiU9Yo.js
+mens-health: assets/vials-C4J5Iiu4.js
