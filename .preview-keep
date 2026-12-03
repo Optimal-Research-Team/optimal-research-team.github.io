@@ -1,4 +1,4 @@
-# Paths each preview page's publish script must leave alone.
+# Paths the Men's Health preview rebuild must leave alone.
 # "owner: path". Written by each page's own preview script.
 wellness-iv: services/wellness-iv
 wellness-iv: assets/main-C2Gs3nx0.js
@@ -19,25 +19,6 @@ wellness-iv: images/menopause
 wellness-iv: images/ongoing-care
 wellness-iv: images/services
 wellness-iv: images/wellness-iv
-membership: membership
-membership: assets/main-oJtsIPUm.css
-membership: assets/optimal_icon_logo-CoqayELe.png
-membership: assets/revicons-CBqxZnew.ttf
-membership: assets/revicons-DbTteTvA.woff
-membership: assets/revicons-BNIKeAUC.eot
-membership: assets/optimal_logo-leKMCton.png
-membership: assets/modulepreload-polyfill-B5Qt9EMX.js
-membership: assets/main-BFWMGH55.js
-membership: images/cycle-hormone
-membership: images/google-reviews
-membership: images/hbot
-membership: images/home
-membership: images/iron
-membership: images/longevity-protocol
-membership: images/membership
-membership: images/menopause
-membership: images/ongoing-care
-membership: images/services
 mens-health: services/mens-health
 mens-health: images/mens-health
 mens-health: assets/cuff-BF_qJsG6.js
@@ -53,3 +34,22 @@ mens-health: assets/revicons-DbTteTvA.woff
 mens-health: assets/rx-CCvpXWDw.js
 mens-health: assets/stage-BJsiU9Yo.js
 mens-health: assets/vials-C4J5Iiu4.js
+membership: membership
+membership: assets/optimal_icon_logo-CoqayELe.png
+membership: assets/main-CDpPzFY0.css
+membership: assets/revicons-CBqxZnew.ttf
+membership: assets/revicons-DbTteTvA.woff
+membership: assets/main-CgTdNIrG.js
+membership: assets/revicons-BNIKeAUC.eot
+membership: assets/optimal_logo-leKMCton.png
+membership: assets/modulepreload-polyfill-B5Qt9EMX.js
+membership: images/cycle-hormone
+membership: images/google-reviews
+membership: images/hbot
+membership: images/home
+membership: images/iron
+membership: images/longevity-protocol
+membership: images/membership
+membership: images/menopause
+membership: images/ongoing-care
+membership: images/services
