@@ -41,9 +41,9 @@
     
     <noscript></noscript>
     <!-- End Facebook Pixel Code -->
-    <script type="module" crossorigin src="/assets/main-CJfMVDkj.js"></script>
+    <script type="module" crossorigin src="/assets/main-C9-cVw75.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="stylesheet" crossorigin href="/assets/main-DZChcKw4.css">
+    <link rel="stylesheet" crossorigin href="/assets/main-D9evWQZG.css">
       <link data-prerender-head rel="canonical" href="https://www.beoptimal.ca/services/hyperbaric-oxygen-therapy">
     <meta data-prerender-head property="og:title" content="Hyperbaric Oxygen Therapy - Optimal Health">
     <meta data-prerender-head property="og:description" content="Explore physician-supervised hyperbaric oxygen therapy through Optimal. Learn about the protocol, published research, and screening, then book an info call.">
@@ -1096,10 +1096,9 @@
 .hb-areas {
   margin-top: clamp(32px, 4vw, 56px);
 }
-/* Four sheets of coloured paper, as on the wellness IV page: a real thing lies on
-   each, and the drawing round it is printed on the paper. The words stand on the
-   empty part. Their foot padding is the height of the thing, so the two can't meet,
-   and the picture fades into the card's own colour above it. */
+/* Four pictures in the manner of a fluorescence microscope. Picture and card are the
+   same black, so the words can stand on the empty part. Their foot padding is the
+   height of what is shown, so the two can't meet. */
 .hb-area-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1109,20 +1108,8 @@
   display: grid;
   overflow: hidden;
   border-radius: 18px;
-  background: var(--paper);
+  background: #06070a;
   color: var(--cream);
-}
-.hb-area[data-paper='telomeres'] {
-  --paper: #4e6b78;
-}
-.hb-area[data-paper='collagen'] {
-  --paper: #ae5a39;
-}
-.hb-area[data-paper='brain'] {
-  --paper: #3f5537;
-}
-.hb-area[data-paper='mitochondria'] {
-  --paper: #8b4e55;
 }
 .hb-area > * {
   grid-area: 1 / 1;
@@ -1132,8 +1119,8 @@
   align-self: end;
   width: 100%;
   height: auto;
-  -webkit-mask-image: linear-gradient(transparent, #000 16%);
-  mask-image: linear-gradient(transparent, #000 16%);
+  -webkit-mask-image: linear-gradient(transparent 17%, #000 42%);
+  mask-image: linear-gradient(transparent 17%, #000 42%);
 }
 .hb-area-words {
   z-index: 1;
@@ -1829,13 +1816,13 @@
     </div>
     <div class="hb-wrap hb-areas">
       <div class="hb-area-row">
-        <article class="hb-area" id="area-cells" data-paper="telomeres">
+        <article class="hb-area" id="area-cells">
           <img
-            src="/images/hbot/paper-telomeres-1024.webp"
+            src="/images/hbot/micro-telomeres-1024.webp"
             srcset="
-              /images/hbot/paper-telomeres-560.webp   560w,
-              /images/hbot/paper-telomeres-720.webp   720w,
-              /images/hbot/paper-telomeres-1024.webp 1024w
+              /images/hbot/micro-telomeres-560.webp   560w,
+              /images/hbot/micro-telomeres-720.webp   720w,
+              /images/hbot/micro-telomeres-1024.webp 1024w
             "
             sizes="(min-width: 900px) 22vw, 44vw"
             width="1024"
@@ -1849,13 +1836,13 @@
             <p>In the blood of 35 healthy adults, 64 and older.</p>
           </div>
         </article>
-        <article class="hb-area" id="area-tissue" data-paper="collagen">
+        <article class="hb-area" id="area-tissue">
           <img
-            src="/images/hbot/paper-collagen-1024.webp"
+            src="/images/hbot/micro-collagen-1024.webp"
             srcset="
-              /images/hbot/paper-collagen-560.webp   560w,
-              /images/hbot/paper-collagen-720.webp   720w,
-              /images/hbot/paper-collagen-1024.webp 1024w
+              /images/hbot/micro-collagen-560.webp   560w,
+              /images/hbot/micro-collagen-720.webp   720w,
+              /images/hbot/micro-collagen-1024.webp 1024w
             "
             sizes="(min-width: 900px) 22vw, 44vw"
             width="1024"
@@ -1869,13 +1856,13 @@
             <p>In skin samples from 13 healthy men.</p>
           </div>
         </article>
-        <article class="hb-area" id="area-brain" data-paper="brain">
+        <article class="hb-area" id="area-brain">
           <img
-            src="/images/hbot/paper-brain-1024.webp"
+            src="/images/hbot/micro-neurons-1024.webp"
             srcset="
-              /images/hbot/paper-brain-560.webp   560w,
-              /images/hbot/paper-brain-720.webp   720w,
-              /images/hbot/paper-brain-1024.webp 1024w
+              /images/hbot/micro-neurons-560.webp   560w,
+              /images/hbot/micro-neurons-720.webp   720w,
+              /images/hbot/micro-neurons-1024.webp 1024w
             "
             sizes="(min-width: 900px) 22vw, 44vw"
             width="1024"
@@ -1889,13 +1876,13 @@
             <p>On some tests, in a trial of 63 healthy adults.</p>
           </div>
         </article>
-        <article class="hb-area" id="area-cellpower" data-paper="mitochondria">
+        <article class="hb-area" id="area-cellpower">
           <img
-            src="/images/hbot/paper-mitochondria-1024.webp"
+            src="/images/hbot/micro-mitochondria-1024.webp"
             srcset="
-              /images/hbot/paper-mitochondria-560.webp   560w,
-              /images/hbot/paper-mitochondria-720.webp   720w,
-              /images/hbot/paper-mitochondria-1024.webp 1024w
+              /images/hbot/micro-mitochondria-560.webp   560w,
+              /images/hbot/micro-mitochondria-720.webp   720w,
+              /images/hbot/micro-mitochondria-1024.webp 1024w
             "
             sizes="(min-width: 900px) 22vw, 44vw"
             width="1024"
@@ -2330,8 +2317,9 @@
         <p>
           The photographs of the chamber room and the Optimal front desk are
           real, with light and colour adjusted. Every other picture is an
-          illustration: the people at rest, the mountain, the lake, the blood,
-          the brain and the cells. The chamber you scroll through is a 3-D
+          illustration: the people at rest, the mountain, the lake and the
+          blood. The four microscope-style pictures are illustrations too, not
+          images from the studies. The chamber you scroll through is a 3-D
           model, and its lakeside setting is imagined. Sessions take place
           indoors, at our partner clinic. The oxygen line is schematic, and
           exact parameters are decided with the physician.
