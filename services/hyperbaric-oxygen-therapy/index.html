@@ -41,9 +41,9 @@
     
     <noscript></noscript>
     <!-- End Facebook Pixel Code -->
-    <script type="module" crossorigin src="/assets/main-DHbh9iqK.js"></script>
+    <script type="module" crossorigin src="/assets/main-k_VgrHww.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="stylesheet" crossorigin href="/assets/main-CoNiyCWb.css">
+    <link rel="stylesheet" crossorigin href="/assets/main-D3_toF5R.css">
       <link data-prerender-head rel="canonical" href="https://www.beoptimal.ca/services/hyperbaric-oxygen-therapy">
     <meta data-prerender-head property="og:title" content="Hyperbaric Oxygen Therapy - Optimal Health">
     <meta data-prerender-head property="og:description" content="Explore physician-supervised hyperbaric oxygen therapy through Optimal. Learn about the protocol, published research, and screening, then book an info call.">
@@ -81,6 +81,8 @@
   --go-hover: #1c3118;
   --go-pressed: #14240f;
   --cream: #fffcf7;
+  /* the wall behind the man in the first picture */
+  --wall: #c0ccb8;
   --white: #fff;
   --mustard: #d27818;
   --idle: #a3aaa1;
@@ -185,6 +187,12 @@
     gap: 64px;
     align-items: end;
   }
+  .hb-head--top {
+    align-items: start;
+  }
+  .hb-head--top > div {
+    padding-top: 10px;
+  }
 }
 
 /* ---------- The button, the ring, a link (design system) ---------- */
@@ -262,6 +270,31 @@
     border-width: 2px;
   }
 }
+/* In the first screen the ring is drawn as you arrive. Then it takes three
+   slow breaths, at the pace of someone at rest, and stays still. */
+@property --drawn {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 360deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hb-hero-copy .oh-ring::after {
+    mask: conic-gradient(from 200deg, #000 var(--drawn), transparent 0);
+    animation:
+      hb-draw 1300ms 500ms cubic-bezier(0.6, 0, 0.2, 1) both,
+      hb-breath 5400ms 2000ms ease-in-out 3;
+  }
+}
+@keyframes hb-draw {
+  from {
+    --drawn: 0deg;
+  }
+}
+@keyframes hb-breath {
+  50% {
+    transform: rotate(-4deg) scale(1.045, 1.075);
+  }
+}
 .hbot-page .oh-link,
 .hbot-page .hb-sources a {
   color: var(--go);
@@ -279,7 +312,8 @@
   display: inline-block;
   width: 0.95em;
   height: 0.95em;
-  margin-left: 0.4em;
+  /* takes no room of its own, so it never drops to a line by itself */
+  margin: 0 -1.35em 0 0.4em;
   vertical-align: -0.12em;
   background: currentColor;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E")
@@ -313,24 +347,14 @@
   height: 100%;
   object-fit: cover;
 }
-.hbot-page .oh-btn--light {
-  background: var(--cream);
+.hbot-page .oh-btn--clear {
+  background: rgb(255 252 247 / 82%);
   color: var(--ink);
 }
-.hbot-page .oh-btn--clear {
-  background: rgb(255 252 247 / 8%);
-  color: var(--cream);
-  box-shadow: inset 0 0 0 1.5px rgb(255 252 247 / 60%);
-}
-.hbot-page .oh-btn--light:active,
 .hbot-page .oh-btn--clear:active {
   background: #e9e6dd;
-  color: var(--ink);
 }
 @media (hover: hover) {
-  .hbot-page .oh-btn--light:hover {
-    background: var(--white);
-  }
   .hbot-page .oh-btn--clear:hover {
     background: var(--cream);
     color: var(--ink);
@@ -343,8 +367,7 @@
   position: relative;
   display: grid;
   overflow: hidden;
-  background: #111b10;
-  color: var(--cream);
+  background: var(--wall);
 }
 .hb-hero-photo {
   position: absolute;
@@ -368,23 +391,16 @@
   justify-items: start;
 }
 .hbot-page .hb-hero-copy h1 {
-  font-size: clamp(64px, 18.6vw, 92px);
+  font-size: clamp(56px, 18.2vw, 92px);
   line-height: 0.92;
   letter-spacing: -0.045em;
-}
-.hb-hero-copy h1 .hb-label {
-  margin-bottom: 14px;
 }
 .hb-hero-copy .hb-lead {
   max-width: 25ch;
   margin-top: 18px;
-  color: rgb(255 252 247 / 88%);
 }
 .hb-hero-copy .oh-actions {
   margin-top: 24px;
-}
-.hb-hero-copy .oh-ring::after {
-  border-color: rgb(255 252 247 / 82%);
 }
 @media (max-width: 899px) {
   .hb-hero-stage {
@@ -392,7 +408,7 @@
     align-items: end;
     padding-bottom: 28px;
   }
-  /* the picture fills the top; the words stand on the dark below it */
+  /* the picture fills the top; the words stand on the wall below it */
   .hb-hero-photo {
     bottom: auto;
     height: 64%;
@@ -403,12 +419,12 @@
   .hb-hero-photo::after {
     content: '';
     position: absolute;
-    inset: 34% 0 -1px;
+    inset: 46% 0 -1px;
     background: linear-gradient(
-      rgb(17 27 16 / 0%),
-      rgb(17 27 16 / 34%) 30%,
-      rgb(17 27 16 / 74%) 60%,
-      #111b10 96%
+      rgb(192 204 184 / 0%),
+      rgb(192 204 184 / 34%) 34%,
+      rgb(192 204 184 / 84%) 66%,
+      var(--wall) 95%
     );
   }
   /* one thing to do on a phone; the evidence is a short scroll away */
@@ -435,16 +451,16 @@
     padding-bottom: clamp(44px, 6.4vh, 76px);
   }
   .hb-hero-photo img {
-    object-position: 74% 40%;
+    /* his face keeps its place near the right edge, so the wall leaves the
+       words as much room as the screen allows (0.844 and 2.39 are where his
+       face ends and the picture's shape) */
+    object-position: min(0px, 94vw - 0.844 * 2.39 * var(--hero)) 40%;
   }
   .hbot-page .hb-hero-copy h1 {
-    max-width: 4.6em;
-    /* three lines, in what is left under the menu and over the button */
-    font-size: clamp(66px, min(8.6vw, (var(--hero) - 424px) / 2.76), 148px);
-  }
-  .hb-hero-copy h1 .hb-label {
-    margin-bottom: clamp(14px, 2.8svh, 26px);
-    font-size: 18px;
+    max-width: 5em;
+    /* three lines, in what is left under the menu and over the button, and
+       never over the chamber */
+    font-size: clamp(60px, min(7.4vw, (var(--hero) - 440px) / 2.76), 128px);
   }
   .hb-hero-copy .hb-lead {
     margin-top: clamp(18px, 2.8svh, 26px);
@@ -512,45 +528,40 @@
 .hb-pin {
   padding-inline: var(--inset);
 }
+/* The picture fills the stage; the words and the pressure line lie over it. */
 .hb-stage {
   position: relative;
   display: grid;
   gap: 24px;
   overflow: hidden;
+  isolation: isolate;
   max-width: calc(1456px - 2 * var(--inset));
   margin-inline: auto;
-  padding: 40px var(--pad) 32px;
+  padding: 0 var(--pad) 32px;
   border-radius: var(--round);
-  background: linear-gradient(rgb(231 236 225 / 0%) 58%, #dfe6d8 82%),
-    radial-gradient(90% 78% at 62% 30%, #dde5d6 0, #c9d4c1 48%, #b4c3ab 100%);
+  background: var(--white);
 }
-.hb-stage > :is(h2, .hb-words, .hb-line) {
-  position: relative;
-  z-index: 2;
-}
-/* Without the script: the first still, then the four steps as a list. */
+/* Without the script: the open chamber, then the four steps as a list. */
 .hb-chamber {
   position: relative;
-  z-index: 1;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 1;
+  margin-inline: calc(var(--pad) * -1);
+  overflow: hidden;
   pointer-events: none;
 }
-.hb-chamber img {
+.hb-chamber :is(img, canvas) {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: 80% 40%;
 }
 .hb-chamber .hb-later {
   display: none;
 }
-.hb-stage canvas {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  width: 100%;
-  height: 100%;
+.hb-chamber canvas {
+  z-index: 1;
   opacity: 0;
   transition: opacity 420ms ease;
 }
@@ -564,6 +575,7 @@
 .hb-words h3 + p {
   margin-top: 10px;
   max-width: 44ch;
+  text-wrap: pretty;
 }
 .hb-line {
   display: none;
@@ -572,6 +584,9 @@
 /* With it: one scene. */
 .hb-run.is-live .hb-line {
   display: block;
+}
+.hb-run.is-live .hb-stage > h2 {
+  color: var(--cream);
 }
 .hb-run.is-live .hb-words > div {
   grid-area: 1 / 1;
@@ -599,11 +614,6 @@
 .hb-run.is-live .hb-chamber img.is-on {
   opacity: 1;
 }
-/* the still steps back once the object has faded in over it */
-.hb-run.is-live .hb-stage.is-drawn .hb-chamber img {
-  opacity: 0;
-  transition: opacity 240ms 420ms ease;
-}
 
 /* The pressure line. Its shape is SESSION in components/hbot/session.ts. */
 .hb-line {
@@ -612,8 +622,7 @@
 
   padding: 22px 22px 10px;
   border-radius: 18px;
-  background: rgb(255 252 247 / 86%);
-  backdrop-filter: blur(18px);
+  background: var(--white);
 }
 .hb-plot {
   position: relative;
@@ -649,19 +658,30 @@
 .hb-done .hb-o2 {
   stroke: var(--go);
 }
+/* As big as the plot it moves over, so it can be moved by its own size and
+   nothing is laid out again while it goes. The dot is its bottom right corner:
+   the rest hangs off the top left, where it can't make the page wider. */
 .hb-dot,
 .hb-swing-dot {
   position: absolute;
-  left: calc(var(--x) * 100%);
+  inset: -100% 100% 100% -100%;
+  pointer-events: none;
+  transform: translate(
+    calc(var(--x) * 100%),
+    calc((90 - 76 * var(--y)) / 104 * 100%)
+  );
+}
+.hb-dot::before,
+.hb-swing-dot::before {
+  content: '';
+  position: absolute;
+  right: -8px;
+  bottom: -8px;
   width: 16px;
   height: 16px;
-  margin: -8px 0 0 -8px;
   border-radius: 50%;
   background: var(--go);
   box-shadow: 0 0 0 4px var(--white);
-}
-.hb-dot {
-  top: calc((90 - 76 * var(--y)) / 104 * 100%);
 }
 .hb-steps {
   display: grid;
@@ -706,48 +726,80 @@
   height: 100%;
 }
 @media (max-width: 1023px) {
+  /* the heading over the trees, the chamber, then a sheet with the words */
   .hb-stage > h2 {
-    font-size: clamp(30px, 8.4vw, 48px);
+    grid-area: 1 / 1;
+    z-index: 2;
+    align-self: start;
+    padding-top: 30px;
+    font-size: clamp(32px, 9vw, 52px);
   }
-  .hb-run.is-live .hb-chamber {
-    margin-inline: calc(var(--pad) * -1.6);
+  .hb-chamber {
+    grid-area: 1 / 1;
+  }
+  .hb-run:not(.is-live) .hb-stage > h2 {
+    grid-area: 2 / 1;
+    padding-top: 0;
+  }
+  .hb-run.is-live .hb-stage {
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    gap: 0;
+    padding-bottom: 0;
+  }
+  .hb-run.is-live .hb-chamber::after {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    inset: 0 0 auto;
+    height: 190px;
+    background: linear-gradient(rgb(12 28 16 / 62%), rgb(12 28 16 / 0%));
+  }
+  .hb-run.is-pinned .hb-chamber {
+    aspect-ratio: auto;
   }
   .hb-run.is-live .hb-words {
-    align-content: end;
-    min-height: 178px;
+    z-index: 3;
+    min-height: 166px;
+    margin: -22px calc(var(--pad) * -1) 0;
+    padding: 24px var(--pad) 0;
+    border-radius: 22px 22px 0 0;
+    background: var(--white);
   }
   .hb-run.is-live .hb-words p {
     font-size: 17px;
     line-height: 1.45;
   }
-  .hb-run.is-pinned .hb-stage {
-    grid-template-rows: auto minmax(0, 1fr) auto auto;
-    gap: 14px;
-    padding: 34px var(--pad) 14px;
-  }
-  .hb-run.is-pinned .hb-chamber {
-    aspect-ratio: auto;
-  }
   .hb-run.is-live .hb-line {
-    margin-inline: calc(var(--pad) * -1 + 14px);
-    padding: 20px 18px 4px;
+    z-index: 3;
+    margin-inline: calc(var(--pad) * -1);
+    padding: 18px var(--pad) 6px;
+    border-radius: 0;
+    background: var(--white);
   }
   .hb-run.is-live .hb-line .hb-note {
     display: none;
   }
   .hb-plot {
-    height: 44px;
+    height: 40px;
+  }
+}
+/* a phone on its side: the wide picture, no taller than the screen */
+@media (min-width: 560px) and (max-width: 1023px) and (orientation: landscape) {
+  .hb-chamber {
+    aspect-ratio: 2.5;
+  }
+  .hb-chamber :is(img, canvas) {
+    object-position: 86% 40%;
   }
 }
 /* a phone with its browser's bars showing: everything a little closer */
 @media (max-width: 1023px) and (max-height: 740px) {
-  .hb-run.is-pinned .hb-stage {
-    gap: 8px;
-    padding-top: 24px;
-    padding-bottom: 10px;
+  .hb-stage > h2 {
+    padding-top: 22px;
   }
   .hb-run.is-live .hb-words {
-    min-height: 156px;
+    min-height: 150px;
+    padding-top: 20px;
   }
   .hb-run.is-live .hb-words h3 {
     font-size: 24px;
@@ -758,15 +810,10 @@
     line-height: 1.4;
   }
   .hb-run.is-live .hb-line {
-    padding: 16px 16px 0;
+    padding: 14px var(--pad) 0;
   }
   .hb-plot {
     height: 32px;
-  }
-}
-@media (min-width: 600px) and (max-width: 1023px) {
-  .hb-run.is-live .hb-chamber {
-    margin-inline: 0;
   }
 }
 @media (max-width: 359px) {
@@ -784,12 +831,20 @@
   .hb-stage {
     grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 2.45fr);
     column-gap: 24px;
-    min-height: 720px;
     padding: 48px var(--pad) 28px;
   }
+  .hb-run.is-live .hb-stage {
+    min-height: 640px;
+    color: var(--cream);
+  }
+  /* as wide as its height allows, so the words always have the trees */
   .hb-run.is-pinned .hb-stage {
     min-height: 0;
-    padding-top: clamp(40px, 7svh, 72px);
+    max-width: clamp(1456px - 2 * var(--inset), 168svh, 2000px);
+    padding: clamp(40px, 7svh, 72px) var(--pad) clamp(14px, 1.6vw, 22px);
+  }
+  .hb-stage > :is(h2, .hb-words, .hb-line) {
+    z-index: 2;
   }
   .hb-stage > h2 {
     grid-area: 1 / 1;
@@ -805,16 +860,48 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .hb-chamber {
-    grid-area: 1 / 2 / 3 / 3;
-    width: 100%;
-    max-width: calc((100svh - 270px) * 1.5);
-    align-self: center;
-    justify-self: end;
-    margin-right: -12px;
+    grid-area: 1 / 1 / -1 / -1;
+    aspect-ratio: 2;
+    margin-block: -48px 0;
+  }
+  .hb-run:not(.is-live) .hb-stage > h2 {
+    grid-area: auto / 1 / auto / -1;
+    width: auto;
+  }
+  .hb-run:not(.is-live) .hb-stage {
+    grid-template-rows: none;
+  }
+  .hb-run:not(.is-live) .hb-chamber {
+    grid-area: auto / 1 / auto / -1;
+  }
+  .hb-run.is-live .hb-chamber {
+    position: absolute;
+    grid-area: auto;
+    inset: 0;
+    aspect-ratio: auto;
+    margin: 0;
+  }
+  .hb-chamber :is(img, canvas) {
+    object-position: 86% 40%;
+  }
+  /* the words' side of the picture, in the shade of the trees */
+  .hb-run.is-live .hb-chamber::after {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    inset: 0 48% 0 0;
+    background: linear-gradient(
+      90deg,
+      rgb(9 24 14 / 70%),
+      rgb(9 24 14 / 58%) 50%,
+      rgb(9 24 14 / 0%)
+    );
   }
   .hb-line {
     grid-column: 1 / -1;
-    padding: 26px 28px 12px;
+    margin-inline: calc(var(--pad) * -1 + clamp(14px, 1.6vw, 22px));
+    padding: 24px 28px 10px;
+    color: var(--ink);
   }
   .hb-words h3 {
     font-size: 36px;
@@ -823,7 +910,7 @@
   }
   .hb-words h3 + p {
     margin-top: 14px;
-    max-width: 32ch;
+    max-width: 25ch;
     font-size: 19px;
   }
   /* each word starts where its part of the line does */
@@ -848,6 +935,50 @@
     position: static;
     display: block;
     padding-bottom: 8px;
+  }
+}
+/* A tablet on its side is too square for words beside the chamber: they go
+   into the panel, next to the line, and the picture is left clear. */
+@media (min-width: 1024px) and (max-aspect-ratio: 3/2) {
+  .hb-run.is-live .hb-stage > h2 {
+    grid-area: 1 / 1 / auto / -1;
+    width: auto;
+  }
+  .hb-run.is-live .hb-chamber::after {
+    inset: 0 0 auto;
+    height: 230px;
+    background: linear-gradient(rgb(12 28 16 / 62%), rgb(12 28 16 / 0%));
+  }
+  .hb-run.is-live .hb-words {
+    z-index: 3;
+    grid-area: 3 / 1 / auto / -1;
+    width: 36%;
+    color: var(--ink);
+  }
+  .hb-words h3 {
+    font-size: 27px;
+    line-height: 1.1;
+  }
+  .hb-words h3 + p {
+    margin-top: 8px;
+    max-width: none;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  .hb-run.is-live .hb-line {
+    display: grid;
+    grid-area: 3 / 1 / auto / -1;
+    align-content: center;
+    min-height: 206px;
+    padding-left: 44%;
+  }
+  .hb-steps {
+    grid-template-columns: repeat(4, auto);
+    gap: 6px;
+    justify-content: space-between;
+  }
+  .hb-line .hb-note {
+    display: none;
   }
 }
 
@@ -918,14 +1049,19 @@
 }
 .hb-swing-dot {
   display: none;
-  top: calc((150 - 124 * var(--y)) / 176 * 100%);
-  pointer-events: none;
+  transform: translate(
+    calc(var(--x) * 100%),
+    calc((150 - 124 * var(--y)) / 176 * 100%)
+  );
 }
 .hb-swing.is-live .hb-swing-dot {
   display: block;
+}
+.hb-swing-dot::before {
+  right: -11px;
+  bottom: -11px;
   width: 22px;
   height: 22px;
-  margin: -11px 0 0 -11px;
 }
 /* the real slider lies over the curve; the dot above is what is seen of it */
 .hb-swing-plot input {
@@ -1058,10 +1194,13 @@
 .hb-areas {
   margin-top: clamp(32px, 4vw, 56px);
 }
-/* Four pictures side by side. The open one is wide; the others wait. */
+/* On a phone the three closed pictures are a row of tiles, and the open one
+   stands under them with its card over its foot. A tapped tile grows into the
+   open place (a view transition, where there is one). From 900px they stand
+   side by side: the open one is wide, the others wait. */
 .hb-views {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
 .hb-views[hidden] {
@@ -1069,7 +1208,7 @@
 }
 .hbot-page .hb-view {
   position: relative;
-  flex: 0 0 72px;
+  height: 112px;
   overflow: hidden;
   padding: 0;
   border: 0;
@@ -1078,36 +1217,25 @@
   color: var(--cream);
   text-align: left;
   cursor: pointer;
-  transition: flex-basis 520ms var(--out);
   -webkit-tap-highlight-color: transparent;
 }
 .hbot-page .hb-view[aria-selected='true'] {
-  flex-basis: min(92vw, 420px);
+  grid-column: 1 / -1;
+  order: 1;
+  height: min(104vw, 520px);
+  border-radius: var(--round);
   cursor: default;
 }
 .hb-view img {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: max(100%, 540px);
-  height: min(100vw, 460px);
+  width: 100%;
+  height: 100%;
   max-width: none;
   object-fit: cover;
-  transform: translate(calc(var(--fx, 50%) * -1), calc(var(--fy, 50%) * -1));
+  transform: translate(calc(var(--fx, 50%) * -1), -50%);
   transition: transform 520ms var(--out);
-}
-.hb-view--cells {
-  --fx: 47%;
-}
-.hb-view--tissue {
-  --fx: 50%;
-  --fy: 54%;
-}
-.hb-view--brain {
-  --fx: 46%;
-}
-.hb-view--cellpower {
-  --fx: 48%;
 }
 .hb-view::after {
   content: '';
@@ -1122,13 +1250,14 @@
   bottom: 0;
   left: 0;
   z-index: 1;
-  padding: 0 20px 22px;
-  font: 600 18px/1.2 var(--sans);
+  padding: 0 12px 12px;
+  font: 600 15px/1.2 var(--sans);
   letter-spacing: -0.012em;
 }
 .hb-view[aria-selected='true'] span {
+  padding: 0 22px 92px;
   font-family: var(--serif);
-  font-size: 32px;
+  font-size: 36px;
   font-weight: 400;
   letter-spacing: -0.03em;
 }
@@ -1137,14 +1266,27 @@
   outline-offset: 2px;
 }
 @media (max-width: 899px) {
-  .hb-view:not([aria-selected='true'])::after {
-    background: linear-gradient(90deg, rgb(15 26 13 / 72%), rgb(15 26 13 / 8%));
+  .hb-view[aria-selected='true']::after {
+    max-height: 260px;
   }
+}
+/* only the four pictures move while one takes another's place */
+html.hb-opening::view-transition-old(root),
+html.hb-opening::view-transition-new(root) {
+  animation: none;
+}
+html.hb-opening::view-transition-group(*) {
+  animation-duration: 460ms;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+html.hb-opening::view-transition-old(*),
+html.hb-opening::view-transition-new(*) {
+  height: 100%;
+  object-fit: cover;
 }
 @media (hover: hover) {
   .hb-view:not([aria-selected='true']):hover img {
-    transform: translate(calc(var(--fx, 50%) * -1), calc(var(--fy, 50%) * -1))
-      scale(1.05);
+    transform: translate(calc(var(--fx, 50%) * -1), -50%) scale(1.05);
   }
 }
 .hb-area-cards {
@@ -1164,7 +1306,7 @@
   display: none;
 }
 .is-tabbed .hb-area {
-  margin-top: 8px;
+  margin: -72px 14px 0;
   animation: hb-arrive 420ms var(--out);
 }
 @keyframes hb-arrive {
@@ -1196,18 +1338,51 @@
   color: var(--muted);
   text-wrap: pretty;
 }
+.hbot-page .hb-people {
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.hb-people svg {
+  max-width: 100%;
+  margin-bottom: 8px;
+}
+/* dots, drawn as a dashed line with no length to its dashes */
+.hb-people path {
+  fill: none;
+  stroke: var(--go);
+  stroke-width: 7px;
+  stroke-linecap: round;
+  stroke-dasharray: 0 12;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-tabbed .hb-people svg {
+    animation: hb-count 900ms 180ms var(--out) both;
+  }
+}
+@keyframes hb-count {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
 .hb-area .hb-sources {
   border-top: 1px solid var(--rule);
 }
 @media (min-width: 900px) {
   .hb-views {
-    flex-direction: row;
+    display: flex;
     height: clamp(520px, 44vw, 720px);
     gap: 10px;
   }
-  .hbot-page .hb-view {
+  .hbot-page .hb-view,
+  .hbot-page .hb-view[aria-selected='true'] {
     flex: 1 1 0;
+    order: 0;
     min-width: 0;
+    height: auto;
     border-radius: var(--round);
     transition: flex-grow 640ms var(--out);
   }
@@ -1218,8 +1393,19 @@
     width: max(66vw, 860px);
     height: 100%;
   }
+  /* which part of each picture shows through a narrow opening */
+  .hb-view--cells {
+    --fx: 47%;
+  }
+  .hb-view--brain {
+    --fx: 46%;
+  }
+  .hb-view--cellpower {
+    --fx: 48%;
+  }
   .hb-view span {
     padding: 0 18px 136px;
+    font-size: 18px;
   }
   .hb-view::after {
     max-height: 330px;
@@ -1419,70 +1605,69 @@
   }
 }
 
-/* ---------- Who runs it ---------- */
+/* ---------- Who runs it: two places, two roles ---------- */
 
 .hb-who {
   padding-top: var(--gap);
 }
-.hb-who .hb-shot {
-  aspect-ratio: 5 / 4;
-}
-.hb-who .hb-shot img {
-  object-position: 40% 62%;
-}
-.hb-who-card {
-  position: relative;
+.hb-places {
   display: grid;
-  gap: 32px;
-  margin: -64px 14px 0;
-  padding: 28px 22px 26px;
+  gap: 40px 16px;
+  margin-top: clamp(32px, 4vw, 56px);
 }
-.hb-who-card .hb-lead {
-  margin-block: 18px 14px;
+.hb-place .hb-shot {
+  height: min(104vw, 560px);
 }
-.hb-who-card > div > p:last-child {
+.hb-place .hb-shot img {
+  object-position: 34% 60%;
+}
+.hb-place--us .hb-shot img {
+  object-position: 50% 62%;
+}
+.hb-place .hb-card {
+  position: relative;
+  margin: -88px 14px 0;
+  padding: 24px 22px 12px;
+}
+.hb-place .hb-label {
   color: var(--muted);
 }
-.hb-roles {
-  display: grid;
-  gap: 28px;
+.hb-place h3 {
+  margin: 4px 0 16px;
 }
-.hb-roles h3 {
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--rule-strong);
-  font-size: 24px;
-  letter-spacing: -0.02em;
-}
-.hb-roles li {
-  padding: 12px 0 13px;
-  border-bottom: 1px solid var(--rule);
+.hb-place li {
+  padding: 13px 0;
+  border-top: 1px solid var(--rule);
+  font-weight: 600;
   line-height: 1.4;
 }
-.hb-roles li:last-child {
-  border-bottom: 0;
-}
-.hb-roles .is-not li {
+.hb-place .is-not li {
   color: var(--muted);
+  font-weight: 400;
 }
-@media (min-width: 600px) {
-  .hb-roles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px;
+@media (min-width: 900px) {
+  .hb-places {
+    grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+  }
+  .hb-place {
+    display: grid;
+    grid-template-rows: clamp(560px, 47vw, 740px) 48px;
+  }
+  .hb-place .hb-shot {
+    grid-area: 1 / 1;
+    height: 100%;
+  }
+  /* the cards hang a little below the photographs, and end on one line */
+  .hb-place .hb-card {
+    grid-area: 1 / 1 / 3 / 2;
+    align-self: end;
+    margin: 0 clamp(16px, 2.2vw, 32px);
+    padding: 30px 32px 14px;
   }
 }
-@media (min-width: 1024px) {
-  .hb-who .hb-shot {
-    aspect-ratio: auto;
-    height: clamp(560px, 50vw, 820px);
-  }
-  .hb-who-card {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-    gap: 72px;
-    margin: -190px var(--pad) 0;
-    padding: 44px;
-  }
-  .hb-who-card h2 {
-    font-size: clamp(44px, 4.2vw, 60px);
+@media (min-width: 1100px) {
+  .hb-place:not(.hb-place--us) .hb-card {
+    margin-right: 22%;
   }
 }
 
@@ -1574,7 +1759,8 @@
 }
 .hb-faq-grid {
   display: grid;
-  gap: 24px;
+  gap: 26px;
+  padding: 40px var(--pad) 12px;
 }
 .hbot-page .oh-rows {
   border-top: 1px solid var(--rule);
@@ -1627,6 +1813,7 @@
   .hb-faq-grid {
     grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
     gap: 72px;
+    padding-block: clamp(56px, 6vw, 88px) clamp(40px, 5vw, 72px);
   }
   .hb-faq h2 {
     position: sticky;
@@ -1668,7 +1855,7 @@
   padding: 40px var(--pad) min(100vw, 560px);
 }
 .hb-close-copy .oh-btn {
-  margin-top: 8px;
+  margin-top: 26px;
 }
 @media (max-width: 767px) {
   .hb-close-copy .oh-btn {
@@ -1679,15 +1866,20 @@
   }
 }
 @media (min-width: 768px) {
+  /* the whole of it, words and picture, in one screen */
   .hb-close-stage {
-    min-height: clamp(700px, 63vw, 1120px);
+    min-height: clamp(620px, 58vw, max(620px, 100svh - 132px));
   }
   .hb-close-stage img {
     object-position: 50% 100%;
   }
   .hb-close-copy {
-    max-width: calc(var(--pad) + 860px);
-    padding: clamp(48px, 5vw, 84px) 0 0 var(--pad);
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 48px;
+    padding: clamp(44px, 4.6vw, 72px) var(--pad) 0;
+  }
+  .hb-close-copy > div {
+    padding-top: 10px;
   }
   .hb-close-copy h2 {
     font-size: clamp(48px, 5.4vw, 84px);
@@ -1771,16 +1963,15 @@
           "
           sizes="(min-width: 768px) 118vw"
           width="2800"
-          height="1228"
-          alt="A man at rest inside a clear hyperbaric chamber, eyes closed, with pine trees reflected in the curve of the barrel"
+          height="1172"
+          alt="A man at rest inside a clear hyperbaric chamber, eyes closed, smiling a little"
           loading="eager"
           fetchpriority="high"
         />
       </picture>
       <div class="hb-wrap hb-hero-copy">
         <h1 id="hbot-title">
-          <span class="hb-label">Hyperbaric oxygen therapy in Barrie</span>
-          Ninety <span class="oh-ring">quiet</span> minutes.
+          Hyperbaric <span class="oh-ring">oxygen</span> therapy.
         </h1>
         <p class="hb-lead">
           You lie back in a clear chamber and breathe oxygen at increased
@@ -1788,7 +1979,7 @@
         </p>
         <div class="oh-actions">
           <a
-            class="oh-btn oh-btn--light"
+            class="oh-btn"
             href="https://book.beoptimal.ca/?service=hbot"
             data-booking="hero"
             target="_blank"
@@ -1830,52 +2021,83 @@
     <div class="hb-run" data-session>
       <div class="hb-pin" data-session-pin>
         <div class="hb-stage" data-stage>
-          <h2 id="hbot-session-title">What a session is like.</h2>
           <div class="hb-chamber" data-chamber>
-            <img
-              srcset="
-                /images/hbot/chamber-1-780.webp  780w,
-                /images/hbot/chamber-1.webp     1500w
-              "
-              src="/images/hbot/chamber-1.webp"
-              sizes="(min-width: 1024px) 980px, 112vw"
-              width="1500"
-              height="1000"
-              alt="A clear chamber with its round door open. A wooden figure lies inside on a made-up bed, under a green blanket."
-              loading="lazy"
-              decoding="async"
-            />
-            <img
-              class="hb-later"
-              data-srcset="/images/hbot/chamber-2-780.webp 780w, /images/hbot/chamber-2.webp 1500w"
-              sizes="(min-width: 1024px) 980px, 112vw"
-              width="1500"
-              height="1000"
-              alt="The chamber with its door closed. The needles on its pressure gauges are rising."
-              loading="lazy"
-              decoding="async"
-            />
-            <img
-              class="hb-later"
-              data-srcset="/images/hbot/chamber-3-780.webp 780w, /images/hbot/chamber-3.webp 1500w"
-              sizes="(min-width: 1024px) 980px, 112vw"
-              width="1500"
-              height="1000"
-              alt="Close to the figure at rest. Green dots around it show the added oxygen."
-              loading="lazy"
-              decoding="async"
-            />
-            <img
-              class="hb-later"
-              data-srcset="/images/hbot/chamber-4-780.webp 780w, /images/hbot/chamber-4.webp 1500w"
-              sizes="(min-width: 1024px) 980px, 112vw"
-              width="1500"
-              height="1000"
-              alt="The closed chamber with few green dots left. The needles on the gauges are falling."
-              loading="lazy"
-              decoding="async"
-            />
+            <picture>
+              <source
+                media="(min-width: 1024px), (min-width: 560px) and (orientation: landscape)"
+                srcset="
+                  /images/hbot/film/wide-1-1400.webp 1400w,
+                  /images/hbot/film/wide-1.webp      2400w
+                "
+                sizes="100vw"
+              />
+              <img
+                srcset="
+                  /images/hbot/film/tall-1-780.webp  780w,
+                  /images/hbot/film/tall-1.webp     1200w
+                "
+                src="/images/hbot/film/tall-1.webp"
+                sizes="(max-width: 700px) 59vw, 100vw"
+                width="1200"
+                height="1714"
+                alt="A clear chamber with its round door open, on a cedar dock beside a misty lake. Inside is a made-up bed with a pillow and a green blanket."
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <picture>
+              <source
+                media="(min-width: 1024px), (min-width: 560px) and (orientation: landscape)"
+                data-srcset="/images/hbot/film/wide-2-1400.webp 1400w, /images/hbot/film/wide-2.webp 2400w"
+                sizes="100vw"
+              />
+              <img
+                class="hb-later"
+                data-srcset="/images/hbot/film/tall-2-780.webp 780w, /images/hbot/film/tall-2.webp 1200w"
+                sizes="(max-width: 700px) 59vw, 100vw"
+                width="1200"
+                height="1714"
+                alt="The gauges on the side of the closed chamber. Their needles are rising."
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <picture>
+              <source
+                media="(min-width: 1024px), (min-width: 560px) and (orientation: landscape)"
+                data-srcset="/images/hbot/film/wide-3-1400.webp 1400w, /images/hbot/film/wide-3.webp 2400w"
+                sizes="100vw"
+              />
+              <img
+                class="hb-later"
+                data-srcset="/images/hbot/film/tall-3-780.webp 780w, /images/hbot/film/tall-3.webp 1200w"
+                sizes="(max-width: 700px) 59vw, 100vw"
+                width="1200"
+                height="1714"
+                alt="The forest and the lake seen through the clear chamber, over the made-up bed. Pale dots inside it show the added oxygen."
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <picture>
+              <source
+                media="(min-width: 1024px), (min-width: 560px) and (orientation: landscape)"
+                data-srcset="/images/hbot/film/wide-4-1400.webp 1400w, /images/hbot/film/wide-4.webp 2400w"
+                sizes="100vw"
+              />
+              <img
+                class="hb-later"
+                data-srcset="/images/hbot/film/tall-4-780.webp 780w, /images/hbot/film/tall-4.webp 1200w"
+                sizes="(max-width: 700px) 59vw, 100vw"
+                width="1200"
+                height="1714"
+                alt="The closed chamber from the side. The needles on its gauges are falling."
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
           </div>
+          <h2 id="hbot-session-title">What a session is like.</h2>
           <div class="hb-words">
             <div data-words>
               <h3>Getting in</h3>
@@ -1946,7 +2168,7 @@
             </div>
             <p class="hb-note">
               One session, schematic. Exact parameters are decided with the
-              physician. Green dots show the added oxygen.
+              physician. Pale dots show the added oxygen.
             </p>
           </div>
         </div>
@@ -1963,7 +2185,7 @@
             /images/hbot/plasma-1400.webp 1400w,
             /images/hbot/plasma-2400.webp 2400w
           "
-          sizes="(min-width: 1024px) 96vw, 180vw"
+          sizes="(min-width: 1024px) 96vw, (max-width: 700px) 118vw, 180vw"
           width="2400"
           height="1340"
           alt=""
@@ -2060,7 +2282,7 @@
               /images/hbot/cells-900.webp   900w,
               /images/hbot/cells-1500.webp 1500w
             "
-            sizes="(min-width: 900px) 1100px, 120vw"
+            sizes="(min-width: 900px) 1100px, (max-width: 700px) 68vw, 120vw"
             width="1500"
             height="1120"
             alt=""
@@ -2079,7 +2301,7 @@
               /images/hbot/tissue-900.webp   900w,
               /images/hbot/tissue-1500.webp 1500w
             "
-            sizes="(min-width: 900px) 1100px, 120vw"
+            sizes="(min-width: 900px) 1100px, (max-width: 700px) 68vw, 120vw"
             width="1500"
             height="1120"
             alt=""
@@ -2098,7 +2320,7 @@
               /images/hbot/brain-cell-900.webp   900w,
               /images/hbot/brain-cell-1500.webp 1500w
             "
-            sizes="(min-width: 900px) 1100px, 120vw"
+            sizes="(min-width: 900px) 1100px, (max-width: 700px) 68vw, 120vw"
             width="1500"
             height="1120"
             alt=""
@@ -2117,7 +2339,7 @@
               /images/hbot/mito-900.webp   900w,
               /images/hbot/mito-1500.webp 1500w
             "
-            sizes="(min-width: 900px) 1100px, 120vw"
+            sizes="(min-width: 900px) 1100px, (max-width: 700px) 68vw, 120vw"
             width="1500"
             height="1120"
             alt=""
@@ -2141,6 +2363,18 @@
               <dd>
                 35 healthy adults aged 64 and older, over 60 daily sessions.
                 There was no comparison group.
+              </dd>
+              <dd class="hb-people">
+                <svg
+                  width="236"
+                  height="20"
+                  viewBox="0 0 236 20"
+                  role="img"
+                  aria-label="35 dots, one for each person"
+                >
+                  <path d="M4 4h228.01M4 16h168.01" />
+                </svg>
+                Each dot is one person.
               </dd>
             </div>
             <div>
@@ -2211,6 +2445,18 @@
                 Skin samples from 13 healthy men, average age 68, before and
                 after three months of sessions.
               </dd>
+              <dd class="hb-people">
+                <svg
+                  width="236"
+                  height="8"
+                  viewBox="0 0 236 8"
+                  role="img"
+                  aria-label="13 dots, one for each person"
+                >
+                  <path d="M4 4h144.01" />
+                </svg>
+                Each dot is one person.
+              </dd>
             </div>
             <div>
               <dt>What else is studied</dt>
@@ -2278,6 +2524,18 @@
               <dd>
                 Mostly people months or years after a stroke or a concussion.
                 One trial followed 63 healthy adults over 64.
+              </dd>
+              <dd class="hb-people">
+                <svg
+                  width="236"
+                  height="44"
+                  viewBox="0 0 236 44"
+                  role="img"
+                  aria-label="63 dots, one for each person"
+                >
+                  <path d="M4 4h228.01M4 16h228.01M4 28h228.01M4 40h24.01" />
+                </svg>
+                The trial in healthy adults. Each dot is one person.
               </dd>
             </div>
             <div>
@@ -2454,7 +2712,7 @@
   </section>
 
   <section class="hb-fits" id="fits" aria-labelledby="hbot-fits-title">
-    <div class="hb-wrap hb-head">
+    <div class="hb-wrap hb-head hb-head--top">
       <h2 id="hbot-fits-title">Where this fits, plainly.</h2>
       <div class="hb-prose">
         <p class="hb-lead">
@@ -2478,7 +2736,7 @@
             /images/hbot/panel-900.webp  900w,
             /images/hbot/panel.webp     1448w
           "
-          sizes="(min-width: 1024px) 900px, 100vw"
+          sizes="(min-width: 1024px) 900px, (max-width: 700px) 68vw, 100vw"
           width="1448"
           height="1086"
           alt="A made-up bed inside a chamber, above a panel of pressure gauges and a handset"
@@ -2554,49 +2812,71 @@
   </section>
 
   <section class="hb-who" id="clinic" aria-labelledby="hbot-who-title">
-    <div class="hb-inset hb-who-stage">
-      <figure class="hb-shot">
-        <img
-          src="/images/hbot/room.webp"
-          srcset="/images/hbot/room-900.webp 900w, /images/hbot/room.webp 1448w"
-          sizes="96vw"
-          width="1448"
-          height="1086"
-          alt="A bright room with a row of hyperbaric chambers: clear barrels on cream bases, each with a round door"
-          loading="lazy"
-          decoding="async"
-        />
-      </figure>
-      <div class="hb-card hb-who-card">
-        <div>
-          <h2 id="hbot-who-title">Who runs your sessions.</h2>
-          <p class="hb-lead">
-            A physician at our partner hyperbaric clinic. Your primary care
-            providers at Optimal have no part in this program.
-          </p>
-          <p>
-            Optimal makes the introduction. Whether HBOT suits you is a question
-            for the hyperbaric physician.
-          </p>
+    <div class="hb-wrap hb-head hb-head--top">
+      <h2 id="hbot-who-title">Who runs your sessions.</h2>
+      <div class="hb-prose">
+        <p class="hb-lead">
+          A physician at our partner hyperbaric clinic. Your primary care
+          providers at Optimal have no part in this program.
+        </p>
+        <p>
+          Optimal makes the introduction. Whether HBOT suits you is a question
+          for the hyperbaric physician.
+        </p>
+      </div>
+    </div>
+    <div class="hb-inset hb-places">
+      <div class="hb-place">
+        <figure class="hb-shot">
+          <img
+            src="/images/hbot/room.webp"
+            srcset="
+              /images/hbot/room-900.webp  900w,
+              /images/hbot/room.webp     1448w
+            "
+            sizes="(min-width: 900px) 58vw, (max-width: 700px) 68vw, 122vw"
+            width="1448"
+            height="1086"
+            alt="A bright room with a row of hyperbaric chambers: clear barrels on cream bases, each with a round door"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+        <div class="hb-card">
+          <p class="hb-label">At our partner clinic</p>
+          <h3>The hyperbaric physician</h3>
+          <ul>
+            <li>Screens you</li>
+            <li>Sets your protocol</li>
+            <li>Supervises every session</li>
+            <li>Holds clinical responsibility</li>
+          </ul>
         </div>
-        <div class="hb-roles">
-          <div>
-            <h3>The hyperbaric physician</h3>
-            <ul>
-              <li>Screens you</li>
-              <li>Sets your protocol</li>
-              <li>Supervises every session</li>
-              <li>Holds clinical responsibility</li>
-            </ul>
-          </div>
-          <div>
-            <h3>Your providers at Optimal</h3>
-            <ul class="is-not">
-              <li>Don’t support or recommend it</li>
-              <li>Don’t plan or manage your program</li>
-              <li>Don’t review your results</li>
-            </ul>
-          </div>
+      </div>
+      <div class="hb-place hb-place--us">
+        <figure class="hb-shot">
+          <img
+            src="/images/hbot/lounge-1300.webp"
+            srcset="
+              /images/hbot/lounge-800.webp   800w,
+              /images/hbot/lounge-1300.webp 1300w
+            "
+            sizes="(min-width: 900px) 41vw, (max-width: 700px) 60vw, 100vw"
+            width="1300"
+            height="1534"
+            alt="The waiting lounge at Optimal in Barrie: green tiled walls, oak benches and a small pine growing from a boulder"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+        <div class="hb-card">
+          <p class="hb-label">At Optimal, in Barrie</p>
+          <h3>Your providers at Optimal</h3>
+          <ul class="is-not">
+            <li>Don’t support or recommend it</li>
+            <li>Don’t plan or manage your program</li>
+            <li>Don’t review your results</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -2646,7 +2926,7 @@
               /images/hbot/cotton-800.webp   800w,
               /images/hbot/cotton-1200.webp 1200w
             "
-            sizes="(min-width: 1024px) 640px, 100vw"
+            sizes="(min-width: 1024px) 640px, (max-width: 700px) 60vw, 100vw"
             width="1200"
             height="1187"
             alt="Folded cotton clothes on an oak bench, beside a tray holding a watch, a ring and keys"
@@ -2683,74 +2963,76 @@
   </section>
 
   <section class="hb-faq" id="faq" aria-labelledby="hbot-faq-title">
-    <div class="hb-wrap hb-faq-grid">
-      <h2 id="hbot-faq-title">Frequently asked questions.</h2>
-      <div class="oh-rows">
-        <details>
-          <summary>
-            Is HBOT approved by Health Canada for longevity or anti-aging?
-          </summary>
-          <p>
-            HBOT is approved by Health Canada for a defined set of medical
-            conditions. Its use for aging, longevity, or general wellness is
-            investigational and is not approved by Health Canada. We offer it as
-            a private wellness service, similar to wellness IV therapy.
-          </p>
-        </details>
-        <details>
-          <summary>Is this covered by OHIP or my insurance?</summary>
-          <p>
-            Because it’s offered as a longevity and wellness service, HBOT here
-            is paid privately. Some employer Health Spending Accounts (HSA) may
-            apply; we can discuss this on your info call.
-          </p>
-        </details>
-        <details>
-          <summary>Who administers the treatment, and where?</summary>
-          <p>
-            Sessions are delivered at our partner hyperbaric clinic and are
-            administered under the supervision of the physician (MD) who runs
-            that facility. Optimal coordinates your referral to our partner site
-            for physician-guided assessment and treatment.
-          </p>
-        </details>
-        <details>
-          <summary>Is HBOT safe? What are the risks?</summary>
-          <p>
-            HBOT is generally well tolerated when properly screened and
-            supervised. The most common effects are temporary ear or sinus
-            pressure. Less common effects include temporary changes in near
-            vision and, rarely, more serious events. Every program starts with a
-            medical screening for eligibility and contraindications.
-          </p>
-        </details>
-        <details>
-          <summary>What protocol do you follow?</summary>
-          <p>
-            The program is modelled on a published clinical protocol that uses
-            intermittent oxygen breathing across a series of sessions. Exact
-            parameters will be discussed and decided with the administering
-            physician during your consultation.
-          </p>
-        </details>
-        <details>
-          <summary>Will this make me live longer or reverse aging?</summary>
-          <p>
-            Research has observed changes in some aging-associated biomarkers,
-            but lifespan extension, disease prevention in healthy people, and
-            reversal of biological aging have not been demonstrated as clinical
-            outcomes.
-          </p>
-        </details>
-        <details>
-          <summary>What happens on an info call?</summary>
-          <p>
-            A no-obligation conversation. We explain the service and its
-            investigational status, answer questions, take a brief history to
-            flag contraindications, and outline what a program would involve.
-            There’s no pressure to proceed.
-          </p>
-        </details>
+    <div class="hb-inset">
+      <div class="hb-card hb-faq-grid">
+        <h2 id="hbot-faq-title">Frequently asked questions.</h2>
+        <div class="oh-rows">
+          <details open>
+            <summary>
+              Is HBOT approved by Health Canada for longevity or anti-aging?
+            </summary>
+            <p>
+              HBOT is approved by Health Canada for a defined set of medical
+              conditions. Its use for aging, longevity, or general wellness is
+              investigational and is not approved by Health Canada. We offer it
+              as a private wellness service, similar to wellness IV therapy.
+            </p>
+          </details>
+          <details>
+            <summary>Is this covered by OHIP or my insurance?</summary>
+            <p>
+              Because it’s offered as a longevity and wellness service, HBOT
+              here is paid privately. Some employer Health Spending Accounts
+              (HSA) may apply; we can discuss this on your info call.
+            </p>
+          </details>
+          <details>
+            <summary>Who administers the treatment, and where?</summary>
+            <p>
+              Sessions are delivered at our partner hyperbaric clinic and are
+              administered under the supervision of the physician (MD) who runs
+              that facility. Optimal coordinates your referral to our partner
+              site for physician-guided assessment and treatment.
+            </p>
+          </details>
+          <details>
+            <summary>Is HBOT safe? What are the risks?</summary>
+            <p>
+              HBOT is generally well tolerated when properly screened and
+              supervised. The most common effects are temporary ear or sinus
+              pressure. Less common effects include temporary changes in near
+              vision and, rarely, more serious events. Every program starts with
+              a medical screening for eligibility and contraindications.
+            </p>
+          </details>
+          <details>
+            <summary>What protocol do you follow?</summary>
+            <p>
+              The program is modelled on a published clinical protocol that uses
+              intermittent oxygen breathing across a series of sessions. Exact
+              parameters will be discussed and decided with the administering
+              physician during your consultation.
+            </p>
+          </details>
+          <details>
+            <summary>Will this make me live longer or reverse aging?</summary>
+            <p>
+              Research has observed changes in some aging-associated biomarkers,
+              but lifespan extension, disease prevention in healthy people, and
+              reversal of biological aging have not been demonstrated as
+              clinical outcomes.
+            </p>
+          </details>
+          <details>
+            <summary>What happens on an info call?</summary>
+            <p>
+              A no-obligation conversation. We explain the service and its
+              investigational status, answer questions, take a brief history to
+              flag contraindications, and outline what a program would involve.
+              There’s no pressure to proceed.
+            </p>
+          </details>
+        </div>
       </div>
     </div>
   </section>
@@ -2765,7 +3047,7 @@
               /images/hbot/light-tall-750.webp   750w,
               /images/hbot/light-tall-1100.webp 1100w
             "
-            sizes="96vw"
+            sizes="(max-width: 700px) 56vw, 96vw"
             width="1100"
             height="1968"
           />
@@ -2778,25 +3060,28 @@
             sizes="96vw"
             width="2400"
             height="1732"
-            alt="A woman at rest inside a clear chamber, hands folded, with morning light on the wall behind her"
+            alt="A woman at rest inside a clear chamber, eyes closed, hands folded"
             loading="lazy"
             decoding="async"
           />
         </picture>
         <div class="hb-close-copy">
           <h2 id="hbot-book-title">Curious whether HBOT is right for you?</h2>
-          <p class="hb-lead">
-            Start with a conversation. No obligation, no pressure. Just a clear
-            look at the evidence and whether a program makes sense for you.
-          </p>
-          <a
-            class="oh-btn"
-            href="https://book.beoptimal.ca/?service=hbot"
-            data-booking="footer"
-            target="_blank"
-            rel="noopener noreferrer"
-            >Book an info call</a
-          >
+          <div>
+            <p class="hb-lead">
+              Start with a conversation. No obligation, no pressure. Just a
+              clear look at the evidence and whether a program makes sense for
+              you.
+            </p>
+            <a
+              class="oh-btn"
+              href="https://book.beoptimal.ca/?service=hbot"
+              data-booking="footer"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Book an info call</a
+            >
+          </div>
         </div>
       </div>
     </div>
@@ -2810,9 +3095,11 @@
           This page is for information only and is not medical advice.
         </p>
         <p>
-          The photographs of the room and the gauges are real. The people, the
-          still life, the lake and the pictures of cells are illustrative, and
-          the chamber you scroll through is a 3-D model.
+          The photographs of the chamber room, the gauges and the Optimal lounge
+          are real. The people at rest, the still life, the lake and the
+          pictures of cells are illustrative. The chamber you scroll through is
+          a 3-D model, and its lakeside setting is imagined: sessions take place
+          indoors, at our partner clinic.
         </p>
       </div>
     </div>
