@@ -41,9 +41,9 @@
     
     <noscript></noscript>
     <!-- End Facebook Pixel Code -->
-    <script type="module" crossorigin src="/assets/main-C9-cVw75.js"></script>
+    <script type="module" crossorigin src="/assets/main-DeWJK92O.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="stylesheet" crossorigin href="/assets/main-D9evWQZG.css">
+    <link rel="stylesheet" crossorigin href="/assets/main-CDSeOrjI.css">
       <link data-prerender-head rel="canonical" href="https://www.beoptimal.ca/services/hyperbaric-oxygen-therapy">
     <meta data-prerender-head property="og:title" content="Hyperbaric Oxygen Therapy - Optimal Health">
     <meta data-prerender-head property="og:description" content="Explore physician-supervised hyperbaric oxygen therapy through Optimal. Learn about the protocol, published research, and screening, then book an info call.">
@@ -1265,123 +1265,188 @@
   }
 }
 
-/* ---------- How it works: two steps, in two places ---------- */
+/* ---------- How it works: two places, one line through them ---------- */
 
+/* The rooms are shown whole. Under them runs the page's own line (the one that
+   carries the oxygen), with a stop for each thing that happens, in order. */
 .hb-who {
   padding-top: var(--gap);
 }
+.hb-path {
+  --dot: 17px;
+  --line: 2.5px;
+
+  position: relative;
+}
+.hbot-page .hb-path > h2 {
+  padding-inline: calc(var(--pad) - var(--inset));
+}
 .hb-flow {
-  display: grid;
-  gap: 12px;
-  margin-top: clamp(28px, 3.4vw, 48px) !important;
+  margin-top: 30px !important;
   counter-reset: step;
 }
 .hb-flow-step {
-  position: relative;
   counter-increment: step;
 }
 .hb-flow-step .hb-shot {
-  height: min(118vw, 600px);
+  height: min(104vw, 520px);
 }
 .hb-flow-step .hb-shot img {
-  object-position: 50% 62%;
+  object-position: 50% 58%;
 }
 .hb-flow-step + .hb-flow-step .hb-shot img {
-  object-position: 34% 60%;
+  object-position: 36% 50%;
 }
-/* from one to the other */
-.hb-flow-step + .hb-flow-step::before {
-  content: '';
-  position: absolute;
-  z-index: 2;
-  top: -34px;
-  left: 50%;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: var(--cream)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' fill='none' stroke='%232c4e25' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 3v16M4 12l7 7 7-7'/%3E%3C/svg%3E")
-    center no-repeat;
-  box-shadow: 0 10px 26px -8px rgb(15 31 12 / 34%);
-  transform: translateX(-50%);
-}
+/* on a phone the line runs down the page, from one room to the next */
 .hb-flow-words {
+  --rail: 34px;
+
   position: relative;
-  margin: -118px 12px 0;
-  padding: 24px 22px 12px;
-  border-radius: 20px;
-  background: var(--white);
-  box-shadow:
-    0 1px 2px rgb(15 31 12 / 6%),
-    0 24px 60px -24px rgb(15 31 12 / 28%);
+  padding: 26px 8px 34px calc(var(--pad) - var(--inset) + var(--rail));
 }
 .hb-flow-words::before {
-  content: counter(step);
+  content: '';
   position: absolute;
-  top: -34px;
-  left: 20px;
-  display: grid;
-  width: 64px;
-  height: 64px;
-  place-items: center;
-  padding-bottom: 4px;
-  border: 6px solid var(--white);
-  border-radius: 50%;
-  background: var(--go);
-  color: var(--cream);
-  font-family: var(--serif);
-  font-size: 32px;
-  line-height: 1;
+  inset: 0 auto 0
+    calc(var(--pad) - var(--inset) + (var(--dot) - var(--line)) / 2);
+  width: var(--line);
+  background: var(--ink);
+  transform-origin: 50% 0;
 }
-.hb-flow-words h3 {
-  margin: 20px 0 12px;
-  font-size: clamp(30px, 3vw, 42px);
+.hbot-page .hb-flow-words h3 {
+  font-size: clamp(31px, 3.1vw, 44px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.hb-flow-words h3::before {
+  content: counter(step) '. ';
 }
 .hb-flow-words li {
-  padding: 13px 0;
-  border-top: 1px solid var(--rule);
-  font-size: clamp(17px, 1.5vw, 19px);
+  position: relative;
+  margin-top: 16px;
+  font-size: clamp(17px, 1.4vw, 19px);
   line-height: 1.4;
-  text-wrap: balance;
+  text-wrap: pretty;
 }
-@media (min-width: 900px) {
-  .hb-flow {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(12px, 1.4vw, 20px);
-  }
-  .hb-flow-step {
-    display: grid;
-    grid-template-rows: clamp(580px, 49vw, 740px) 40px;
-  }
-  .hb-flow-step .hb-shot {
-    grid-area: 1 / 1;
-    height: 100%;
-  }
-  .hb-flow-step + .hb-flow-step::before {
-    top: 30%;
-    left: calc(clamp(12px, 1.4vw, 20px) / -2);
-    width: 68px;
-    height: 68px;
-    transform: translate(-50%, -50%) rotate(-90deg);
-  }
-  /* the cards hang a little below the photographs */
-  .hb-flow-words {
-    grid-area: 1 / 1 / 3 / 2;
-    align-self: end;
-    min-height: 304px;
-    margin: 0 clamp(16px, 2.6vw, 40px);
-    padding: 28px 34px 16px;
-  }
+/* a stop */
+.hb-flow-words li::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: calc(var(--rail) * -1);
+  width: var(--dot);
+  height: var(--dot);
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: var(--cream);
 }
-
-/* On a phone the first screen's button is a long way up by now. */
+/* where the line ends: the ringed dot that rides the oxygen line */
+.hb-flow-step:last-child .hb-flow-words {
+  padding-bottom: 8px;
+}
+.hb-flow-step:last-child .hb-flow-words::before {
+  bottom: 24px;
+}
+.hb-flow-step:last-child li:last-child::before {
+  background: var(--ink);
+  box-shadow:
+    0 0 0 5px var(--cream),
+    0 0 0 7.5px var(--ink);
+}
 .hb-flow-book {
-  margin-top: 28px;
+  margin-top: 30px;
+  padding-inline: calc(var(--pad) - var(--inset));
 }
 .hb-flow-book .oh-btn {
   width: 100%;
 }
-@media (min-width: 900px) {
+@media (min-width: 760px) {
+  .hb-path {
+    --g: clamp(12px, 1.4vw, 20px);
+    --head: clamp(92px, 11vw, 172px);
+    --tall: clamp(400px, 43.5vw, 680px);
+    --edge: var(--site-content-gutter, 24px);
+
+    max-width: var(--site-content-max-width, 1440px);
+    padding-inline: var(--edge);
+  }
+  /* five columns, one for each stop: two in the first room, three in the second.
+     The title stands on the second, lower, picture. */
+  .hb-flow {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: var(--g);
+    margin-top: 0 !important;
+  }
+  .hb-flow-step {
+    grid-column: span 2;
+  }
+  .hb-flow-step + .hb-flow-step {
+    grid-column: span 3;
+    padding-top: var(--head);
+  }
+  .hb-flow-step .hb-shot {
+    height: var(--tall);
+  }
+  .hb-flow-step + .hb-flow-step .hb-shot {
+    height: calc(var(--tall) - var(--head));
+  }
+  .hb-flow-step + .hb-flow-step .hb-shot img {
+    object-position: 50% 72%;
+  }
+  .hbot-page .hb-path > h2 {
+    position: absolute;
+    top: calc(var(--head) - 0.36em);
+    left: calc(var(--edge) + (100% - 2 * var(--edge) + var(--g)) * 0.4);
+    padding: 0;
+    font-size: clamp(48px, 6.6vw, 96px);
+    line-height: 1;
+    transform: translateY(-100%);
+  }
+  .hb-flow-words {
+    padding: clamp(22px, 2.2vw, 32px) 0 0;
+  }
+  .hbot-page .hb-flow-words h3 {
+    font-size: clamp(26px, 3.1vw, 44px);
+  }
+  .hb-flow-words ul {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--g);
+    margin-top: clamp(20px, 2vw, 30px) !important;
+  }
+  .hb-flow-step + .hb-flow-step ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .hb-flow-words::before {
+    content: none;
+  }
+  /* the line, across the gap and on to the last stop */
+  .hb-flow-words ul::before {
+    content: '';
+    position: absolute;
+    top: calc((var(--dot) - var(--line)) / 2);
+    left: 0;
+    width: calc(100% + var(--g));
+    height: var(--line);
+    background: var(--ink);
+    transform-origin: 0 50%;
+  }
+  .hb-flow-step + .hb-flow-step ul::before {
+    width: calc((100% + var(--g)) * 2 / 3);
+  }
+  .hb-flow-words li {
+    margin-top: 0;
+    padding: 38px 12px 0 0;
+  }
+  .hb-flow-words li::before {
+    top: 0;
+    left: 0;
+  }
+  .hb-flow-step:last-child li:last-child::before {
+    left: 6px;
+  }
   .hb-flow-book {
     display: none;
   }
@@ -1546,6 +1611,32 @@
       animation: hb-drift linear both;
       animation-timeline: view();
     }
+    /* the line under the two rooms is drawn as it comes up the screen */
+    .hb-flow-words::before,
+    .hb-flow-words ul::before {
+      animation: hb-line-down linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 46%;
+    }
+    @media (min-width: 760px) {
+      .hb-flow-words ul::before {
+        animation-name: hb-line-along;
+        animation-range: cover 0% cover 6%;
+      }
+      .hb-flow-step + .hb-flow-step ul::before {
+        animation-range: cover 6% cover 12%;
+      }
+    }
+  }
+}
+@keyframes hb-line-down {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes hb-line-along {
+  from {
+    transform: scaleX(0);
   }
 }
 @keyframes hb-drift {
@@ -2115,70 +2206,72 @@
   </section>
 
   <section class="hb-who" id="clinic" aria-labelledby="hbot-who-title">
-    <div class="hb-wrap hb-head">
+    <div class="hb-inset hb-path">
       <h2 id="hbot-who-title">How it works.</h2>
-    </div>
-    <ol class="hb-inset hb-flow">
-      <li class="hb-flow-step">
-        <figure class="hb-shot">
-          <img
-            src="/images/hbot/front-desk-1000.webp"
-            srcset="
-              /images/hbot/front-desk-560.webp   560w,
-              /images/hbot/front-desk-1000.webp 1000w,
-              /images/hbot/front-desk-1600.webp 1600w
-            "
-            sizes="(min-width: 900px) 48vw, 85vw"
-            width="1600"
-            height="2001"
-            alt="The front desk and waiting lounge at Optimal in Barrie: the Optimal sign on an oak wall, a stone desk, and a small pine growing from a boulder"
-            loading="lazy"
-            decoding="async"
-          />
-        </figure>
-        <div class="hb-flow-words">
-          <h3>Optimal providers</h3>
-          <ul>
-            <li>An information presentation at our clinic</li>
-            <li>We set up your physician consultation at our partner clinic</li>
-          </ul>
-        </div>
-      </li>
-      <li class="hb-flow-step">
-        <figure class="hb-shot">
-          <img
-            src="/images/hbot/room.webp"
-            srcset="
-              /images/hbot/room-900.webp  900w,
-              /images/hbot/room.webp     1448w
-            "
-            sizes="(min-width: 900px) 62vw, 130vw"
-            width="1448"
-            height="1086"
-            alt="A bright room with a row of hyperbaric chambers: clear barrels on white bases, each with a round door"
-            loading="lazy"
-            decoding="async"
-          />
-        </figure>
-        <div class="hb-flow-words">
-          <h3>Hyperbaric clinic</h3>
-          <ul>
-            <li>Hyperbaric physician consultation</li>
-            <li>Safety training</li>
-            <li>Treatment</li>
-          </ul>
-        </div>
-      </li>
-    </ol>
-    <div class="hb-wrap hb-flow-book">
-      <a
-        class="oh-btn"
-        href="https://book.beoptimal.ca/?service=hbot"
-        data-booking="how-it-works"
-        target="_blank"
-        rel="noopener noreferrer"
-        >Book an info call</a
-      >
+      <ol class="hb-flow">
+        <li class="hb-flow-step">
+          <figure class="hb-shot">
+            <img
+              src="/images/hbot/front-desk-1000.webp"
+              srcset="
+                /images/hbot/front-desk-560.webp   560w,
+                /images/hbot/front-desk-1000.webp 1000w,
+                /images/hbot/front-desk-1600.webp 1600w
+              "
+              sizes="(min-width: 760px) 44vw, 96vw"
+              width="1600"
+              height="2001"
+              alt="The front desk and waiting lounge at Optimal in Barrie: the Optimal sign on an oak wall, a stone desk, and a small pine growing from a boulder"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <div class="hb-flow-words">
+            <h3>Optimal providers</h3>
+            <ul>
+              <li>An information presentation at our clinic</li>
+              <li>
+                We set up your physician consultation at our partner clinic
+              </li>
+            </ul>
+          </div>
+        </li>
+        <li class="hb-flow-step">
+          <figure class="hb-shot">
+            <img
+              src="/images/hbot/room.webp"
+              srcset="
+                /images/hbot/room-900.webp  900w,
+                /images/hbot/room.webp     1448w
+              "
+              sizes="(min-width: 760px) 60vw, 128vw"
+              width="1448"
+              height="1086"
+              alt="A bright room with a row of hyperbaric chambers: clear barrels on white bases, each with a round door"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <div class="hb-flow-words">
+            <h3>Hyperbaric clinic</h3>
+            <ul>
+              <li>Hyperbaric physician consultation</li>
+              <li>Safety training</li>
+              <li>Treatment</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+      <div class="hb-flow-book">
+        <a
+          class="oh-btn"
+          href="https://book.beoptimal.ca/?service=hbot"
+          data-booking="how-it-works"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Book an info call</a
+        >
+      </div>
     </div>
   </section>
 
