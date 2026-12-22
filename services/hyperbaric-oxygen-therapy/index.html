@@ -41,9 +41,9 @@
     
     <noscript></noscript>
     <!-- End Facebook Pixel Code -->
-    <script type="module" crossorigin src="/assets/main-CaPJ0yad.js"></script>
+    <script type="module" crossorigin src="/assets/main-CJfMVDkj.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="stylesheet" crossorigin href="/assets/main-kMbWlnUc.css">
+    <link rel="stylesheet" crossorigin href="/assets/main-DZChcKw4.css">
       <link data-prerender-head rel="canonical" href="https://www.beoptimal.ca/services/hyperbaric-oxygen-therapy">
     <meta data-prerender-head property="og:title" content="Hyperbaric Oxygen Therapy - Optimal Health">
     <meta data-prerender-head property="og:description" content="Explore physician-supervised hyperbaric oxygen therapy through Optimal. Learn about the protocol, published research, and screening, then book an info call.">
@@ -1096,45 +1096,88 @@
 .hb-areas {
   margin-top: clamp(32px, 4vw, 56px);
 }
-/* Four pictures and a few words under each. The detail is one click away. */
+/* Four sheets of coloured paper, as on the wellness IV page: a real thing lies on
+   each, and the drawing round it is printed on the paper. The words stand on the
+   empty part. Their foot padding is the height of the thing, so the two can't meet,
+   and the picture fades into the card's own colour above it. */
 .hb-area-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px 12px;
+  gap: 10px;
+}
+.hb-area {
+  display: grid;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--paper);
+  color: var(--cream);
+}
+.hb-area[data-paper='telomeres'] {
+  --paper: #4e6b78;
+}
+.hb-area[data-paper='collagen'] {
+  --paper: #ae5a39;
+}
+.hb-area[data-paper='brain'] {
+  --paper: #3f5537;
+}
+.hb-area[data-paper='mitochondria'] {
+  --paper: #8b4e55;
+}
+.hb-area > * {
+  grid-area: 1 / 1;
 }
 .hb-area img {
   display: block;
+  align-self: end;
   width: 100%;
   height: auto;
-  border-radius: 18px;
+  -webkit-mask-image: linear-gradient(transparent, #000 16%);
+  mask-image: linear-gradient(transparent, #000 16%);
+}
+.hb-area-words {
+  z-index: 1;
+  padding: 18px 14px 106%;
 }
 .hb-area h3 {
-  margin-top: 14px;
-  font-size: 20px;
+  font-size: clamp(18px, 5.4vw, 21px);
   line-height: 1.1;
 }
 .hb-area p {
-  margin-top: 6px;
-  max-width: 26ch;
-  color: var(--muted);
+  margin-top: 8px;
   font-size: 16px;
-  line-height: 1.4;
+  line-height: 1.35;
   text-wrap: pretty;
+}
+@media (min-width: 600px) {
+  .hb-area-words {
+    padding: 24px 24px 104%;
+  }
+  .hb-area h3 {
+    font-size: 30px;
+  }
+  .hb-area p {
+    max-width: 24ch;
+    font-size: 18px;
+  }
 }
 @media (min-width: 900px) {
   .hb-area-row {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(14px, 1.4vw, 22px);
+    gap: clamp(10px, 1vw, 16px);
   }
-  .hb-area img {
+  .hb-area {
     border-radius: 22px;
   }
+  .hb-area-words {
+    padding: clamp(20px, 1.8vw, 28px) clamp(18px, 1.7vw, 26px) 106%;
+  }
   .hb-area h3 {
-    margin-top: 20px;
-    font-size: clamp(22px, 2vw, 30px);
+    font-size: clamp(22px, 2.1vw, 32px);
   }
   .hb-area p {
-    font-size: 18px;
+    margin-top: 10px;
+    font-size: clamp(16px, 1.25vw, 18px);
   }
 }
 .hb-areas > .hb-sources {
@@ -1786,73 +1829,85 @@
     </div>
     <div class="hb-wrap hb-areas">
       <div class="hb-area-row">
-        <article class="hb-area" id="area-cells">
+        <article class="hb-area" id="area-cells" data-paper="telomeres">
           <img
-            src="/images/hbot/area-telomeres-800.webp"
+            src="/images/hbot/paper-telomeres-1024.webp"
             srcset="
-              /images/hbot/area-telomeres-480.webp 480w,
-              /images/hbot/area-telomeres-800.webp 800w
+              /images/hbot/paper-telomeres-560.webp   560w,
+              /images/hbot/paper-telomeres-720.webp   720w,
+              /images/hbot/paper-telomeres-1024.webp 1024w
             "
-            sizes="(min-width: 900px) 22vw, 43vw"
-            width="800"
-            height="800"
+            sizes="(min-width: 900px) 22vw, 44vw"
+            width="1024"
+            height="1536"
             alt=""
             loading="lazy"
             decoding="async"
           />
-          <h3>Longer telomeres</h3>
-          <p>In the blood of 35 healthy adults, 64 and older.</p>
+          <div class="hb-area-words">
+            <h3>Longer telomeres</h3>
+            <p>In the blood of 35 healthy adults, 64 and older.</p>
+          </div>
         </article>
-        <article class="hb-area" id="area-tissue">
+        <article class="hb-area" id="area-tissue" data-paper="collagen">
           <img
-            src="/images/hbot/area-collagen-800.webp"
+            src="/images/hbot/paper-collagen-1024.webp"
             srcset="
-              /images/hbot/area-collagen-480.webp 480w,
-              /images/hbot/area-collagen-800.webp 800w
+              /images/hbot/paper-collagen-560.webp   560w,
+              /images/hbot/paper-collagen-720.webp   720w,
+              /images/hbot/paper-collagen-1024.webp 1024w
             "
-            sizes="(min-width: 900px) 22vw, 43vw"
-            width="800"
-            height="800"
+            sizes="(min-width: 900px) 22vw, 44vw"
+            width="1024"
+            height="1536"
             alt=""
             loading="lazy"
             decoding="async"
           />
-          <h3>Denser collagen</h3>
-          <p>In skin samples from 13 healthy men.</p>
+          <div class="hb-area-words">
+            <h3>Denser collagen</h3>
+            <p>In skin samples from 13 healthy men.</p>
+          </div>
         </article>
-        <article class="hb-area" id="area-brain">
+        <article class="hb-area" id="area-brain" data-paper="brain">
           <img
-            src="/images/hbot/area-brain-800.webp"
+            src="/images/hbot/paper-brain-1024.webp"
             srcset="
-              /images/hbot/area-brain-480.webp 480w,
-              /images/hbot/area-brain-800.webp 800w
+              /images/hbot/paper-brain-560.webp   560w,
+              /images/hbot/paper-brain-720.webp   720w,
+              /images/hbot/paper-brain-1024.webp 1024w
             "
-            sizes="(min-width: 900px) 22vw, 43vw"
-            width="800"
-            height="800"
+            sizes="(min-width: 900px) 22vw, 44vw"
+            width="1024"
+            height="1536"
             alt=""
             loading="lazy"
             decoding="async"
           />
-          <h3>Gains in attention</h3>
-          <p>On some tests, in a trial of 63 healthy adults.</p>
+          <div class="hb-area-words">
+            <h3>Gains in attention</h3>
+            <p>On some tests, in a trial of 63 healthy adults.</p>
+          </div>
         </article>
-        <article class="hb-area" id="area-cellpower">
+        <article class="hb-area" id="area-cellpower" data-paper="mitochondria">
           <img
-            src="/images/hbot/area-mitochondria-800.webp"
+            src="/images/hbot/paper-mitochondria-1024.webp"
             srcset="
-              /images/hbot/area-mitochondria-480.webp 480w,
-              /images/hbot/area-mitochondria-800.webp 800w
+              /images/hbot/paper-mitochondria-560.webp   560w,
+              /images/hbot/paper-mitochondria-720.webp   720w,
+              /images/hbot/paper-mitochondria-1024.webp 1024w
             "
-            sizes="(min-width: 900px) 22vw, 43vw"
-            width="800"
-            height="800"
+            sizes="(min-width: 900px) 22vw, 44vw"
+            width="1024"
+            height="1536"
             alt=""
             loading="lazy"
             decoding="async"
           />
-          <h3>Mitochondria</h3>
-          <p>Oxygen cycling appears to nudge how they signal.</p>
+          <div class="hb-area-words">
+            <h3>Mitochondria</h3>
+            <p>Oxygen cycling appears to nudge how they signal.</p>
+          </div>
         </article>
       </div>
       <details class="hb-sources">
@@ -2113,7 +2168,7 @@
             sizes="(min-width: 900px) 62vw, 130vw"
             width="1448"
             height="1086"
-            alt="A bright room with a row of hyperbaric chambers: clear barrels on cream bases, each with a round door"
+            alt="A bright room with a row of hyperbaric chambers: clear barrels on white bases, each with a round door"
             loading="lazy"
             decoding="async"
           />
@@ -2275,11 +2330,11 @@
         <p>
           The photographs of the chamber room and the Optimal front desk are
           real, with light and colour adjusted. Every other picture is an
-          illustration: the people at rest, the mountain, the lake, the blood
-          and the cells. The chamber you scroll through is a 3-D model, and its
-          lakeside setting is imagined. Sessions take place indoors, at our
-          partner clinic. The oxygen line is schematic, and exact parameters are
-          decided with the physician.
+          illustration: the people at rest, the mountain, the lake, the blood,
+          the brain and the cells. The chamber you scroll through is a 3-D
+          model, and its lakeside setting is imagined. Sessions take place
+          indoors, at our partner clinic. The oxygen line is schematic, and
+          exact parameters are decided with the physician.
         </p>
         <p>
           Many of these studies are indexed in PubMed by the National Library of
