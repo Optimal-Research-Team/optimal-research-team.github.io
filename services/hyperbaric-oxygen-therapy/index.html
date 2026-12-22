@@ -41,9 +41,9 @@
     
     <noscript></noscript>
     <!-- End Facebook Pixel Code -->
-    <script type="module" crossorigin src="/assets/main-DzCBmSrk.js"></script>
+    <script type="module" crossorigin src="/assets/main-B6WzoEJj.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="stylesheet" crossorigin href="/assets/main-Dwy5RQm9.css">
+    <link rel="stylesheet" crossorigin href="/assets/main-bmEP63Cg.css">
       <link data-prerender-head rel="canonical" href="https://www.beoptimal.ca/services/hyperbaric-oxygen-therapy">
     <meta data-prerender-head property="og:title" content="Hyperbaric Oxygen Therapy - Optimal Health">
     <meta data-prerender-head property="og:description" content="Explore physician-supervised hyperbaric oxygen therapy through Optimal. Learn about the protocol, published research, and screening, then book an info call.">
@@ -81,8 +81,8 @@
   --go-hover: #1c3118;
   --go-pressed: #14240f;
   --cream: #fffcf7;
-  /* the wall behind the man in the first picture */
-  --wall: #c0ccb8;
+  /* the mist that fills the valley in the first picture */
+  --mist: #edf0f5;
   --rust: #a8480c;
   /* the lake behind the chamber, and the plasma behind the cells */
   --forest: #1c3526;
@@ -347,7 +347,7 @@
   position: relative;
   display: grid;
   overflow: hidden;
-  background: var(--wall);
+  background: var(--mist);
 }
 .hb-hero-photo {
   position: absolute;
@@ -359,6 +359,67 @@
   height: 100%;
   object-fit: cover;
   animation: hb-settle 2400ms var(--out) both;
+}
+/* The weather: mist in the valley, its shade, and clouds behind the summit,
+   all drifting. It has the picture's own crop, and a mask of what lies behind
+   the man and the chamber, so it never crosses them. */
+.hb-mist {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 2400ms 1200ms linear;
+}
+.hb-mist.is-on {
+  opacity: 1;
+  mask: url('/images/hbot/summit-mist.webp') var(--at, 50%) var(--up, 40%) /
+    cover;
+}
+.hb-mist i {
+  position: absolute;
+  left: 0;
+  width: calc(100% + var(--tile));
+}
+.hb-mist.is-on i {
+  background: var(--of) 0 0 / var(--tile) 100%;
+  animation: hb-drift-by var(--by) linear infinite;
+}
+.hb-mist i:nth-child(1) {
+  --of: url('/images/hbot/mist.webp');
+  --tile: 1300px;
+  --by: 68s;
+
+  top: 25%;
+  height: 46%;
+}
+.hb-mist i:nth-child(2) {
+  --of: url('/images/hbot/mist-shade.webp');
+  --tile: 1600px;
+  --by: 120s;
+
+  top: 44%;
+  height: 60%;
+  opacity: 0.6;
+}
+.hb-mist i:nth-child(3) {
+  --of: url('/images/hbot/clouds.webp');
+  --tile: 1500px;
+  --by: 100s;
+
+  top: 2%;
+  height: 34%;
+  opacity: 0.8;
+}
+.hb-mist.is-still i {
+  animation-play-state: paused !important;
+}
+@keyframes hb-drift-by {
+  from {
+    transform: translate3d(calc(-1 * var(--tile)), 0, 0);
+  }
+  to {
+    transform: none;
+  }
 }
 @keyframes hb-settle {
   from {
@@ -388,19 +449,48 @@
     align-items: end;
     padding-bottom: 28px;
   }
-  /* the picture fills the top; the words stand on the wall below it */
+  /* the picture fills the top; the words stand on the mist below it */
   .hb-hero-photo {
     bottom: auto;
-    height: 64%;
+    height: 70%;
     mask: linear-gradient(
-      #000 46%,
-      rgb(0 0 0 / 66%) 64%,
-      rgb(0 0 0 / 16%) 82%,
-      transparent 97%
+      #000 66%,
+      rgb(0 0 0 / 70%) 78%,
+      rgb(0 0 0 / 18%) 91%,
+      transparent
     );
   }
   .hb-hero-photo img {
-    object-position: 50% 34%;
+    object-position: 50% 0;
+  }
+  .hb-mist.is-on {
+    --up: 0%;
+
+    mask-image: url('/images/hbot/summit-tall-mist.webp');
+  }
+  .hb-mist i:nth-child(1) {
+    --tile: 750px;
+    --by: 46s;
+
+    top: 31%;
+    height: 24%;
+  }
+  /* on the lake */
+  .hb-mist i:nth-child(2) {
+    --of: url('/images/hbot/mist.webp');
+    --tile: 620px;
+    --by: 54s;
+
+    top: 48%;
+    height: 24%;
+    opacity: 0.8;
+  }
+  .hb-mist i:nth-child(3) {
+    --tile: 700px;
+    --by: 70s;
+
+    top: 12%;
+    height: 26%;
   }
   /* one thing to do on a phone; the evidence is a short scroll away */
   .hb-hero-copy .oh-btn--clear {
@@ -421,10 +511,7 @@
     min-height: max(560px, calc(100svh - 24px));
   }
   .hb-hero-photo {
-    height: 72%;
-  }
-  .hb-hero-photo img {
-    object-position: 50% 30%;
+    height: 77%;
   }
   .hbot-page .hb-hero-copy h1 {
     font-size: clamp(40px, 13vw, 72px);
@@ -441,19 +528,72 @@
     margin-top: 20px;
   }
 }
+/* An upright tablet: the picture is taller than its frame, so it is raised
+   until his face is clear of the words. */
+@media (min-width: 560px) and (max-width: 899px) {
+  .hb-hero-photo {
+    height: 82%;
+    mask: linear-gradient(
+      #000 72%,
+      rgb(0 0 0 / 70%) 83%,
+      rgb(0 0 0 / 18%) 93%,
+      transparent
+    );
+  }
+  .hb-hero-photo img {
+    object-position: 50% 46%;
+  }
+  .hb-mist.is-on {
+    --up: 46%;
+  }
+}
+/* A phone on its side: the wide picture, and words small enough to fit. */
+@media (min-width: 560px) and (max-width: 899px) and (max-height: 500px) {
+  .hb-hero-stage {
+    --hero: 420px;
+    --at: min(0px, 94vw - 0.844 * 2.31 * var(--hero));
+
+    min-height: var(--hero);
+    padding-bottom: 24px;
+  }
+  .hb-hero-photo {
+    height: 100%;
+    mask: none;
+  }
+  .hb-hero-photo img {
+    object-position: var(--at) 40%;
+  }
+  .hb-mist.is-on {
+    --up: 40%;
+
+    mask-image: url('/images/hbot/summit-mist.webp');
+  }
+  .hbot-page .hb-hero-copy h1 {
+    max-width: 5em;
+    font-size: 46px;
+  }
+  .hbot-page .hb-hero-copy .hb-lead {
+    margin-top: 10px;
+  }
+  .hb-hero-copy .oh-actions {
+    width: auto;
+    margin-top: 14px;
+  }
+}
 @media (min-width: 900px) {
   .hb-hero-stage {
     --hero: clamp(620px, 100svh - 124px, 940px);
+    --at: min(0px, 94vw - 0.844 * 2.31 * var(--hero));
 
     min-height: var(--hero);
     align-items: end;
-    padding-bottom: clamp(44px, 6.4vh, 76px);
+    padding-bottom: clamp(32px, 4.4vh, 56px);
   }
   .hb-hero-photo img {
-    /* his face keeps its place near the right edge, so the wall leaves the
-       words as much room as the screen allows (0.844 and 2.39 are where his
+    /* his face keeps its place near the right edge, so the mist leaves the
+       words as much room as the screen allows (0.844 and 2.31 are where his
        face ends and the picture's shape) */
-    object-position: min(0px, 94vw - 0.844 * 2.39 * var(--hero)) 40%;
+    object-position: var(--at) 40%;
   }
   .hbot-page .hb-hero-copy h1 {
     max-width: 5em;
@@ -964,127 +1104,49 @@
 .hb-areas {
   margin-top: clamp(32px, 4vw, 56px);
 }
-/* One card. All four are read at once: a small drawing, what was found, and
-   who it was found in. */
-.hb-areas-card {
-  padding: 6px var(--pad) 8px;
-}
-.hb-area {
+/* Four pictures and a few words under each. The detail is one click away. */
+.hb-area-row {
   display: grid;
-  grid-template-columns: 92px minmax(0, 1fr);
-  column-gap: 18px;
-  padding: 26px 0 28px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 12px;
 }
-@media (max-width: 374px) {
-  .hb-area {
-    grid-template-columns: 70px minmax(0, 1fr);
-    column-gap: 14px;
-  }
-  .hb-areas-card .hb-area-mark {
-    width: 84px;
-  }
-}
-.hb-area + .hb-area {
-  border-top: 1px solid var(--rule);
-}
-.hb-area-mark {
-  grid-row: 1 / 3;
-  width: 104px;
-  max-width: none;
+.hb-area img {
+  display: block;
+  width: 100%;
   height: auto;
-  margin: -6px 0 0 -10px;
-  mix-blend-mode: multiply;
+  border-radius: 18px;
 }
-.hb-area > .hb-label {
-  color: var(--muted);
-}
-.hb-area > h3 {
-  margin-top: 6px;
-  font-size: 24px;
-  line-height: 1.14;
-  text-wrap: pretty;
-}
-.hb-who-was {
-  grid-column: 1 / -1;
-  margin-top: 18px;
-}
-.hb-who-was dt {
-  font-weight: 600;
-}
-.hb-who-was dd {
-  margin-top: 4px;
-  color: var(--muted);
-  text-wrap: pretty;
-}
-.hbot-page .hb-people {
+.hb-area h3 {
   margin-top: 14px;
+  font-size: 20px;
+  line-height: 1.1;
 }
-.hb-people svg {
-  max-width: 100%;
+.hb-area p {
+  margin-top: 6px;
+  max-width: 26ch;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.4;
+  text-wrap: pretty;
 }
-/* dots, drawn as a dashed line with no length to its dashes */
-.hb-people path {
-  fill: none;
-  stroke: var(--go);
-  stroke-width: 7px;
-  stroke-linecap: round;
-  stroke-dasharray: 0 12;
-}
-.hb-areas-card > .hb-sources {
-  border-top: 1px solid var(--rule);
-}
-@media (min-width: 700px) {
-  .hb-areas-card {
-    padding: 0;
-  }
-  .hb-area-row {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .hb-area {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: subgrid;
-    grid-row: span 4;
-    align-content: start;
-    padding: 28px clamp(22px, 2.4vw, 36px) 34px;
-  }
-  .hb-area + .hb-area {
-    border-top: 0;
-  }
-  .hb-area:nth-child(even) {
-    border-left: 1px solid var(--rule);
-  }
-  .hb-area:nth-child(n + 3) {
-    border-top: 1px solid var(--rule);
-  }
-  .hb-area-mark {
-    grid-row: auto;
-    width: clamp(132px, 11vw, 164px);
-    margin: 0 0 14px -12px;
-  }
-  .hb-area > h3 {
-    margin-top: 8px;
-    font-size: clamp(24px, 1.95vw, 29px);
-  }
-  .hb-who-was {
-    margin-top: 26px;
-  }
-  .hb-who-was dd {
-    font-size: 17px;
-    line-height: 1.5;
-  }
-  .hb-areas-card > .hb-sources {
-    padding-inline: clamp(22px, 2.4vw, 36px);
-  }
-}
-@media (min-width: 1100px) {
+@media (min-width: 900px) {
   .hb-area-row {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(14px, 1.4vw, 22px);
   }
-  .hb-area + .hb-area {
-    border-top: 0;
-    border-left: 1px solid var(--rule);
+  .hb-area img {
+    border-radius: 22px;
   }
+  .hb-area h3 {
+    margin-top: 20px;
+    font-size: clamp(22px, 2vw, 30px);
+  }
+  .hb-area p {
+    font-size: 18px;
+  }
+}
+.hb-areas > .hb-sources {
+  margin-top: 20px;
 }
 
 /* The studies: a row that opens. */
@@ -1495,31 +1557,36 @@
   <noscript><main class="hbot-page" id="hbot-content">
   <section class="hb-hero" id="hero" aria-labelledby="hbot-title">
     <div class="hb-hero-stage">
-      <picture class="hb-hero-photo">
-        <source
-          media="(max-width: 899px)"
-          srcset="
-            /images/hbot/rest-tall-750.webp   750w,
-            /images/hbot/rest-tall-1100.webp 1100w
-          "
-          sizes="100vw"
-          width="1100"
-          height="1325"
-        />
-        <img
-          src="/images/hbot/rest-1800.webp"
-          srcset="
-            /images/hbot/rest-1800.webp 1800w,
-            /images/hbot/rest-2800.webp 2800w
-          "
-          sizes="(min-width: 768px) 118vw"
-          width="2800"
-          height="1172"
-          alt="A man at rest inside a clear hyperbaric chamber, eyes closed, smiling a little"
-          loading="eager"
-          fetchpriority="high"
-        />
-      </picture>
+      <div class="hb-hero-photo">
+        <picture>
+          <source
+            media="(max-width: 559px), (max-width: 899px) and (min-height: 501px)"
+            srcset="
+              /images/hbot/summit-tall-750.webp   750w,
+              /images/hbot/summit-tall-1200.webp 1200w
+            "
+            sizes="100vw"
+            width="1200"
+            height="1638"
+          />
+          <img
+            src="/images/hbot/summit-1800.webp"
+            srcset="
+              /images/hbot/summit-1800.webp 1800w,
+              /images/hbot/summit-2800.webp 2800w
+            "
+            sizes="(min-width: 768px) 118vw"
+            width="2800"
+            height="1213"
+            alt="A man at rest inside a clear hyperbaric chamber, eyes closed, smiling a little, with a snow-capped mountain behind him"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </picture>
+        <div class="hb-mist" data-mist aria-hidden="true">
+          <i></i><i></i><i></i>
+        </div>
+      </div>
       <div class="hb-wrap hb-hero-copy">
         <h1 id="hbot-title">
           Hyperbaric <span class="oh-ring">oxygen</span> therapy.
@@ -1724,315 +1791,264 @@
   >
     <div class="hb-wrap hb-head">
       <h2 id="hbot-evidence-title">Potential longevity-related benefits.</h2>
-      <p class="hb-lead">
-        Researchers have looked at four areas. Here is what they found, and who
-        they studied.
-      </p>
     </div>
-    <div class="hb-inset hb-areas">
-      <div class="hb-card hb-areas-card">
-        <div class="hb-area-row">
-          <article class="hb-area" id="area-cells">
-            <img
-              class="hb-area-mark"
-              src="/images/hbot/mark-cells.webp"
-              width="480"
-              height="480"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-            <p class="hb-label">Cellular aging markers</p>
-            <h3>
-              Longer telomeres and fewer senescent immune cells in the blood of
-              aging adults.
-            </h3>
-            <dl class="hb-who-was">
-              <dt>Who was studied</dt>
-              <dd>
-                35 healthy adults aged 64 and older, over 60 daily sessions.
-                There was no comparison group.
-              </dd>
-              <dd class="hb-people">
-                <svg
-                  width="236"
-                  height="20"
-                  viewBox="0 0 236 20"
-                  role="img"
-                  aria-label="35 dots, one for each person"
-                >
-                  <path d="M4 4h228.01M4 16h168.01" />
-                </svg>
-              </dd>
-            </dl>
-          </article>
-          <article class="hb-area" id="area-tissue">
-            <img
-              class="hb-area-mark"
-              src="/images/hbot/mark-skin.webp"
-              width="480"
-              height="480"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-            <p class="hb-label">Tissue and regeneration</p>
-            <h3>More blood vessels and denser collagen in aging skin.</h3>
-            <dl class="hb-who-was">
-              <dt>Who was studied</dt>
-              <dd>
-                Skin samples from 13 healthy men, average age 68, before and
-                after three months of sessions.
-              </dd>
-              <dd class="hb-people">
-                <svg
-                  width="236"
-                  height="8"
-                  viewBox="0 0 236 8"
-                  role="img"
-                  aria-label="13 dots, one for each person"
-                >
-                  <path d="M4 4h144.01" />
-                </svg>
-              </dd>
-            </dl>
-          </article>
-          <article class="hb-area" id="area-brain">
-            <img
-              class="hb-area-mark"
-              src="/images/hbot/mark-brain.webp"
-              width="480"
-              height="480"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-            <p class="hb-label">Brain and neuroplasticity</p>
-            <h3>
-              Changes in brain blood flow, and gains on some tests of attention
-              and executive function.
-            </h3>
-            <dl class="hb-who-was">
-              <dt>Who was studied</dt>
-              <dd>
-                Mostly people months or years after a stroke or a concussion.
-                One trial followed 63 healthy adults over 64.
-              </dd>
-              <dd class="hb-people">
-                <svg
-                  width="236"
-                  height="44"
-                  viewBox="0 0 236 44"
-                  role="img"
-                  aria-label="63 dots, one for each person in the trial of healthy adults"
-                >
-                  <path d="M4 4h228.01M4 16h228.01M4 28h228.01M4 40h24.01" />
-                </svg>
-              </dd>
-            </dl>
-          </article>
-          <article class="hb-area" id="area-cellpower">
-            <img
-              class="hb-area-mark"
-              src="/images/hbot/mark-mito.webp"
-              width="480"
-              height="480"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-            <p class="hb-label">Mitochondria and oxidative signalling</p>
-            <h3>
-              Oxygen cycling appears to nudge how mitochondria signal, and the
-              body’s own antioxidant defences.
-            </h3>
-            <dl class="hb-who-was">
-              <dt>What it rests on</dt>
-              <dd>
-                A review of the mechanism, and a study that found more stem
-                cells in the blood after sessions.
-              </dd>
-            </dl>
-          </article>
-        </div>
-        <details class="hb-sources">
-          <summary>Read the studies (12)</summary>
-          <div class="hb-studies">
-            <div>
-              <h4>Cellular aging markers</h4>
-              <p>
-                In a second paper, with the same number of people and sessions,
-                the activity of many genes in the blood shifted.
-              </p>
-              <ol>
-                <li>
-                  Hachmo Y, Hadanny A, Abu Hamed R, et al. (2020). Hyperbaric
-                  oxygen therapy increases telomere length and decreases
-                  immunosenescence in isolated blood cells: a prospective trial.
-                  <i>Aging (Albany NY)</i>, 12(22).
-                  <a
-                    href="https://doi.org/10.18632/aging.202188"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >10.18632/aging.202188</a
-                  >
-                </li>
-                <li>
-                  Hadanny A, Forer R, Volodarsky D, et al. (2021). Hyperbaric
-                  oxygen therapy induces transcriptome changes in elderly: a
-                  prospective trial. <i>Aging (Albany NY)</i>, 13(22).
-                  <a
-                    href="https://doi.org/10.18632/aging.203709"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >10.18632/aging.203709</a
-                  >
-                </li>
-                <li>
-                  Ferrucci L, Fabbri E. (2018). Inflammageing: chronic
-                  inflammation in ageing, cardiovascular disease, and frailty.
-                  Background reading on aging, not a study of HBOT.
-                  <i>Nat Rev Cardiol</i>, 15(9).
-                  <a
-                    href="https://doi.org/10.1038/s41569-018-0064-2"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >10.1038/s41569-018-0064-2</a
-                  >
-                </li>
-              </ol>
-            </div>
-            <div>
-              <h4>Tissue and regeneration</h4>
-              <p>
-                How oxygen under pressure affects tissue oxygenation and wound
-                healing.
-              </p>
-              <ol>
-                <li>
-                  Hachmo Y, Hadanny A, Mendelovic S, et al. (2021). The effect
-                  of hyperbaric oxygen therapy on the pathophysiology of skin
-                  aging: a prospective clinical trial. <i>Aging (Albany NY)</i>,
-                  13(22).
-                  <a
-                    href="https://doi.org/10.18632/aging.203701"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >10.18632/aging.203701</a
-                  >
-                </li>
-                <li>
-                  Thom SR. (2011). Hyperbaric oxygen: its mechanisms and
-                  efficacy.
-                  <i>Plast Reconstr Surg</i>, 127(Suppl 1).
-                  <a
-                    href="https://doi.org/10.1097/PRS.0b013e3181fbe2bf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >10.1097/PRS.0b013e3181fbe2bf</a
-                  >
-                </li>
-                <li>
-                  Gill AL, Bell CNA. (2004). Hyperbaric oxygen: its uses,
-                  mechanisms of action and outcomes. <i>QJM</i>, 97(7).
-                  <a
-                    href="https://doi.org/10.1093/qjmed/hch074"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >10.1093/qjmed/hch074</a
-                  >
-                </li>
-              </ol>
-            </div>
-            <div>
-              <h4>Brain and neuroplasticity</h4>
-              <p>
-                Three of these four studies assigned people to groups at random.
-              </p>
-              <ol>
-                <li>
-                  Efrati S, Fishlev G, Bechor Y, et al. (2013). Hyperbaric
-                  oxygen induces late neuroplasticity in post stroke patients:
-                  randomized, prospective trial. <i>PLoS ONE</i>, 8(1).
-                  <a
-                    href="https://doi.org/10.1371/journal.pone.0053716"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >10.1371/journal.pone.0053716</a
-                  >
-                </li>
-                <li>
-                  Boussi-Gross R, Golan H, Fishlev G, et al. (2013). Hyperbaric
-                  oxygen therapy can improve post concussion syndrome years
-                  after mild traumatic brain injury: randomized prospective
-                  trial.
-                  <i>PLoS ONE</i>, 8(11).
-                  <a
-                    href="https://doi.org/10.1371/journal.pone.0079995"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >10.1371/journal.pone.0079995</a
-                  >
-                </li>
-                <li>
-                  Tal S, Hadanny A, Sasson E, et al. (2017). Hyperbaric oxygen
-                  therapy can induce angiogenesis and regeneration of nerve
-                  fibers in traumatic brain injury patients.
-                  <i>Front Hum Neurosci</i>, 11:508.
-                  <a
-                    href="https://doi.org/10.3389/fnhum.2017.00508"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >10.3389/fnhum.2017.00508</a
-                  >
-                </li>
-                <li>
-                  Hadanny A, Daniel-Kotovsky M, Suzin G, et al. (2020).
-                  Cognitive enhancement of healthy older adults using hyperbaric
-                  oxygen: a randomized controlled trial.
-                  <i>Aging (Albany NY)</i>, 12(13).
-                  <a
-                    href="https://doi.org/10.18632/aging.103571"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >10.18632/aging.103571</a
-                  >
-                </li>
-              </ol>
-            </div>
-            <div>
-              <h4>Mitochondria and oxidative signalling</h4>
-              <p>
-                A small, controlled stress that the body adapts to. Researchers
-                call this hormesis.
-              </p>
-              <ol>
-                <li>
-                  Hadanny A, Efrati S. (2020). The hyperoxic-hypoxic paradox.
-                  <i>Biomolecules</i>, 10(6):958.
-                  <a
-                    href="https://doi.org/10.3390/biom10060958"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >10.3390/biom10060958</a
-                  >
-                </li>
-                <li>
-                  Thom SR, Bhopale VM, Velazquez OC, et al. (2006). Stem cell
-                  mobilization by hyperbaric oxygen.
-                  <i>Am J Physiol Heart Circ Physiol</i>, 290(4).
-                  <a
-                    href="https://doi.org/10.1152/ajpheart.00888.2005"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >10.1152/ajpheart.00888.2005</a
-                  >
-                </li>
-              </ol>
-            </div>
-          </div>
-        </details>
+    <div class="hb-wrap hb-areas">
+      <div class="hb-area-row">
+        <article class="hb-area" id="area-cells">
+          <img
+            src="/images/hbot/area-telomeres-800.webp"
+            srcset="
+              /images/hbot/area-telomeres-480.webp 480w,
+              /images/hbot/area-telomeres-800.webp 800w
+            "
+            sizes="(min-width: 900px) 22vw, 43vw"
+            width="800"
+            height="800"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+          <h3>Longer telomeres</h3>
+          <p>In the blood of 35 healthy adults, 64 and older.</p>
+        </article>
+        <article class="hb-area" id="area-tissue">
+          <img
+            src="/images/hbot/area-collagen-800.webp"
+            srcset="
+              /images/hbot/area-collagen-480.webp 480w,
+              /images/hbot/area-collagen-800.webp 800w
+            "
+            sizes="(min-width: 900px) 22vw, 43vw"
+            width="800"
+            height="800"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+          <h3>Denser collagen</h3>
+          <p>In skin samples from 13 healthy men.</p>
+        </article>
+        <article class="hb-area" id="area-brain">
+          <img
+            src="/images/hbot/area-brain-800.webp"
+            srcset="
+              /images/hbot/area-brain-480.webp 480w,
+              /images/hbot/area-brain-800.webp 800w
+            "
+            sizes="(min-width: 900px) 22vw, 43vw"
+            width="800"
+            height="800"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+          <h3>Gains in attention</h3>
+          <p>On some tests, in a trial of 63 healthy adults.</p>
+        </article>
+        <article class="hb-area" id="area-cellpower">
+          <img
+            src="/images/hbot/area-mitochondria-800.webp"
+            srcset="
+              /images/hbot/area-mitochondria-480.webp 480w,
+              /images/hbot/area-mitochondria-800.webp 800w
+            "
+            sizes="(min-width: 900px) 22vw, 43vw"
+            width="800"
+            height="800"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+          <h3>Mitochondria</h3>
+          <p>Oxygen cycling appears to nudge how they signal.</p>
+        </article>
       </div>
+      <details class="hb-sources">
+        <summary>Read the studies (12)</summary>
+        <div class="hb-studies">
+          <div>
+            <h4>Cellular aging markers</h4>
+            <p>
+              Longer telomeres and fewer senescent immune cells in the blood of
+              35 healthy adults aged 64 and older, over 60 daily sessions. There
+              was no comparison group. In a second paper, with the same number
+              of people and sessions, the activity of many genes in the blood
+              shifted.
+            </p>
+            <ol>
+              <li>
+                Hachmo Y, Hadanny A, Abu Hamed R, et al. (2020). Hyperbaric
+                oxygen therapy increases telomere length and decreases
+                immunosenescence in isolated blood cells: a prospective trial.
+                <i>Aging (Albany NY)</i>, 12(22).
+                <a
+                  href="https://doi.org/10.18632/aging.202188"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >10.18632/aging.202188</a
+                >
+              </li>
+              <li>
+                Hadanny A, Forer R, Volodarsky D, et al. (2021). Hyperbaric
+                oxygen therapy induces transcriptome changes in elderly: a
+                prospective trial. <i>Aging (Albany NY)</i>, 13(22).
+                <a
+                  href="https://doi.org/10.18632/aging.203709"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >10.18632/aging.203709</a
+                >
+              </li>
+              <li>
+                Ferrucci L, Fabbri E. (2018). Inflammageing: chronic
+                inflammation in ageing, cardiovascular disease, and frailty.
+                Background reading on aging, not a study of HBOT.
+                <i>Nat Rev Cardiol</i>, 15(9).
+                <a
+                  href="https://doi.org/10.1038/s41569-018-0064-2"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >10.1038/s41569-018-0064-2</a
+                >
+              </li>
+            </ol>
+          </div>
+          <div>
+            <h4>Tissue and regeneration</h4>
+            <p>
+              More blood vessels and denser collagen in aging skin: samples from
+              13 healthy men, average age 68, before and after three months of
+              sessions. The other two papers cover how oxygen under pressure
+              affects tissue oxygenation and wound healing.
+            </p>
+            <ol>
+              <li>
+                Hachmo Y, Hadanny A, Mendelovic S, et al. (2021). The effect of
+                hyperbaric oxygen therapy on the pathophysiology of skin aging:
+                a prospective clinical trial. <i>Aging (Albany NY)</i>, 13(22).
+                <a
+                  href="https://doi.org/10.18632/aging.203701"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >10.18632/aging.203701</a
+                >
+              </li>
+              <li>
+                Thom SR. (2011). Hyperbaric oxygen: its mechanisms and efficacy.
+                <i>Plast Reconstr Surg</i>, 127(Suppl 1).
+                <a
+                  href="https://doi.org/10.1097/PRS.0b013e3181fbe2bf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >10.1097/PRS.0b013e3181fbe2bf</a
+                >
+              </li>
+              <li>
+                Gill AL, Bell CNA. (2004). Hyperbaric oxygen: its uses,
+                mechanisms of action and outcomes. <i>QJM</i>, 97(7).
+                <a
+                  href="https://doi.org/10.1093/qjmed/hch074"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >10.1093/qjmed/hch074</a
+                >
+              </li>
+            </ol>
+          </div>
+          <div>
+            <h4>Brain and neuroplasticity</h4>
+            <p>
+              Changes in brain blood flow, and gains on some tests of attention
+              and executive function. Mostly in people months or years after a
+              stroke or a concussion; one trial followed 63 healthy adults over
+              64. Three of these four studies assigned people to groups at
+              random.
+            </p>
+            <ol>
+              <li>
+                Efrati S, Fishlev G, Bechor Y, et al. (2013). Hyperbaric oxygen
+                induces late neuroplasticity in post stroke patients:
+                randomized, prospective trial. <i>PLoS ONE</i>, 8(1).
+                <a
+                  href="https://doi.org/10.1371/journal.pone.0053716"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >10.1371/journal.pone.0053716</a
+                >
+              </li>
+              <li>
+                Boussi-Gross R, Golan H, Fishlev G, et al. (2013). Hyperbaric
+                oxygen therapy can improve post concussion syndrome years after
+                mild traumatic brain injury: randomized prospective trial.
+                <i>PLoS ONE</i>, 8(11).
+                <a
+                  href="https://doi.org/10.1371/journal.pone.0079995"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >10.1371/journal.pone.0079995</a
+                >
+              </li>
+              <li>
+                Tal S, Hadanny A, Sasson E, et al. (2017). Hyperbaric oxygen
+                therapy can induce angiogenesis and regeneration of nerve fibers
+                in traumatic brain injury patients.
+                <i>Front Hum Neurosci</i>, 11:508.
+                <a
+                  href="https://doi.org/10.3389/fnhum.2017.00508"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >10.3389/fnhum.2017.00508</a
+                >
+              </li>
+              <li>
+                Hadanny A, Daniel-Kotovsky M, Suzin G, et al. (2020). Cognitive
+                enhancement of healthy older adults using hyperbaric oxygen: a
+                randomized controlled trial.
+                <i>Aging (Albany NY)</i>, 12(13).
+                <a
+                  href="https://doi.org/10.18632/aging.103571"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >10.18632/aging.103571</a
+                >
+              </li>
+            </ol>
+          </div>
+          <div>
+            <h4>Mitochondria and oxidative signalling</h4>
+            <p>
+              Oxygen cycling appears to nudge how mitochondria signal, and the
+              body’s own antioxidant defences. This rests on a review of the
+              mechanism, and a study that found more stem cells in the blood
+              after sessions. The idea is a small, controlled stress that the
+              body adapts to. Researchers call this hormesis.
+            </p>
+            <ol>
+              <li>
+                Hadanny A, Efrati S. (2020). The hyperoxic-hypoxic paradox.
+                <i>Biomolecules</i>, 10(6):958.
+                <a
+                  href="https://doi.org/10.3390/biom10060958"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >10.3390/biom10060958</a
+                >
+              </li>
+              <li>
+                Thom SR, Bhopale VM, Velazquez OC, et al. (2006). Stem cell
+                mobilization by hyperbaric oxygen.
+                <i>Am J Physiol Heart Circ Physiol</i>, 290(4).
+                <a
+                  href="https://doi.org/10.1152/ajpheart.00888.2005"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >10.1152/ajpheart.00888.2005</a
+                >
+              </li>
+            </ol>
+          </div>
+        </div>
+      </details>
     </div>
     <div class="hb-inset">
       <div class="hb-bottom-line">
@@ -2265,11 +2281,11 @@
         </p>
         <p>
           The photographs of the chamber room and the Optimal lounge are real.
-          Every other picture is an illustration: the people at rest, the lake,
-          the blood and the cells. The chamber you scroll through is a 3-D
-          model, and its lakeside setting is imagined. Sessions take place
-          indoors, at our partner clinic. The oxygen line is schematic, and
-          exact parameters are decided with the physician.
+          Every other picture is an illustration: the people at rest, the
+          mountain, the lake, the blood and the cells. The chamber you scroll
+          through is a 3-D model, and its lakeside setting is imagined. Sessions
+          take place indoors, at our partner clinic. The oxygen line is
+          schematic, and exact parameters are decided with the physician.
         </p>
         <p>
           Many of these studies are indexed in PubMed by the National Library of
