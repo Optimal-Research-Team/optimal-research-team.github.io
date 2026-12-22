@@ -41,9 +41,9 @@
     
     <noscript></noscript>
     <!-- End Facebook Pixel Code -->
-    <script type="module" crossorigin src="/assets/main-Bn1be_b5.js"></script>
+    <script type="module" crossorigin src="/assets/main-BKoGx-h2.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="stylesheet" crossorigin href="/assets/main-D9JfmXIP.css">
+    <link rel="stylesheet" crossorigin href="/assets/main-C03DLrGY.css">
       <link data-prerender-head rel="canonical" href="https://www.beoptimal.ca/services/hyperbaric-oxygen-therapy">
     <meta data-prerender-head property="og:title" content="Hyperbaric Oxygen Therapy - Optimal Health">
     <meta data-prerender-head property="og:description" content="Explore physician-supervised hyperbaric oxygen therapy through Optimal. Learn about the protocol, published research, and screening, then book an info call.">
@@ -698,12 +698,13 @@
 }
 .hb-run.is-live .hb-steps {
   display: grid;
-  grid-template-columns: auto auto 1fr auto;
-  gap: 10px;
-  margin-bottom: 14px;
+  grid-template-columns: 1.5fr 0.8fr 1.9fr 0.9fr;
+  gap: 8px;
+  margin-bottom: 8px;
 }
 .hb-steps button {
   position: relative;
+  z-index: 3;
   min-height: 48px;
   padding: 6px 0 0;
   border: 0;
@@ -721,27 +722,55 @@
 .hb-steps button:hover {
   color: var(--cream);
 }
+.hb-steps b {
+  display: inline-block;
+  font-weight: inherit;
+}
+/* on a phone they are Up and Down: the line says of what */
+@media (max-width: 767px) {
+  .hb-steps span {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+  .hb-steps b::first-letter {
+    text-transform: uppercase;
+  }
+}
 .hbot-page .hb-steps button:focus-visible {
   outline-color: var(--cream);
 }
-/* how much of each step has gone by */
-.hb-steps button::before {
-  content: '';
+/* The line of the pressure, over the names. The green ground is drawn up to
+   it, so the ground swells under the picture. pressure.ts draws it. */
+.hb-swell {
+  --lift: 54px;
+  --sink: 8px;
+
   position: absolute;
-  inset: 0 0 auto;
-  height: 4px;
-  background:
-    linear-gradient(var(--cream), var(--cream)) 0 0 / calc(var(--k, 0) * 100%)
-      100% no-repeat,
-    rgb(255 252 247 / 26%);
+  z-index: 2;
+  top: calc(-1 * var(--lift) - 30px);
+  right: 0;
+  left: 0;
+  height: calc(var(--lift) + 60px);
+  cursor: grab;
+  touch-action: pan-y;
 }
-/* the oxygen's is in five: the gaps are the air breaks, as SESSION has them */
-.hb-steps button[data-step='2']::before {
-  mask-image: repeating-linear-gradient(
-    90deg,
-    #000 0 16.15%,
-    transparent 16.15% 20.96%
-  );
+.hb-swell:active {
+  cursor: grabbing;
+}
+.hb-swell canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* the smallest phones, and the names still stand apart */
+@media (max-width: 374px) {
+  .hb-steps button {
+    font-size: 14.5px;
+  }
 }
 
 /* Pinned while it is scrolled through. */
@@ -760,28 +789,6 @@
 }
 .hb-run.is-pinned .hb-chamber {
   aspect-ratio: auto;
-}
-@media (max-width: 429px) {
-  .hb-steps button {
-    font-size: 14px;
-    letter-spacing: -0.03em;
-  }
-  .hb-run.is-live .hb-steps {
-    gap: 8px;
-  }
-}
-/* the smallest phones: the names take two lines */
-@media (max-width: 374px) {
-  .hb-run.is-live .hb-steps {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .hb-steps button {
-    display: grid;
-    align-content: start;
-    min-height: 56px;
-    padding-top: 14px;
-    white-space: normal;
-  }
 }
 /* a phone with its browser's bars showing: everything a little closer */
 @media (max-width: 767px) and (max-height: 740px) {
@@ -813,16 +820,20 @@
   }
 }
 @media (min-width: 768px) {
+  .hb-swell {
+    --lift: 92px;
+    --sink: 16px;
+  }
   .hb-run.is-live .hb-ground {
-    padding: 26px var(--pad) 36px;
+    padding: 22px var(--pad) 36px;
   }
   .hb-run.is-live .hb-steps {
-    grid-template-columns: 1fr 1fr 1.7fr 1fr;
+    grid-template-columns: 1fr 1fr 2fr 1fr;
     gap: 14px;
-    margin-bottom: 26px;
+    margin-bottom: 18px;
   }
   .hb-steps button {
-    min-height: 52px;
+    min-height: 48px;
     padding-top: 10px;
     font-size: 18px;
   }
@@ -840,6 +851,13 @@
   .hb-run.is-live .hb-words h3 + p {
     margin-top: 4px;
     font-size: clamp(17px, 1.35vw, 20px);
+  }
+}
+/* where the gauges are low in the picture, or the picture is: a lower rise */
+@media (min-width: 768px) and (max-width: 1023px),
+  (min-width: 560px) and (max-height: 599px) {
+  .hb-swell {
+    --lift: 60px;
   }
 }
 @media (min-width: 1024px) {
@@ -1613,6 +1631,30 @@
 .hb-bottom-line figcaption {
   margin-top: 18px;
 }
+/* surface.ts: up out of the water, a line at a time */
+.hb-bottom-line .is-under:not(.is-up) blockquote,
+.hb-bottom-line .is-under:not(.is-up) figcaption {
+  opacity: 0;
+}
+.hb-bottom-line .is-under blockquote span {
+  display: block;
+  white-space: nowrap;
+  transform: translateY(0.75em);
+  opacity: 0;
+}
+.hb-bottom-line .is-under blockquote span + span {
+  text-indent: 0;
+}
+.hb-bottom-line .is-up blockquote span {
+  transform: none;
+  opacity: 1;
+  transition:
+    opacity 900ms calc(var(--line) * 190ms) var(--out),
+    transform 1300ms calc(var(--line) * 190ms) var(--out);
+}
+.hb-bottom-line .is-up figcaption {
+  transition: opacity 700ms calc(var(--lines) * 190ms + 200ms) linear;
+}
 .hbot-page .hb-bottom-line .oh-link {
   color: inherit;
   white-space: nowrap;
@@ -1696,23 +1738,28 @@
   height: calc(var(--base) + (var(--n) - 1) * var(--rise));
   object-fit: cover;
   object-position: 22% 100%;
+  /* where each tread is, down from the top. stair.ts sinks them by --t1 to
+     --t3 and lets them up; the corners are smaller while a step is low. */
+  --y1: calc(var(--rise) + var(--t1, 0px));
+  --y2: var(--t2, 0px);
+  --a: min(var(--round), (var(--y1) - var(--y2)) / 2);
   clip-path: polygon(
-    0 var(--rise),
-    var(--x2) var(--rise),
-    var(--x2) 0,
-    100% 0,
+    0 var(--y1),
+    var(--x2) var(--y1),
+    var(--x2) var(--y2),
+    100% var(--y2),
     100% 100%,
     0 100%
   );
   clip-path: shape(
-    from 0 calc(var(--rise) + var(--round)),
-    arc to var(--round) var(--rise) of var(--round) cw,
-    hline to calc(var(--x2) - var(--round)),
-    arc to var(--x2) calc(var(--rise) - var(--round)) of var(--round) ccw,
-    vline to var(--round),
-    arc to calc(var(--x2) + var(--round)) 0 of var(--round) cw,
+    from 0 calc(var(--y1) + var(--round)),
+    arc to var(--round) var(--y1) of var(--round) cw,
+    hline to calc(var(--x2) - var(--a)),
+    arc to var(--x2) calc(var(--y1) - var(--a)) of var(--a) ccw,
+    vline to calc(var(--y2) + var(--a)),
+    arc to calc(var(--x2) + var(--a)) var(--y2) of var(--a) cw,
     hline to calc(100% - var(--round)),
-    arc to 100% var(--round) of var(--round) cw,
+    arc to 100% calc(var(--y2) + var(--round)) of var(--round) cw,
     vline to calc(100% - var(--round)),
     arc to calc(100% - var(--round)) 100% of var(--round) cw,
     hline to var(--round),
@@ -1724,30 +1771,34 @@
   --n: 3;
 }
 .hb-flow-step + .hb-flow-step img {
+  --y1: calc(2 * var(--rise) + var(--t1, 0px));
+  --y2: calc(var(--rise) + var(--t2, 0px));
+  --y3: var(--t3, 0px);
+  --b: min(var(--round), (var(--y2) - var(--y3)) / 2);
   object-position: 40% 100%;
   clip-path: polygon(
-    0 calc(2 * var(--rise)),
-    var(--x2) calc(2 * var(--rise)),
-    var(--x2) var(--rise),
-    var(--x3) var(--rise),
-    var(--x3) 0,
-    100% 0,
+    0 var(--y1),
+    var(--x2) var(--y1),
+    var(--x2) var(--y2),
+    var(--x3) var(--y2),
+    var(--x3) var(--y3),
+    100% var(--y3),
     100% 100%,
     0 100%
   );
   clip-path: shape(
-    from 0 calc(2 * var(--rise) + var(--round)),
-    arc to var(--round) calc(2 * var(--rise)) of var(--round) cw,
-    hline to calc(var(--x2) - var(--round)),
-    arc to var(--x2) calc(2 * var(--rise) - var(--round)) of var(--round) ccw,
-    vline to calc(var(--rise) + var(--round)),
-    arc to calc(var(--x2) + var(--round)) var(--rise) of var(--round) cw,
-    hline to calc(var(--x3) - var(--round)),
-    arc to var(--x3) calc(var(--rise) - var(--round)) of var(--round) ccw,
-    vline to var(--round),
-    arc to calc(var(--x3) + var(--round)) 0 of var(--round) cw,
+    from 0 calc(var(--y1) + var(--round)),
+    arc to var(--round) var(--y1) of var(--round) cw,
+    hline to calc(var(--x2) - var(--a)),
+    arc to var(--x2) calc(var(--y1) - var(--a)) of var(--a) ccw,
+    vline to calc(var(--y2) + var(--a)),
+    arc to calc(var(--x2) + var(--a)) var(--y2) of var(--a) cw,
+    hline to calc(var(--x3) - var(--b)),
+    arc to var(--x3) calc(var(--y2) - var(--b)) of var(--b) ccw,
+    vline to calc(var(--y3) + var(--b)),
+    arc to calc(var(--x3) + var(--b)) var(--y3) of var(--b) cw,
     hline to calc(100% - var(--round)),
-    arc to 100% var(--round) of var(--round) cw,
+    arc to 100% calc(var(--y3) + var(--round)) of var(--round) cw,
     vline to calc(100% - var(--round)),
     arc to calc(100% - var(--round)) 100% of var(--round) cw,
     hline to var(--round),
@@ -1838,6 +1889,28 @@
     background: var(--ink);
   }
 }
+/* With the script, one canvas draws the line, the stops and the dot that walks
+   up them, and each step carries its own words up. */
+.hb-path > canvas {
+  position: absolute;
+  top: -70px;
+  left: 0;
+  width: 100%;
+  height: calc(100% + 70px);
+  pointer-events: none;
+}
+.hb-path.is-live .hb-climb li {
+  transform: translateY(var(--t, 0px));
+  transition: color 320ms var(--out);
+}
+.hb-path.is-live .hb-climb li.is-ahead {
+  color: rgb(15 31 12 / 58%);
+}
+.hb-path.is-live .hb-climb li::before,
+.hb-path.is-live .hb-climb li::after,
+.hb-path.is-live .hb-climb::before {
+  visibility: hidden;
+}
 .hb-flow-book {
   margin-top: 30px;
   padding-inline: calc(var(--pad) - var(--inset));
@@ -1890,8 +1963,6 @@
   .hb-climb {
     margin-top: 0;
   }
-  .hb-flow-step + .hb-flow-step .hb-climb {
-  }
   /* the line climbs from the first room to the second in the space between */
   .hb-flow-step + .hb-flow-step img {
     --x2: calc(var(--col) + var(--cut) / var(--n));
@@ -1941,6 +2012,25 @@
 }
 .hbot-page .oh-rows details {
   border-bottom: 1px solid var(--rule-strong);
+}
+/* an answer opens to its own height, where the browser can do that */
+@supports (interpolate-size: allow-keywords) {
+  .hbot-page .oh-rows {
+    interpolate-size: allow-keywords;
+  }
+  .hbot-page .oh-rows details::details-content {
+    overflow: hidden;
+    height: 0;
+    opacity: 0;
+    transition:
+      height 380ms var(--out),
+      opacity 260ms linear,
+      content-visibility 380ms allow-discrete;
+  }
+  .hbot-page .oh-rows details[open]::details-content {
+    height: auto;
+    opacity: 1;
+  }
 }
 .hbot-page .oh-rows summary {
   display: grid;
@@ -2106,50 +2196,6 @@
       animation: hb-drift linear both;
       animation-timeline: view();
     }
-    /* the line climbs the stair as it comes up the screen */
-    .hb-flow-step {
-      view-timeline: --stair block;
-    }
-    .hb-climb li::after {
-      animation: hb-climb linear both;
-      animation-timeline: --stair;
-      animation-range: cover 14% cover 27%;
-    }
-    .hb-climb li:nth-child(2)::after {
-      animation-range: cover 27% cover 40%;
-    }
-    @media (min-width: 760px) {
-      .hb-flow {
-        view-timeline: --stair block;
-      }
-      .hb-flow-step {
-        view-timeline: none;
-      }
-      .hb-climb li::after {
-        animation-range: cover 16% cover 24%;
-      }
-      .hb-climb li:nth-child(2)::after {
-        animation-range: cover 24% cover 32%;
-      }
-      .hb-flow-step + .hb-flow-step li::after {
-        animation-range: cover 32% cover 40%;
-      }
-      .hb-flow-step + .hb-flow-step li:nth-child(2)::after {
-        animation-range: cover 40% cover 48%;
-      }
-    }
-  }
-}
-/* along the tread, then up the riser */
-@keyframes hb-climb {
-  from {
-    clip-path: inset(calc(100% - 3px) 100% 0 0);
-  }
-  70% {
-    clip-path: inset(calc(100% - 16px) 0 0 0);
-  }
-  to {
-    clip-path: inset(0);
   }
 }
 @keyframes hb-drift {
@@ -2319,12 +2365,16 @@
             </picture>
           </div>
           <h2 id="hbot-session-title">What a session is like.</h2>
-          <div class="hb-ground">
+          <div class="hb-ground" data-ground>
             <div class="hb-steps">
               <button type="button" data-step="0">Getting in</button>
-              <button type="button" data-step="1">Pressure up</button>
+              <button type="button" data-step="1">
+                <span>Pressure </span><b>up</b>
+              </button>
               <button type="button" data-step="2">Oxygen</button>
-              <button type="button" data-step="3">Pressure down</button>
+              <button type="button" data-step="3">
+                <span>Pressure </span><b>down</b>
+              </button>
             </div>
             <div class="hb-words">
               <div data-words>
@@ -2803,7 +2853,7 @@
   </section>
 
   <section class="hb-who" id="clinic" aria-labelledby="hbot-who-title">
-    <div class="hb-inset hb-path">
+    <div class="hb-inset hb-path" data-stair>
       <h2 id="hbot-who-title">How it works.</h2>
       <ol class="hb-flow">
         <li class="hb-flow-step">
