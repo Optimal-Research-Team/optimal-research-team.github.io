@@ -41,9 +41,9 @@
     
     <noscript></noscript>
     <!-- End Facebook Pixel Code -->
-    <script type="module" crossorigin src="/assets/main-DXX2DmYg.js"></script>
+    <script type="module" crossorigin src="/assets/main-Bn1be_b5.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="stylesheet" crossorigin href="/assets/main-BGCuvIn8.css">
+    <link rel="stylesheet" crossorigin href="/assets/main-D9JfmXIP.css">
       <link data-prerender-head rel="canonical" href="https://www.beoptimal.ca/services/hyperbaric-oxygen-therapy">
     <meta data-prerender-head property="og:title" content="Hyperbaric Oxygen Therapy - Optimal Health">
     <meta data-prerender-head property="og:description" content="Explore physician-supervised hyperbaric oxygen therapy through Optimal. Learn about the protocol, published research, and screening, then book an info call.">
@@ -96,6 +96,8 @@
   --sans: 'Public Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
   --out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --gap: clamp(76px, 10vw, 152px);
+  /* every heading that opens a section */
+  --display: clamp(40px, 6.1vw, 90px);
   /* how far a stage is held in from the page's edges, and its words from its */
   --inset: clamp(8px, 1.4vw, 20px);
   --pad: clamp(20px, 4vw, 64px);
@@ -152,8 +154,8 @@
   line-height: 0.96;
 }
 .hbot-page h2 {
-  font-size: clamp(36px, 5vw, 64px);
-  line-height: 1.02;
+  font-size: var(--display);
+  line-height: 0.98;
 }
 .hbot-page h3 {
   font-family: var(--serif);
@@ -300,13 +302,6 @@
   max-width: 1456px;
   margin-inline: auto;
   padding-inline: var(--inset);
-}
-.hbot-page .hb-card {
-  border-radius: 20px;
-  background: var(--white);
-  box-shadow:
-    0 1px 2px rgb(15 31 12 / 6%),
-    0 24px 60px -24px rgb(15 31 12 / 28%);
 }
 .hbot-page .oh-btn--clear {
   background: rgb(255 252 247 / 82%);
@@ -862,7 +857,7 @@
     width: calc(6.6em + var(--pad));
     text-wrap: wrap;
     padding: clamp(32px, 5.4svh, 60px) 0 0 var(--pad);
-    font-size: clamp(44px, min(4.4vw, 8svh), 68px);
+    font-size: clamp(44px, min(5vw, 8.6svh), 76px);
   }
   .hb-run.is-pinned .hb-stage {
     max-width: clamp(1456px - 2 * var(--inset), 168svh, 2000px);
@@ -1048,8 +1043,6 @@
   }
   .hb-blood-copy h2 {
     max-width: 7.4em;
-    font-size: clamp(48px, 5.8vw, 88px);
-    line-height: 0.94;
   }
   .hb-blood-copy .hb-lead {
     max-width: 27ch;
@@ -1566,14 +1559,19 @@
   animation-duration: 300ms;
 }
 
-/* The one thing to say about it all, over water. */
+/* The one thing to say about it all, over water: the page's words in the sky,
+   and a line from the literature in the lake. */
 .hb-bottom-line {
   position: relative;
   display: grid;
+  align-content: space-between;
+  gap: 40px;
   overflow: hidden;
+  min-height: min(182vw, 800px);
   margin-top: clamp(40px, 5vw, 72px);
+  padding: 34px var(--pad) 32px;
   border-radius: var(--round);
-  background: #b6bfc6;
+  background: #b1bbc3;
 }
 .hb-bottom-line img {
   position: absolute;
@@ -1583,21 +1581,52 @@
   object-fit: cover;
   object-position: 50% 100%;
 }
-.hb-bottom-line > div {
+/* the water, moving (water.ts) */
+.hb-bottom-line canvas {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  pointer-events: none;
+}
+.hb-bottom-line > :is(h3, figure) {
   position: relative;
-  min-height: min(128vw, 760px);
-  padding: 40px var(--pad);
 }
 .hbot-page .hb-bottom-line h3 {
   max-width: 8.4em;
-  font-size: clamp(44px, 6.6vw, 104px);
+  font-size: var(--display);
   line-height: 0.98;
   letter-spacing: -0.045em;
 }
-@media (min-width: 768px) {
-  .hb-bottom-line > div {
-    min-height: clamp(520px, 52vw, 780px);
-    padding-block: clamp(48px, 5.4vw, 88px);
+.hb-bottom-line blockquote {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(26px, 3.5vw, 52px);
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+  /* the opening mark hangs, so the words keep one edge */
+  text-indent: -0.42em;
+  text-wrap: balance;
+}
+.hb-bottom-line blockquote p {
+  max-width: 17.6em;
+}
+.hb-bottom-line figcaption {
+  margin-top: 18px;
+}
+.hbot-page .hb-bottom-line .oh-link {
+  color: inherit;
+  white-space: nowrap;
+}
+@media (min-width: 480px) {
+  .hb-bottom-line {
+    min-height: clamp(720px, 63vw, 920px);
+    padding-block: clamp(40px, 4.6vw, 72px) clamp(36px, 3.8vw, 58px);
+  }
+  .hb-bottom-line blockquote {
+    font-size: clamp(32px, 3.6vw, 52px);
+  }
+  .hb-bottom-line figcaption {
+    margin-top: clamp(18px, 1.8vw, 28px);
   }
 }
 
@@ -1836,8 +1865,6 @@
     z-index: 1;
     align-self: start;
     padding: 0;
-    font-size: clamp(48px, 7vw, 104px);
-    line-height: 1;
   }
   /* one stair, five columns: two in the first room, three in the second */
   .hb-flow {
@@ -1892,7 +1919,8 @@
   }
   .hb-climb li {
     padding-right: 14px;
-    font-size: clamp(16px, 1.4vw, 19px);
+    font-size: clamp(16px, 1.4vw, 20px);
+    line-height: 1.36;
   }
   .hb-flow-book {
     display: none;
@@ -1906,26 +1934,27 @@
 }
 .hb-faq-grid {
   display: grid;
-  gap: 26px;
-  padding: 40px var(--pad) 12px;
+  gap: 28px;
 }
 .hbot-page .oh-rows {
-  border-top: 1px solid var(--rule);
+  border-top: 1.5px solid var(--ink);
 }
 .hbot-page .oh-rows details {
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule-strong);
 }
 .hbot-page .oh-rows summary {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 20px;
   column-gap: 20px;
   align-items: center;
-  min-height: 72px;
-  padding: 18px 0;
+  min-height: 76px;
+  padding: 20px 0;
   list-style: none;
-  font-size: clamp(18px, 1.6vw, 20px);
-  font-weight: 600;
-  line-height: 1.3;
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.05vw, 29px);
+  line-height: 1.18;
+  letter-spacing: -0.022em;
+  text-wrap: pretty;
   cursor: pointer;
 }
 .hbot-page .oh-rows summary::-webkit-details-marker {
@@ -1936,7 +1965,7 @@
   justify-self: center;
   width: 9px;
   height: 9px;
-  border: solid var(--muted);
+  border: solid currentColor;
   border-width: 0 1.5px 1.5px 0;
   transform: translateY(-2px) rotate(45deg);
   transition: transform 150ms var(--out);
@@ -1944,10 +1973,15 @@
 .hbot-page .oh-rows details[open] summary::after {
   transform: translateY(2px) rotate(-135deg);
 }
+@media (hover: hover) {
+  .hbot-page .oh-rows summary:hover {
+    color: var(--go);
+  }
+}
 .hbot-page .oh-rows details > p {
-  max-width: 64ch;
-  padding: 0 40px 24px 0;
-  color: var(--muted);
+  max-width: 60ch;
+  padding: 2px 40px 28px 0;
+  color: rgb(15 31 12 / 80%);
   text-wrap: pretty;
 }
 @supports (interpolate-size: allow-keywords) {
@@ -1967,9 +2001,8 @@
 }
 @media (min-width: 1024px) {
   .hb-faq-grid {
-    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 72px;
-    padding-block: clamp(56px, 6vw, 88px) clamp(40px, 5vw, 72px);
   }
   .hb-faq h2 {
     position: sticky;
@@ -2010,6 +2043,10 @@
   gap: 18px;
   padding: 40px var(--pad) min(82vw, 560px);
 }
+.hb-close-copy h2 {
+  max-width: 7.4em;
+  text-wrap: wrap;
+}
 .hb-close-copy .oh-btn {
   margin-top: 26px;
 }
@@ -2037,10 +2074,6 @@
   .hb-close-copy > div {
     padding-top: 10px;
   }
-  .hb-close-copy h2 {
-    font-size: clamp(48px, 5.4vw, 84px);
-    line-height: 0.98;
-  }
   .hb-close-copy .hb-lead {
     max-width: 42ch;
   }
@@ -2053,15 +2086,22 @@
   font-size: 15px;
   line-height: 1.5;
 }
-.hb-disclosure p {
-  max-width: 92ch;
+@media (min-width: 900px) {
+  .hb-disclosure {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr;
+    gap: 14px 64px;
+  }
+  /* the long one stands beside the two short ones */
+  .hb-disclosure p:nth-child(2) {
+    grid-area: 1 / 2 / span 2;
+  }
 }
 
 /* ---------- Photographs drift a little inside their frames ---------- */
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .hb-bottom-line img,
     .hb-close-stage img {
       animation: hb-drift linear both;
       animation-timeline: view();
@@ -2405,7 +2445,7 @@
             />
             <h3>Longer telomeres</h3>
             <span class="hb-area-line"
-              >In the blood of 35 healthy adults, 64 and older.</span
+              >In the blood of 35 healthy adults, 64&nbsp;and&nbsp;older.</span
             >
             <span class="hb-area-open"><span>The research</span></span>
           </summary>
@@ -2491,7 +2531,7 @@
             />
             <h3>Denser collagen</h3>
             <span class="hb-area-line"
-              >In skin samples from 13 healthy men.</span
+              >In skin samples&nbsp;from 13&nbsp;healthy&nbsp;men.</span
             >
             <span class="hb-area-open"><span>The research</span></span>
           </summary>
@@ -2717,31 +2757,47 @@
       </div>
     </div>
     <div class="hb-inset">
-      <div class="hb-bottom-line">
+      <div class="hb-bottom-line" data-water>
         <picture>
           <source
-            media="(max-width: 767px)"
-            srcset="/images/hbot/lake-tall-900.webp"
+            media="(max-width: 479px)"
+            srcset="/images/hbot/still-lake-tall-900.webp"
             width="900"
-            height="1527"
+            height="1640"
           />
           <img
-            src="/images/hbot/lake-2400.webp"
+            src="/images/hbot/still-lake-2400.webp"
             srcset="
-              /images/hbot/lake-1600.webp 1600w,
-              /images/hbot/lake-2400.webp 2400w
+              /images/hbot/still-lake-1600.webp 1600w,
+              /images/hbot/still-lake-2400.webp 2400w
             "
-            sizes="96vw"
+            sizes="(max-width: 1100px) 1100px, 96vw"
             width="2400"
-            height="1346"
+            height="1600"
             alt=""
             loading="lazy"
             decoding="async"
           />
         </picture>
-        <div>
-          <h3>A promising new wellness therapy.</h3>
-        </div>
+        <h3>A promising new wellness therapy.</h3>
+        <figure>
+          <blockquote cite="https://doi.org/10.1016/j.redox.2022.102352">
+            <p>
+              “The therapeutic targets of HBOT overlap considerably with those
+              of aging and age-related diseases.”
+            </p>
+          </blockquote>
+          <figcaption>
+            From a 2022 review in
+            <a
+              class="oh-link oh-link--out"
+              href="https://doi.org/10.1016/j.redox.2022.102352"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Redox Biology</a
+            >
+          </figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -2813,8 +2869,8 @@
   </section>
 
   <section class="hb-faq" id="faq" aria-labelledby="hbot-faq-title">
-    <div class="hb-inset">
-      <div class="hb-card hb-faq-grid">
+    <div class="hb-wrap">
+      <div class="hb-faq-grid">
         <h2 id="hbot-faq-title">Frequently asked questions.</h2>
         <div class="oh-rows">
           <details open>
@@ -2916,7 +2972,9 @@
           />
         </picture>
         <div class="hb-close-copy">
-          <h2 id="hbot-book-title">Curious whether HBOT is right for you?</h2>
+          <h2 id="hbot-book-title">
+            Curious whether HBOT is right for&nbsp;you?
+          </h2>
           <div>
             <p class="hb-lead">
               Start with a conversation. No obligation, no pressure. Just a
