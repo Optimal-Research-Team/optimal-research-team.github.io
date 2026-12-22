@@ -1,0 +1,1 @@
+import{u as o}from"./main-B13uf_el.js";function n(){return o("svg",{xmlns:"http://www.w3.org/2000/svg",fill:"none",viewBox:"0 0 24 24","stroke-width":"2",stroke:"currentColor",class:"size-5",children:o("path",{"stroke-linecap":"round","stroke-linejoin":"round",d:"M12 4.5v15m7.5-7.5h-15"})})}export{n as P};
