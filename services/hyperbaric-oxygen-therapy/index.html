@@ -41,9 +41,9 @@
     
     <noscript></noscript>
     <!-- End Facebook Pixel Code -->
-    <script type="module" crossorigin src="/assets/main-BKoGx-h2.js"></script>
+    <script type="module" crossorigin src="/assets/main-CR4h4CuJ.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="stylesheet" crossorigin href="/assets/main-C03DLrGY.css">
+    <link rel="stylesheet" crossorigin href="/assets/main-D6uPZ_HU.css">
       <link data-prerender-head rel="canonical" href="https://www.beoptimal.ca/services/hyperbaric-oxygen-therapy">
     <meta data-prerender-head property="og:title" content="Hyperbaric Oxygen Therapy - Optimal Health">
     <meta data-prerender-head property="og:description" content="Explore physician-supervised hyperbaric oxygen therapy through Optimal. Learn about the protocol, published research, and screening, then book an info call.">
@@ -223,50 +223,6 @@
 @media (min-width: 641px) {
   .hbot-page .oh-btn {
     min-height: 52px;
-  }
-}
-.hbot-page .oh-ring {
-  position: relative;
-  display: inline-block;
-  margin-inline: 0.07em 0.12em;
-}
-.hbot-page .oh-ring::after {
-  content: '';
-  position: absolute;
-  inset: 0.08em -0.13em -0.06em;
-  border: 1.5px solid var(--go);
-  border-radius: 50%;
-  transform: rotate(-4deg);
-  pointer-events: none;
-}
-@media (min-width: 768px) {
-  .hbot-page .oh-ring::after {
-    border-width: 2px;
-  }
-}
-/* In the first screen the ring is drawn as you arrive. Then it takes three
-   slow breaths, at the pace of someone at rest, and stays still. */
-@property --drawn {
-  syntax: '<angle>';
-  inherits: false;
-  initial-value: 360deg;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .hb-hero-copy .oh-ring::after {
-    mask: conic-gradient(from 200deg, #000 var(--drawn), transparent 0);
-    animation:
-      hb-draw 1300ms 500ms cubic-bezier(0.6, 0, 0.2, 1) both,
-      hb-breath 5400ms 2000ms ease-in-out 3;
-  }
-}
-@keyframes hb-draw {
-  from {
-    --drawn: 0deg;
-  }
-}
-@keyframes hb-breath {
-  50% {
-    transform: rotate(-4deg) scale(1.045, 1.075);
   }
 }
 .hbot-page .oh-link {
@@ -493,9 +449,6 @@
     font-size: clamp(40px, 13vw, 72px);
     line-height: 0.96;
     text-wrap: wrap;
-  }
-  .hb-hero-copy h1 .oh-ring {
-    margin-inline: 0 0.1em;
   }
   .hbot-page .hb-hero-copy .hb-lead {
     margin-top: 14px;
@@ -2260,9 +2213,7 @@
         </div>
       </div>
       <div class="hb-wrap hb-hero-copy">
-        <h1 id="hbot-title">
-          Hyperbaric <span class="oh-ring">oxygen</span> therapy.
-        </h1>
+        <h1 id="hbot-title">Hyperbaric oxygen therapy.</h1>
         <p class="hb-lead">A longevity wellness treatment.</p>
         <div class="oh-actions">
           <a
