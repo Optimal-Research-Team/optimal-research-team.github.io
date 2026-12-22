@@ -41,9 +41,9 @@
     
     <noscript></noscript>
     <!-- End Facebook Pixel Code -->
-    <script type="module" crossorigin src="/assets/main-DUjlO9z2.js"></script>
+    <script type="module" crossorigin src="/assets/main-DHbh9iqK.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="stylesheet" crossorigin href="/assets/main-C0kRn2J4.css">
+    <link rel="stylesheet" crossorigin href="/assets/main-CoNiyCWb.css">
       <link data-prerender-head rel="canonical" href="https://www.beoptimal.ca/services/hyperbaric-oxygen-therapy">
     <meta data-prerender-head property="og:title" content="Hyperbaric Oxygen Therapy - Optimal Health">
     <meta data-prerender-head property="og:description" content="Explore physician-supervised hyperbaric oxygen therapy through Optimal. Learn about the protocol, published research, and screening, then book an info call.">
@@ -61,10 +61,14 @@
 <style>/* ==========================================================================
    Hyperbaric oxygen therapy, on Optimal design system v2 ("into range").
 
-   The clinic voice: Castoro headings in ink, upright, no coloured word. Paper
-   ground (cream), white panels, green only as ink. One ring, round "quiet".
-   The page's one large idea is a session you scroll through: a 3-D chamber,
-   the pressure line and the words all follow the same number.
+   Led by pictures. A person at rest; a chamber to scroll through; oxygen
+   going into the blood and out again; four things researchers have looked at,
+   each a picture that opens; the real room and its real gauges. White cards
+   lie over the pictures and carry the facts.
+
+   The clinic voice: Castoro headings in ink, upright, no coloured word. Cream
+   ground, one ring, round "quiet". Orange is used for one thing: the fall in
+   oxygen. The photographs' own orange is the same colour.
 
    The .oh- classes are the design system's own (components.css, patterns.css,
    v2.0 draft), copied here and scoped, because the site does not load it yet.
@@ -85,7 +89,11 @@
   --serif: Castoro, 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
   --sans: 'Public Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
   --out: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --gap: clamp(84px, 10.5vw, 152px);
+  --gap: clamp(76px, 10vw, 152px);
+  /* how far a stage is held in from the page's edges, and its words from its */
+  --inset: clamp(8px, 1.4vw, 20px);
+  --pad: clamp(20px, 4vw, 64px);
+  --round: clamp(18px, 1.7vw, 24px);
 
   width: 100%;
   background: var(--cream);
@@ -277,138 +285,257 @@
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E")
     center / contain no-repeat;
 }
-.hbot-page .oh-panel {
+
+/* ---------- Stages, cards, photographs ---------- */
+
+/* A stage is a picture as wide as the page, held a little in from its edges.
+   Its widest is set so that the words on it start where the page's words do. */
+.hb-inset {
+  width: 100%;
+  max-width: 1456px;
+  margin-inline: auto;
+  padding-inline: var(--inset);
+}
+.hbot-page .hb-card {
+  border-radius: 20px;
   background: var(--white);
-  border: 1px solid var(--rule);
-  border-radius: 16px;
+  box-shadow:
+    0 1px 2px rgb(15 31 12 / 6%),
+    0 24px 60px -24px rgb(15 31 12 / 28%);
+}
+.hb-shot {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--round);
+}
+.hb-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hbot-page .oh-btn--light {
+  background: var(--cream);
+  color: var(--ink);
+}
+.hbot-page .oh-btn--clear {
+  background: rgb(255 252 247 / 8%);
+  color: var(--cream);
+  box-shadow: inset 0 0 0 1.5px rgb(255 252 247 / 60%);
+}
+.hbot-page .oh-btn--light:active,
+.hbot-page .oh-btn--clear:active {
+  background: #e9e6dd;
+  color: var(--ink);
+}
+@media (hover: hover) {
+  .hbot-page .oh-btn--light:hover {
+    background: var(--white);
+  }
+  .hbot-page .oh-btn--clear:hover {
+    background: var(--cream);
+    color: var(--ink);
+  }
 }
 
 /* ---------- The first screen ---------- */
 
-.hb-hero {
-  padding-top: 152px;
-}
-.hb-hero-grid {
+.hb-hero-stage {
+  position: relative;
   display: grid;
-  gap: 32px;
-}
-.hb-hero-copy {
-  display: grid;
-  justify-items: start;
-  gap: 22px;
-}
-.hb-hero-copy h1 .hb-label {
-  margin-bottom: 18px;
-}
-.hb-hero-copy .hb-lead {
-  max-width: 34ch;
-}
-.hb-hero-copy .oh-actions {
-  margin-top: 6px;
+  overflow: hidden;
+  background: #111b10;
+  color: var(--cream);
 }
 .hb-hero-photo {
-  position: relative;
+  position: absolute;
+  inset: 0;
   overflow: hidden;
-  border-radius: 24px;
 }
 .hb-hero-photo img {
   width: 100%;
   height: 100%;
-  aspect-ratio: 5 / 4;
   object-fit: cover;
-  object-position: 42% 60%;
+  animation: hb-settle 2400ms var(--out) both;
 }
-.hb-hero-photo figcaption {
-  position: absolute;
-  left: 14px;
-  bottom: 14px;
-  padding: 10px 14px;
-  border: 1px solid rgb(255 255 255 / 55%);
-  border-radius: 14px;
-  background: rgb(255 252 247 / 72%);
-  backdrop-filter: blur(16px) saturate(1.15);
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.3;
+@keyframes hb-settle {
+  from {
+    transform: scale(1.045);
+  }
 }
-.hb-terms {
+.hb-hero-copy {
+  position: relative;
   display: grid;
-  margin-top: 28px;
+  justify-items: start;
 }
-.hb-terms li {
-  padding: 15px 0;
-  border-top: 1px solid var(--rule);
-  font-size: 16px;
-  line-height: 1.4;
+.hbot-page .hb-hero-copy h1 {
+  font-size: clamp(64px, 18.6vw, 92px);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
 }
-@media (max-width: 640px) {
+.hb-hero-copy h1 .hb-label {
+  margin-bottom: 14px;
+}
+.hb-hero-copy .hb-lead {
+  max-width: 25ch;
+  margin-top: 18px;
+  color: rgb(255 252 247 / 88%);
+}
+.hb-hero-copy .oh-actions {
+  margin-top: 24px;
+}
+.hb-hero-copy .oh-ring::after {
+  border-color: rgb(255 252 247 / 82%);
+}
+@media (max-width: 899px) {
+  .hb-hero-stage {
+    min-height: max(640px, calc(100svh - 24px));
+    align-items: end;
+    padding-bottom: 28px;
+  }
+  /* the picture fills the top; the words stand on the dark below it */
+  .hb-hero-photo {
+    bottom: auto;
+    height: 64%;
+  }
+  .hb-hero-photo img {
+    object-position: 50% 34%;
+  }
+  .hb-hero-photo::after {
+    content: '';
+    position: absolute;
+    inset: 34% 0 -1px;
+    background: linear-gradient(
+      rgb(17 27 16 / 0%),
+      rgb(17 27 16 / 34%) 30%,
+      rgb(17 27 16 / 74%) 60%,
+      #111b10 96%
+    );
+  }
+  /* one thing to do on a phone; the evidence is a short scroll away */
+  .hb-hero-copy .oh-btn--clear {
+    display: none;
+  }
   .hb-hero-copy .oh-actions,
   .hb-hero-copy .oh-btn {
     width: 100%;
   }
   .hb-hero-copy .hb-lead {
-    max-width: none;
+    max-width: 30ch;
+  }
+  .hb-hero-copy .oh-btn {
+    max-width: 480px;
   }
 }
-@media (min-width: 640px) {
-  .hb-terms {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 32px;
-  }
-}
-@media (min-width: 1024px) {
-  .hb-hero {
-    padding-top: 152px;
-  }
-  .hb-hero-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
-    gap: 56px;
-    align-items: stretch;
-  }
-  .hb-hero-copy {
-    align-content: center;
-    gap: 28px;
-    padding-block: 24px;
-  }
-  .hb-hero-copy h1 .hb-label {
-    margin-bottom: 26px;
-    font-size: 18px;
-  }
-  .hb-hero-photo {
-    min-height: clamp(460px, calc(100svh - 270px), 700px);
+@media (min-width: 900px) {
+  .hb-hero-stage {
+    --hero: clamp(620px, 100svh - 124px, 940px);
+
+    min-height: var(--hero);
+    align-items: end;
+    padding-bottom: clamp(44px, 6.4vh, 76px);
   }
   .hb-hero-photo img {
-    position: absolute;
-    inset: 0;
-    aspect-ratio: auto;
+    object-position: 74% 40%;
   }
-  .hb-hero-photo figcaption {
-    left: 20px;
-    bottom: 20px;
-    font-size: 15px;
+  .hbot-page .hb-hero-copy h1 {
+    max-width: 4.6em;
+    /* three lines, in what is left under the menu and over the button */
+    font-size: clamp(66px, min(8.6vw, (var(--hero) - 424px) / 2.76), 148px);
   }
+  .hb-hero-copy h1 .hb-label {
+    margin-bottom: clamp(14px, 2.8svh, 26px);
+    font-size: 18px;
+  }
+  .hb-hero-copy .hb-lead {
+    margin-top: clamp(18px, 2.8svh, 26px);
+  }
+  .hb-hero-copy .oh-actions {
+    margin-top: clamp(20px, 3.3svh, 30px);
+  }
+}
+
+/* What it is, in four plain facts, at the foot of the first screen. */
+.hb-terms {
+  display: grid;
+  gap: 24px;
+  padding-block: 30px 0;
+}
+.hb-terms > p {
+  max-width: 34ch;
+  font-size: 19px;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.hb-terms dl {
+  display: grid;
+}
+.hb-terms dl > div {
+  padding: 14px 0 15px;
+  border-top: 1px solid var(--rule);
+}
+.hb-terms dt {
+  font-weight: 600;
+}
+.hb-terms dd {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.4;
+}
+@media (min-width: 640px) {
+  .hb-terms dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 28px;
+  }
+}
+@media (min-width: 1100px) {
   .hb-terms {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    margin-top: 40px !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
+    gap: 64px;
+    align-items: center;
+    padding-block: 26px;
+  }
+  .hb-terms dl {
+    column-gap: 0;
+  }
+  .hb-terms dl > div {
+    padding: 4px 24px;
+    border-top: 0;
+    border-left: 1px solid var(--rule);
   }
 }
 
 /* ---------- The session ---------- */
 
 .hb-session {
-  padding-top: var(--gap);
+  padding-top: clamp(56px, 6vw, 88px);
 }
-
-/* Without the script: the first still, then the four steps as a list. */
-.hb-scene {
+.hb-pin {
+  padding-inline: var(--inset);
+}
+.hb-stage {
+  position: relative;
   display: grid;
-  gap: 20px;
+  gap: 24px;
+  overflow: hidden;
+  max-width: calc(1456px - 2 * var(--inset));
+  margin-inline: auto;
+  padding: 40px var(--pad) 32px;
+  border-radius: var(--round);
+  background: linear-gradient(rgb(231 236 225 / 0%) 58%, #dfe6d8 82%),
+    radial-gradient(90% 78% at 62% 30%, #dde5d6 0, #c9d4c1 48%, #b4c3ab 100%);
 }
+.hb-stage > :is(h2, .hb-words, .hb-line) {
+  position: relative;
+  z-index: 2;
+}
+/* Without the script: the first still, then the four steps as a list. */
 .hb-chamber {
   position: relative;
+  z-index: 1;
   aspect-ratio: 3 / 2;
+  pointer-events: none;
 }
-.hb-chamber :is(img, canvas) {
+.hb-chamber img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -417,6 +544,18 @@
 }
 .hb-chamber .hb-later {
   display: none;
+}
+.hb-stage canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 420ms ease;
+}
+.hb-stage.is-drawn canvas {
+  opacity: 1;
 }
 .hb-words {
   display: grid;
@@ -428,29 +567,6 @@
 }
 .hb-line {
   display: none;
-}
-.hb-after {
-  display: grid;
-  border-bottom: 1px solid var(--rule);
-}
-.hb-after > div {
-  padding: 22px 0 24px;
-  border-top: 1px solid var(--rule);
-}
-.hb-after dt {
-  font-weight: 600;
-}
-.hb-after dd {
-  margin-top: 6px;
-  color: var(--muted);
-  text-wrap: pretty;
-}
-@media (min-width: 900px) {
-  .hb-after {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: 40px;
-    border-bottom: 0;
-  }
 }
 
 /* With it: one scene. */
@@ -483,15 +599,8 @@
 .hb-run.is-live .hb-chamber img.is-on {
   opacity: 1;
 }
-.hb-chamber canvas {
-  opacity: 0;
-  transition: opacity 420ms ease;
-}
-.hb-chamber.is-drawn canvas {
-  opacity: 1;
-}
 /* the still steps back once the object has faded in over it */
-.hb-run.is-live .hb-chamber.is-drawn img {
+.hb-run.is-live .hb-stage.is-drawn .hb-chamber img {
   opacity: 0;
   transition: opacity 240ms 420ms ease;
 }
@@ -500,12 +609,18 @@
 .hb-line {
   --x: 0;
   --y: 0;
+
+  padding: 22px 22px 10px;
+  border-radius: 18px;
+  background: rgb(255 252 247 / 86%);
+  backdrop-filter: blur(18px);
 }
 .hb-plot {
   position: relative;
-  height: 78px;
+  height: 58px;
 }
-.hb-plot svg {
+.hb-plot svg,
+.hb-swing-plot svg {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -534,15 +649,19 @@
 .hb-done .hb-o2 {
   stroke: var(--go);
 }
-.hb-dot {
+.hb-dot,
+.hb-swing-dot {
   position: absolute;
   left: calc(var(--x) * 100%);
-  top: calc((90 - 76 * var(--y)) / 104 * 100%);
   width: 16px;
   height: 16px;
   margin: -8px 0 0 -8px;
   border-radius: 50%;
   background: var(--go);
+  box-shadow: 0 0 0 4px var(--white);
+}
+.hb-dot {
+  top: calc((90 - 76 * var(--y)) / 104 * 100%);
 }
 .hb-steps {
   display: grid;
@@ -557,7 +676,7 @@
   background: none;
   color: var(--muted);
   font: 600 15px/1.2 var(--sans);
-  letter-spacing: -0.012em;
+  letter-spacing: -0.02em;
   text-align: left;
   cursor: pointer;
   transition: color 150ms var(--out);
@@ -572,76 +691,140 @@
   text-decoration-thickness: 2px;
   text-underline-offset: 6px;
 }
-@media (max-width: 359px) {
-  .hb-steps button {
-    font-size: 14px;
-  }
-}
 
 /* Pinned while it is scrolled through. */
 .hb-run.is-pinned {
-  height: calc(100svh + 190vh);
+  height: calc(100svh + 210vh);
 }
 .hb-run.is-pinned .hb-pin {
   position: sticky;
   top: 0;
   height: 100svh;
-  display: grid;
-  align-items: center;
+  padding-block: var(--inset);
 }
-.hb-run:not(.is-pinned) {
-  padding-block: 32px 56px;
+.hb-run.is-pinned .hb-stage {
+  height: 100%;
 }
 @media (max-width: 1023px) {
-  .hb-run .hb-scene {
-    gap: 10px;
-    max-width: 760px;
+  .hb-stage > h2 {
+    font-size: clamp(30px, 8.4vw, 48px);
   }
-  .hb-run .hb-chamber {
-    margin-inline: calc(var(--site-content-gutter, 24px) * -1);
-  }
-  .hb-run.is-live .hb-line {
-    order: 1;
+  .hb-run.is-live .hb-chamber {
+    margin-inline: calc(var(--pad) * -1.6);
   }
   .hb-run.is-live .hb-words {
-    order: 2;
-    min-height: 190px;
-    align-content: start;
+    align-content: end;
+    min-height: 178px;
+  }
+  .hb-run.is-live .hb-words p {
+    font-size: 17px;
+    line-height: 1.45;
+  }
+  .hb-run.is-pinned .hb-stage {
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    gap: 14px;
+    padding: 34px var(--pad) 14px;
+  }
+  .hb-run.is-pinned .hb-chamber {
+    aspect-ratio: auto;
+  }
+  .hb-run.is-live .hb-line {
+    margin-inline: calc(var(--pad) * -1 + 14px);
+    padding: 20px 18px 4px;
   }
   .hb-run.is-live .hb-line .hb-note {
     display: none;
   }
+  .hb-plot {
+    height: 44px;
+  }
+}
+/* a phone with its browser's bars showing: everything a little closer */
+@media (max-width: 1023px) and (max-height: 740px) {
+  .hb-run.is-pinned .hb-stage {
+    gap: 8px;
+    padding-top: 24px;
+    padding-bottom: 10px;
+  }
+  .hb-run.is-live .hb-words {
+    min-height: 156px;
+  }
+  .hb-run.is-live .hb-words h3 {
+    font-size: 24px;
+  }
+  .hb-run.is-live .hb-words h3 + p {
+    margin-top: 6px;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .hb-run.is-live .hb-line {
+    padding: 16px 16px 0;
+  }
+  .hb-plot {
+    height: 32px;
+  }
+}
+@media (min-width: 600px) and (max-width: 1023px) {
+  .hb-run.is-live .hb-chamber {
+    margin-inline: 0;
+  }
+}
+@media (max-width: 359px) {
+  .hb-run.is-live .hb-steps button[aria-current] {
+    text-decoration: none;
+  }
+}
+@media (max-width: 429px) {
+  .hb-steps button {
+    font-size: 14px;
+    letter-spacing: -0.03em;
+  }
 }
 @media (min-width: 1024px) {
-  .hb-run .hb-scene {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
+  .hb-stage {
+    grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 2.45fr);
     column-gap: 24px;
-    row-gap: 8px;
-    align-items: center;
+    min-height: 720px;
+    padding: 48px var(--pad) 28px;
   }
-  .hb-run .hb-words {
+  .hb-run.is-pinned .hb-stage {
+    min-height: 0;
+    padding-top: clamp(40px, 7svh, 72px);
+  }
+  .hb-stage > h2 {
     grid-area: 1 / 1;
+    width: 6.7em;
+    font-size: clamp(44px, min(4.4vw, 8svh), 68px);
   }
-  .hb-run .hb-chamber {
-    grid-area: 1 / 2;
-    width: 100%;
-    max-width: calc((100svh - 240px) * 1.5);
-    justify-self: end;
+  .hb-run.is-live .hb-words {
+    grid-area: 2 / 1;
+    align-self: center;
   }
-  .hb-run .hb-line {
+  .hb-run:not(.is-live) .hb-words {
     grid-column: 1 / -1;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .hb-chamber {
+    grid-area: 1 / 2 / 3 / 3;
+    width: 100%;
+    max-width: calc((100svh - 270px) * 1.5);
+    align-self: center;
+    justify-self: end;
+    margin-right: -12px;
+  }
+  .hb-line {
+    grid-column: 1 / -1;
+    padding: 26px 28px 12px;
   }
   .hb-words h3 {
-    font-size: 40px;
+    font-size: 36px;
     letter-spacing: -0.035em;
     line-height: 1.04;
   }
   .hb-words h3 + p {
-    margin-top: 16px;
+    margin-top: 14px;
+    max-width: 32ch;
     font-size: 19px;
-  }
-  .hb-plot {
-    height: 88px;
   }
   /* each word starts where its part of the line does */
   .hb-steps {
@@ -653,7 +836,18 @@
     font-size: 16px;
   }
   .hb-line .hb-note {
-    margin-top: 6px;
+    position: absolute;
+    right: 28px;
+    bottom: 22px;
+    left: 88%;
+    display: none;
+  }
+}
+@media (min-width: 1280px) {
+  .hb-line .hb-note {
+    position: static;
+    display: block;
+    padding-bottom: 8px;
   }
 }
 
@@ -662,39 +856,47 @@
 .hb-how {
   padding-top: var(--gap);
 }
-.hb-how-grid {
-  display: grid;
-  gap: 40px;
+.hb-plasma {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--round);
+  background: #f9f5ec;
+}
+.hb-plasma > img,
+.hb-plasma > canvas {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+.hb-plasma > img {
+  object-fit: cover;
 }
 .hb-how-copy {
+  position: relative;
+  padding: 40px var(--pad) 0;
+}
+.hb-how-copy .hb-lead {
+  margin-top: 18px;
+}
+.hb-how-card {
+  position: relative;
   display: grid;
-  gap: 20px;
-}
-.hb-how-copy h2 {
-  margin-bottom: 6px;
-}
-.hb-how-copy p:not(.hb-lead) {
-  max-width: 58ch;
+  gap: 30px;
+  margin: -56px 14px 0;
+  padding: 26px 22px 28px;
 }
 .hb-swing {
-  align-self: center;
-  padding: 26px 22px 24px;
-  border: 1px solid var(--rule);
-  border-radius: 24px;
-  background: var(--white);
+  --x: 0.145;
+  --y: 1;
 }
 .hb-swing figcaption {
   font-weight: 600;
-  line-height: 1.35;
 }
 .hb-swing-plot {
   position: relative;
-  margin-block: 30px 22px;
-}
-.hb-swing-plot svg {
-  width: 100%;
-  height: clamp(170px, 20vw, 250px);
-  overflow: visible;
+  height: 112px;
+  margin-top: 20px;
 }
 .hb-swing-plot path {
   fill: none;
@@ -703,57 +905,148 @@
   vector-effect: non-scaling-stroke;
 }
 .hb-air {
-  stroke: var(--go);
-  stroke-width: 5px;
+  stroke: var(--rule);
+  stroke-width: 1px;
 }
 .hb-level {
-  stroke: var(--rule-strong);
-  stroke-width: 1.5px;
+  stroke: var(--go);
+  stroke-width: 2px;
 }
 .hb-fall {
   stroke: var(--mustard);
-  stroke-width: 5px;
+  stroke-width: 4px;
 }
-.hb-swing-high,
-.hb-swing-low {
+.hb-swing-dot {
+  display: none;
+  top: calc((150 - 124 * var(--y)) / 176 * 100%);
+  pointer-events: none;
+}
+.hb-swing.is-live .hb-swing-dot {
   display: block;
-  font-size: 16px;
-  line-height: 1.35;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
 }
-.hb-swing-high {
-  margin-bottom: 4px;
+/* the real slider lies over the curve; the dot above is what is seen of it */
+.hb-swing-plot input {
+  position: absolute;
+  inset: -8px -11px;
+  width: calc(100% + 22px);
+  height: calc(100% + 16px);
+  margin: 0;
+  opacity: 0;
+  cursor: grab;
+  touch-action: pan-y;
 }
-.hb-swing-low {
-  margin-top: -8px;
+.hb-swing-plot input:active {
+  cursor: grabbing;
 }
-.hb-key {
-  display: grid;
-  grid-template-columns: 12px minmax(0, 1fr);
-  gap: 12px;
-  align-items: start;
-  padding-top: 18px;
-  border-top: 1px solid var(--rule);
-  font-size: 16px;
-  line-height: 1.4;
+.hb-swing-plot:has(input:focus-visible) {
+  outline: 2px solid var(--go);
+  outline-offset: 10px;
+  border-radius: 4px;
 }
-.hb-key i {
-  width: 5px;
-  height: 20px;
-  margin: 1px 0 0 3px;
-  border-radius: 3px;
-  background: var(--mustard);
-  transform: rotate(-22deg);
+.hb-swing-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+  margin-top: 6px;
+}
+.hb-swing-now {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.hbot-page .hb-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 4px 0 10px;
+  border: 0;
+  background: none;
+  color: var(--go);
+  font: 600 16px/1 var(--sans);
+  cursor: pointer;
+}
+.hb-play::before {
+  content: '';
+  width: 11px;
+  height: 13px;
+  border: solid currentColor;
+  border-width: 0 4px;
+}
+.hb-play.is-paused::before {
+  width: 0;
+  height: 0;
+  border-width: 7px 0 7px 11px;
+  border-color: transparent currentColor;
 }
 .hb-swing .hb-note {
-  margin: 6px 0 0 24px;
+  margin-top: 10px;
+}
+.hb-key {
+  color: #a85a08;
+  font-weight: 600;
+}
+.hb-how-why {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+@media (max-width: 1023px) {
+  .hb-plasma {
+    padding-bottom: min(109vw, 586px);
+  }
+  .hb-plasma > img,
+  .hb-plasma > canvas {
+    top: auto;
+    bottom: 0;
+    height: min(112vw, 604px);
+  }
+  .hb-plasma > img {
+    object-position: 82% 50%;
+    mask: linear-gradient(transparent, #000 22%);
+  }
 }
 @media (min-width: 1024px) {
-  .hb-how-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
-    gap: 88px;
+  .hb-plasma {
+    min-height: clamp(600px, 52vw, 860px);
   }
-  .hb-swing {
-    padding: 36px 40px 34px !important;
+  .hb-plasma > img,
+  .hb-plasma > canvas {
+    top: 0;
+  }
+  .hb-plasma > img {
+    object-position: 100% 40%;
+  }
+  .hb-how-copy {
+    max-width: calc(var(--pad) + 560px);
+    padding-top: clamp(56px, 6vw, 92px);
+  }
+  .hb-how-copy h2 {
+    font-size: clamp(56px, 6vw, 88px);
+    line-height: 0.96;
+  }
+  .hb-how-copy .hb-lead {
+    max-width: 38ch;
+    margin-top: 26px;
+  }
+  .hb-how-card {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 64px;
+    margin: -168px var(--pad) 0;
+    padding: 40px 44px;
+  }
+  .hb-swing-plot {
+    height: 136px;
+  }
+  .hb-swing-now {
+    font-size: 26px;
   }
 }
 
@@ -763,88 +1056,136 @@
   padding-top: var(--gap);
 }
 .hb-areas {
-  margin-top: 40px;
+  margin-top: clamp(32px, 4vw, 56px);
 }
-.hbot-page .oh-tabs {
-  position: relative;
+/* Four pictures side by side. The open one is wide; the others wait. */
+.hb-views {
   display: flex;
-  justify-content: space-between;
-  gap: 0 14px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  border-bottom: 1px solid var(--rule-strong);
+  flex-direction: column;
+  gap: 8px;
 }
-.hbot-page .oh-tabs[hidden] {
+.hb-views[hidden] {
   display: none;
 }
-.hbot-page .oh-tabs::-webkit-scrollbar {
-  display: none;
-}
-.hbot-page .oh-tabs button {
-  flex: none;
-  min-height: 54px;
-  padding: 2px 0 0;
+.hbot-page .hb-view {
+  position: relative;
+  flex: 0 0 72px;
+  overflow: hidden;
+  padding: 0;
   border: 0;
-  background: none;
-  color: var(--muted);
-  font: 600 16px/1.2 var(--sans);
-  letter-spacing: -0.012em;
-  white-space: nowrap;
+  border-radius: 16px;
+  background: #1a2d17;
+  color: var(--cream);
+  text-align: left;
   cursor: pointer;
-  transition: color 150ms var(--out);
+  transition: flex-basis 520ms var(--out);
   -webkit-tap-highlight-color: transparent;
 }
-.hbot-page .oh-tabs button:hover,
-.hbot-page .oh-tabs button[aria-selected='true'] {
-  color: var(--ink);
+.hbot-page .hb-view[aria-selected='true'] {
+  flex-basis: min(92vw, 420px);
+  cursor: default;
 }
-.hbot-page .oh-tabs button:focus-visible {
-  outline-offset: -3px;
-  border-radius: 6px;
+.hb-view img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 540px);
+  height: min(100vw, 460px);
+  max-width: none;
+  object-fit: cover;
+  transform: translate(calc(var(--fx, 50%) * -1), calc(var(--fy, 50%) * -1));
+  transition: transform 520ms var(--out);
 }
-.hbot-page .oh-tabs.is-live::after {
+.hb-view--cells {
+  --fx: 47%;
+}
+.hb-view--tissue {
+  --fx: 50%;
+  --fy: 54%;
+}
+.hb-view--brain {
+  --fx: 46%;
+}
+.hb-view--cellpower {
+  --fx: 48%;
+}
+.hb-view::after {
   content: '';
   position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 1px;
-  height: 2px;
-  background: var(--ink);
-  transform-origin: 0 50%;
-  transform: translateX(var(--tab-x, 0)) scaleX(var(--tab-w, 0));
-  transition: transform 380ms var(--out);
+  inset: auto 0 0;
+  height: 100%;
+  max-height: 170px;
+  background: linear-gradient(rgb(15 26 13 / 0%), rgb(15 26 13 / 78%));
 }
-@media (min-width: 600px) {
-  .hbot-page .oh-tabs {
-    justify-content: flex-start;
-    gap: 0 40px;
+.hb-view span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  padding: 0 20px 22px;
+  font: 600 18px/1.2 var(--sans);
+  letter-spacing: -0.012em;
+}
+.hb-view[aria-selected='true'] span {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+.hbot-page .hb-view:focus-visible {
+  outline: 3px solid var(--mustard);
+  outline-offset: 2px;
+}
+@media (max-width: 899px) {
+  .hb-view:not([aria-selected='true'])::after {
+    background: linear-gradient(90deg, rgb(15 26 13 / 72%), rgb(15 26 13 / 8%));
   }
 }
-.hb-area {
+@media (hover: hover) {
+  .hb-view:not([aria-selected='true']):hover img {
+    transform: translate(calc(var(--fx, 50%) * -1), calc(var(--fy, 50%) * -1))
+      scale(1.05);
+  }
+}
+.hb-area-cards {
+  position: relative;
   display: grid;
-  gap: 26px;
-  padding-block: 34px;
+  gap: 16px;
+}
+.hb-area {
+  padding: 28px 22px 14px;
+  border-radius: 20px;
+  background: var(--white);
+  box-shadow:
+    0 1px 2px rgb(15 31 12 / 6%),
+    0 24px 60px -24px rgb(15 31 12 / 28%);
 }
 .hb-area[hidden] {
   display: none;
 }
-.hb-areas:not(.is-tabbed) .hb-area {
-  border-top: 1px solid var(--rule);
+.is-tabbed .hb-area {
+  margin-top: 8px;
+  animation: hb-arrive 420ms var(--out);
+}
+@keyframes hb-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
 }
 .hb-area-claim h3 {
-  margin-top: 12px;
-  font-size: clamp(30px, 3.5vw, 46px);
-  letter-spacing: -0.035em;
-  line-height: 1.06;
+  margin-top: 10px;
+  text-wrap: pretty;
 }
 .hb-area-claim .hb-label {
   color: var(--muted);
 }
+.hb-facts {
+  display: grid;
+  margin-top: 24px;
+}
 .hb-facts > div {
   padding: 16px 0 18px;
-  border-bottom: 1px solid var(--rule);
-}
-.hb-facts > div:first-child {
   border-top: 1px solid var(--rule);
 }
 .hb-facts dt {
@@ -855,32 +1196,66 @@
   color: var(--muted);
   text-wrap: pretty;
 }
-.hb-facts > div:last-child dd {
-  color: var(--ink);
+.hb-area .hb-sources {
+  border-top: 1px solid var(--rule);
 }
-@media (min-width: 1024px) {
-  .hb-areas {
-    margin-top: 56px;
+@media (min-width: 900px) {
+  .hb-views {
+    flex-direction: row;
+    height: clamp(520px, 44vw, 720px);
+    gap: 10px;
   }
-  .hbot-page .oh-tabs button {
-    font-size: 18px;
+  .hbot-page .hb-view {
+    flex: 1 1 0;
+    min-width: 0;
+    border-radius: var(--round);
+    transition: flex-grow 640ms var(--out);
   }
+  .hbot-page .hb-view[aria-selected='true'] {
+    flex: 5.4 1 0;
+  }
+  .hb-view img {
+    width: max(66vw, 860px);
+    height: 100%;
+  }
+  .hb-view span {
+    padding: 0 18px 136px;
+  }
+  .hb-view::after {
+    max-height: 330px;
+  }
+  .is-tabbed .hb-view span {
+    transition: opacity 200ms var(--out);
+  }
+  /* the open picture's name is on the card that lies over its foot */
   .hb-area {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    gap: 88px;
-    padding-block: 56px 40px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 40px;
+    padding: 40px 44px 18px;
   }
-  /* one height for the four, so the page under them does not move */
   .is-tabbed .hb-area {
-    min-height: 500px;
+    margin: -104px var(--pad) 0;
+  }
+  .hb-area > * {
+    grid-column: 1 / -1;
+  }
+  .hb-area-claim h3 {
+    max-width: 24em;
+    font-size: clamp(32px, 2.9vw, 42px);
+    letter-spacing: -0.035em;
+    line-height: 1.06;
+  }
+  .hb-facts {
+    grid-template-columns: subgrid;
+    margin-top: 34px;
   }
   .hb-facts > div {
-    display: grid;
-    grid-template-columns: 11em minmax(0, 1fr);
-    column-gap: 24px;
+    padding-top: 18px;
   }
-  .hb-facts dd {
-    margin-top: 0 !important;
+  .is-tabbed .hb-view[aria-selected='true'] span {
+    padding: 0 0 132px var(--pad);
+    font-size: 44px;
   }
 }
 
@@ -915,44 +1290,71 @@
 .hb-sources ol {
   display: grid;
   gap: 14px;
-  padding: 4px 0 10px;
+  padding: 6px 0 22px;
 }
 .hb-sources li {
+  max-width: 88ch;
   color: var(--muted);
   font-size: 15px;
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
-
-.hb-bottom-line {
-  display: grid;
-  gap: 14px;
-  margin-top: 28px;
-  padding: 34px 0 40px;
-  border-block: 1px solid var(--rule-strong);
+.hb-nlm {
+  max-width: 92ch;
+  margin-top: 28px !important;
 }
-.hb-bottom-line h3 {
-  font: 600 18px/1.4 var(--sans);
+
+/* The one thing to remember, over water. */
+.hb-bottom-line {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  margin-top: clamp(56px, 7vw, 104px);
+  border-radius: var(--round);
+  background: #cfd8d3;
+}
+.hb-bottom-line img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hb-bottom-line > div {
+  position: relative;
+  padding: 40px var(--pad) min(74vw, 400px);
+}
+.hbot-page .hb-bottom-line h3 {
+  font-family: var(--sans);
+  font-size: 18px;
+  font-weight: 600;
   letter-spacing: -0.012em;
 }
 .hb-bottom-line p {
-  font-family: var(--serif);
-  font-size: clamp(25px, 3vw, 40px);
-  line-height: 1.18;
-  letter-spacing: -0.028em;
+  margin-top: 14px;
   text-wrap: pretty;
 }
-.hb-nlm {
-  max-width: 84ch;
+.hb-bottom-line b {
+  display: block;
   margin-top: 20px;
+  font-family: var(--serif);
+  font-size: clamp(32px, 4.4vw, 70px);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
 }
-@media (min-width: 1024px) {
-  .hb-bottom-line {
-    grid-template-columns: 1fr 3.4fr;
-    padding: 48px 0 54px;
+@media (min-width: 768px) {
+  .hb-bottom-line > div {
+    max-width: 1240px;
+    padding: clamp(56px, 6vw, 96px) var(--pad) clamp(280px, 27vw, 440px);
   }
-  .hb-bottom-line h3 {
-    padding-top: 10px;
+  .hb-bottom-line p {
+    max-width: none;
+    font-size: 20px;
+  }
+  .hb-bottom-line img {
+    object-position: 50% 62%;
   }
 }
 
@@ -961,70 +1363,89 @@
 .hb-fits {
   padding-top: var(--gap);
 }
-.hb-fits-grid {
-  display: grid;
-  gap: 40px;
-}
 .hb-prose {
   display: grid;
-  gap: 18px;
-  max-width: 54ch;
-  margin-top: 26px;
+  gap: 16px;
 }
-.hb-prose p:first-child {
-  font-size: clamp(18px, 1.6vw, 20px);
-  line-height: 1.48;
+.hb-prose > p:last-child {
+  color: var(--muted);
+}
+.hb-over {
+  margin-top: clamp(32px, 4vw, 56px);
+}
+.hb-over .hb-shot {
+  aspect-ratio: 5 / 4;
 }
 .hb-established {
-  padding: 28px 24px 14px;
+  position: relative;
+  margin: -64px 14px 0;
+  padding: 28px 22px 12px;
 }
 .hb-established ul {
-  margin-top: 20px;
+  display: grid;
+  margin-top: 18px;
 }
 .hb-established ul li {
   padding: 13px 0;
   border-top: 1px solid var(--rule);
+  font-size: 18px;
   font-weight: 600;
   line-height: 1.35;
 }
 .hb-established > p {
-  padding-top: 18px;
+  padding-top: 16px;
   border-top: 1px solid var(--rule);
   color: var(--muted);
 }
+.hb-established .hb-sources {
+  margin-top: 4px;
+}
 @media (min-width: 1024px) {
-  .hb-fits-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 88px;
-    align-items: start;
+  .hb-over {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: center;
   }
-  .hb-established {
-    padding: 38px 40px 20px;
+  .hb-over .hb-shot {
+    grid-area: 1 / 1 / 2 / 9;
+    height: 100%;
+    min-height: clamp(620px, 54vw, 820px);
+    aspect-ratio: auto;
+  }
+  .hb-over .hb-established {
+    grid-area: 1 / 8 / 2 / 13;
+    margin: 56px var(--pad) 56px 0;
+    padding: 40px 44px 22px;
   }
 }
 
-/* ---------- Who runs it, and who should wait ---------- */
+/* ---------- Who runs it ---------- */
 
 .hb-who {
   padding-top: var(--gap);
 }
-.hb-who-grid {
+.hb-who .hb-shot {
+  aspect-ratio: 5 / 4;
+}
+.hb-who .hb-shot img {
+  object-position: 40% 62%;
+}
+.hb-who-card {
+  position: relative;
   display: grid;
   gap: 32px;
+  margin: -64px 14px 0;
+  padding: 28px 22px 26px;
 }
-.hb-who-photo img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  border-radius: 24px;
-  object-fit: cover;
+.hb-who-card .hb-lead {
+  margin-block: 18px 14px;
 }
-.hb-who-grid > div > .hb-lead {
-  margin-top: 20px;
+.hb-who-card > div > p:last-child {
+  color: var(--muted);
 }
 .hb-roles {
   display: grid;
   gap: 28px;
-  margin-block: 30px 24px;
 }
 .hb-roles h3 {
   padding-bottom: 14px;
@@ -1037,40 +1458,11 @@
   border-bottom: 1px solid var(--rule);
   line-height: 1.4;
 }
+.hb-roles li:last-child {
+  border-bottom: 0;
+}
 .hb-roles .is-not li {
   color: var(--muted);
-}
-.hb-wait {
-  display: grid;
-  gap: 24px;
-  margin-top: var(--gap);
-}
-.hb-wait p {
-  margin-top: 14px;
-  color: var(--muted);
-}
-.hbot-page .oh-list {
-  border-top: 1px solid var(--rule);
-}
-.hbot-page .oh-list > li {
-  border-bottom: 1px solid var(--rule);
-}
-.hbot-page .oh-list > li > div {
-  display: grid;
-  gap: 4px;
-  min-height: 68px;
-  align-content: center;
-  padding: 16px 0 17px;
-}
-.hbot-page .oh-list b {
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1.35;
-}
-.hbot-page .oh-list span {
-  color: var(--muted);
-  font-size: 16px;
-  line-height: 1.45;
 }
 @media (min-width: 600px) {
   .hb-roles {
@@ -1079,24 +1471,99 @@
   }
 }
 @media (min-width: 1024px) {
-  .hb-who-grid {
-    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
-    gap: 72px;
-    align-items: stretch;
-  }
-  .hb-who-photo {
-    position: relative;
-  }
-  .hb-who-photo img {
-    position: absolute;
-    inset: 0;
-    height: 100%;
+  .hb-who .hb-shot {
     aspect-ratio: auto;
-    object-position: 30% 50%;
+    height: clamp(560px, 50vw, 820px);
   }
-  .hb-wait {
-    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+  .hb-who-card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
     gap: 72px;
+    margin: -190px var(--pad) 0;
+    padding: 44px;
+  }
+  .hb-who-card h2 {
+    font-size: clamp(44px, 4.2vw, 60px);
+  }
+}
+
+/* ---------- Who should wait, and getting ready ---------- */
+
+.hb-wait {
+  padding-top: var(--gap);
+}
+.hb-wait-grid {
+  display: grid;
+  gap: 56px;
+}
+.hb-wait-list > .hb-lead {
+  margin-top: 18px;
+  color: var(--muted);
+}
+.hbot-page .oh-list {
+  margin-top: 26px;
+  border-top: 1px solid var(--rule);
+}
+.hbot-page .oh-list > li {
+  border-bottom: 1px solid var(--rule);
+}
+.hbot-page .oh-list > li > div {
+  display: grid;
+  gap: 4px;
+  min-height: 76px;
+  align-content: center;
+  padding: 18px 0 19px;
+}
+.hbot-page .oh-list b {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.hbot-page .oh-list span {
+  color: var(--muted);
+  line-height: 1.45;
+}
+.hb-ready .hb-shot {
+  aspect-ratio: 1;
+}
+.hb-ready .hb-shot img {
+  object-position: 50% 70%;
+}
+.hb-after {
+  position: relative;
+  margin: -64px 14px 0 !important;
+  padding: 10px 22px;
+}
+.hb-after > div {
+  padding: 18px 0 20px;
+}
+.hb-after > div + div {
+  border-top: 1px solid var(--rule);
+}
+.hb-after dt {
+  font-weight: 600;
+}
+.hb-after dd {
+  margin-top: 4px;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+@media (max-width: 1023px) {
+  .hb-ready {
+    margin-inline: calc(var(--site-content-gutter, 24px) * -1 + var(--inset));
+  }
+}
+@media (min-width: 1024px) {
+  .hb-wait-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    gap: 88px;
+    align-items: start;
+  }
+  .hb-wait-list {
+    padding-top: 40px;
+  }
+  .hb-after {
+    margin: -132px 40px 0 -56px !important;
+    padding: 14px 34px;
   }
 }
 
@@ -1120,7 +1587,7 @@
   grid-template-columns: minmax(0, 1fr) 20px;
   column-gap: 20px;
   align-items: center;
-  min-height: 68px;
+  min-height: 72px;
   padding: 18px 0;
   list-style: none;
   font-size: clamp(18px, 1.6vw, 20px);
@@ -1160,74 +1627,80 @@
   .hb-faq-grid {
     grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
     gap: 72px;
-    align-items: start;
   }
   .hb-faq h2 {
     position: sticky;
-    top: 112px;
+    top: 132px;
+    align-self: start;
   }
 }
 
-/* ---------- The closing call ---------- */
+/* ---------- The close ---------- */
 
 .hb-close {
-  padding-block: var(--gap) 64px;
+  padding-block: var(--gap) 72px;
 }
-.hbot-page .oh-stand {
-  --stand: 20px;
+.hb-close-stage {
+  position: relative;
   display: grid;
-  margin-bottom: var(--stand);
-}
-.hbot-page .oh-stand__words {
-  padding: 30px 24px 28px;
-}
-.hbot-page .oh-stand__words h2 {
-  font-size: clamp(30px, 3.9vw, 52px);
-  line-height: 1.05;
-}
-.hbot-page .oh-stand__words p {
-  max-width: 44ch;
-  margin-top: 16px;
-}
-.hbot-page .oh-stand__words .oh-btn {
-  margin-top: 24px;
-}
-.hbot-page .oh-stand__photo {
-  aspect-ratio: 3 / 2;
-  margin: 0 14px calc(-1 * var(--stand));
   overflow: hidden;
-  border-radius: 24px;
+  border-radius: var(--round);
+  background: #cbd5c4;
 }
-.hbot-page .oh-stand__photo img {
+.hb-close-stage picture,
+.hb-bottom-line picture {
+  position: absolute;
+  inset: 0;
+}
+.hb-close-stage img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 70% 60%;
 }
-@media (max-width: 559px) {
-  .hbot-page .oh-stand__words .oh-btn {
+.hb-close-copy {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 18px;
+  padding: 40px var(--pad) min(100vw, 560px);
+}
+.hb-close-copy .oh-btn {
+  margin-top: 8px;
+}
+@media (max-width: 767px) {
+  .hb-close-copy .oh-btn {
     width: 100%;
   }
+  .hb-close-stage img {
+    object-position: 50% 100%;
+  }
 }
-@media (min-width: 900px) {
-  .hbot-page .oh-stand {
-    --stand: 28px;
-    grid-template-columns: minmax(0, 1fr) 46%;
-    margin: var(--stand) var(--stand) var(--stand) 0;
+@media (min-width: 768px) {
+  .hb-close-stage {
+    min-height: clamp(700px, 63vw, 1120px);
   }
-  .hbot-page .oh-stand__words {
-    align-self: center;
-    padding: 64px 56px;
+  .hb-close-stage img {
+    object-position: 50% 100%;
   }
-  .hbot-page .oh-stand__photo {
-    aspect-ratio: auto;
-    min-height: 420px;
-    margin: calc(-1 * var(--stand)) calc(-1 * var(--stand))
-      calc(-1 * var(--stand)) 0;
+  .hb-close-copy {
+    max-width: calc(var(--pad) + 860px);
+    padding: clamp(48px, 5vw, 84px) 0 0 var(--pad);
+  }
+  .hb-close-copy h2 {
+    font-size: clamp(48px, 5.4vw, 84px);
+    line-height: 0.98;
+  }
+  .hb-close-copy .hb-lead {
+    max-width: 42ch;
   }
 }
 .hb-disclosure {
-  margin-top: 64px;
+  display: grid;
+  gap: 12px;
+  margin-top: 40px;
   color: var(--muted);
   font-size: 15px;
   line-height: 1.5;
@@ -1236,11 +1709,33 @@
   max-width: 92ch;
 }
 
+/* ---------- Photographs drift a little inside their frames ---------- */
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hb-shot img,
+    .hb-bottom-line img,
+    .hb-close-stage img {
+      animation: hb-drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes hb-drift {
+  from {
+    transform: scale(1.09) translateY(-2.6%);
+  }
+  to {
+    transform: scale(1.09) translateY(2.6%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hbot-page *,
   .hbot-page *::before,
   .hbot-page *::after {
     transition: none !important;
+    animation: none !important;
   }
 }
 </style>
@@ -1256,49 +1751,75 @@
     <div id="root" />
   <noscript><main class="hbot-page" id="hbot-content">
   <section class="hb-hero" id="hero" aria-labelledby="hbot-title">
-    <div class="hb-wrap hb-hero-grid">
-      <div class="hb-hero-copy">
+    <div class="hb-hero-stage">
+      <picture class="hb-hero-photo">
+        <source
+          media="(max-width: 899px)"
+          srcset="
+            /images/hbot/rest-tall-750.webp   750w,
+            /images/hbot/rest-tall-1100.webp 1100w
+          "
+          sizes="100vw"
+          width="1100"
+          height="1325"
+        />
+        <img
+          src="/images/hbot/rest-1800.webp"
+          srcset="
+            /images/hbot/rest-1800.webp 1800w,
+            /images/hbot/rest-2800.webp 2800w
+          "
+          sizes="(min-width: 768px) 118vw"
+          width="2800"
+          height="1228"
+          alt="A man at rest inside a clear hyperbaric chamber, eyes closed, with pine trees reflected in the curve of the barrel"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </picture>
+      <div class="hb-wrap hb-hero-copy">
         <h1 id="hbot-title">
           <span class="hb-label">Hyperbaric oxygen therapy in Barrie</span>
           Ninety <span class="oh-ring">quiet</span> minutes.
         </h1>
         <p class="hb-lead">
           You lie back in a clear chamber and breathe oxygen at increased
-          pressure. It’s a structured, physician-supervised program, offered for
-          longevity and wellness.
+          pressure.
         </p>
         <div class="oh-actions">
           <a
-            class="oh-btn"
+            class="oh-btn oh-btn--light"
             href="https://book.beoptimal.ca/?service=hbot"
             data-booking="hero"
             target="_blank"
             rel="noopener noreferrer"
             >Book an info call</a
+          ><a class="oh-btn oh-btn--clear" href="#evidence"
+            >Read the evidence</a
           >
-          <a class="oh-btn oh-btn--quiet" href="#evidence">Read the evidence</a>
         </div>
       </div>
-      <figure class="hb-hero-photo">
-        <img
-          src="/images/hbot/room.webp"
-          srcset="/images/hbot/room-900.webp 900w, /images/hbot/room.webp 1448w"
-          sizes="(min-width: 1024px) 720px, 100vw"
-          width="1448"
-          height="1086"
-          alt="A bright room with a row of hyperbaric chambers: clear barrels on cream bases, each with a round door"
-          loading="eager"
-          fetchpriority="high"
-        />
-        <figcaption>One chamber, one person</figcaption>
-      </figure>
     </div>
-    <ul class="hb-wrap hb-terms">
-      <li>Physician-administered and supervised</li>
-      <li>Modelled on a published clinical protocol</li>
-      <li>Every program begins with a medical screening</li>
-      <li>Not covered by OHIP; some HSA plans may apply</li>
-    </ul>
+    <div class="hb-wrap hb-terms">
+      <p>
+        It’s a structured, physician-supervised program, offered for longevity
+        and wellness.
+      </p>
+      <dl>
+        <div>
+          <dt>About 90 minutes</dt>
+          <dd>including the slow pressure changes</dd>
+        </div>
+        <div>
+          <dt>A series of sessions</dt>
+          <dd>over several weeks</dd>
+        </div>
+        <div>
+          <dt>Paid privately</dt>
+          <dd>Not covered by OHIP; some HSA plans may apply</dd>
+        </div>
+      </dl>
+    </div>
   </section>
 
   <section
@@ -1306,57 +1827,51 @@
     id="protocol"
     aria-labelledby="hbot-session-title"
   >
-    <div class="hb-wrap hb-head">
-      <h2 id="hbot-session-title">What a session is like.</h2>
-      <p class="hb-lead">
-        About 90 minutes, including the slow pressure changes. A program is a
-        series of sessions over several weeks.
-      </p>
-    </div>
     <div class="hb-run" data-session>
       <div class="hb-pin" data-session-pin>
-        <div class="hb-wrap hb-scene">
+        <div class="hb-stage" data-stage>
+          <h2 id="hbot-session-title">What a session is like.</h2>
           <div class="hb-chamber" data-chamber>
             <img
-              src="/images/hbot/chamber-1.webp"
               srcset="
                 /images/hbot/chamber-1-780.webp  780w,
                 /images/hbot/chamber-1.webp     1500w
               "
-              sizes="(min-width: 1024px) 880px, 100vw"
+              src="/images/hbot/chamber-1.webp"
+              sizes="(min-width: 1024px) 980px, 112vw"
               width="1500"
               height="1000"
-              alt="A clear chamber with its round door open and a made-up bed inside."
+              alt="A clear chamber with its round door open. A wooden figure lies inside on a made-up bed, under a green blanket."
               loading="lazy"
               decoding="async"
             />
             <img
               class="hb-later"
               data-srcset="/images/hbot/chamber-2-780.webp 780w, /images/hbot/chamber-2.webp 1500w"
-              sizes="(min-width: 1024px) 880px, 100vw"
+              sizes="(min-width: 1024px) 980px, 112vw"
               width="1500"
               height="1000"
-              alt="The chamber with its door closed. The pressure gauges are rising."
+              alt="The chamber with its door closed. The needles on its pressure gauges are rising."
               loading="lazy"
               decoding="async"
             />
             <img
               class="hb-later"
               data-srcset="/images/hbot/chamber-3-780.webp 780w, /images/hbot/chamber-3.webp 1500w"
-              sizes="(min-width: 1024px) 880px, 100vw"
+              sizes="(min-width: 1024px) 980px, 112vw"
               width="1500"
               height="1000"
-              alt="The closed chamber, filled with green dots that show the added oxygen."
+              alt="Close to the figure at rest. Green dots around it show the added oxygen."
               loading="lazy"
               decoding="async"
             />
             <img
               class="hb-later"
               data-srcset="/images/hbot/chamber-4-780.webp 780w, /images/hbot/chamber-4.webp 1500w"
-              sizes="(min-width: 1024px) 880px, 100vw"
+              sizes="(min-width: 1024px) 980px, 112vw"
               width="1500"
               height="1000"
-              alt="The closed chamber with few green dots left. The pressure gauges are falling."
+              alt="The closed chamber with few green dots left. The needles on the gauges are falling."
               loading="lazy"
               decoding="async"
             />
@@ -1437,89 +1952,84 @@
         </div>
       </div>
     </div>
-    <div class="hb-wrap">
-      <dl class="hb-after">
-        <div>
-          <dt>Common, mild effects</dt>
-          <dd>
-            Temporary ear or sinus pressure, and lightheadedness. Less common
-            effects, including temporary changes in near vision, are discussed
-            on your call.
-          </dd>
-        </div>
-        <div>
-          <dt>Before anything is booked</dt>
-          <dd>
-            A medical screening. The physician reviews your history before any
-            session is booked.
-          </dd>
-        </div>
-        <div>
-          <dt>Across the series</dt>
-          <dd>
-            The team at the hyperbaric clinic tracks how you tolerate each
-            session.
-          </dd>
-        </div>
-      </dl>
-    </div>
   </section>
 
   <section class="hb-how" id="how" aria-labelledby="hbot-how-title">
-    <div class="hb-wrap hb-how-grid">
-      <div class="hb-how-copy">
-        <h2 id="hbot-how-title">Oxygen, under pressure.</h2>
-        <p class="hb-lead">
-          Under pressure, much more oxygen dissolves into your blood than when
-          you breathe ordinary air. Then you go back to ordinary air, and the
-          level falls.
-        </p>
-        <p>
-          That fall is the interesting part. The body appears to read it as
-          running short of oxygen, and it switches on the same repair signals,
-          without a real shortage. Researchers call this the hyperoxic-hypoxic
-          paradox.
-        </p>
-        <p>
-          It’s why a program is a series. The studies look at many sessions in a
-          row, not at a single one.
-        </p>
-        <p>
-          <a
-            class="oh-link oh-link--out"
-            href="https://doi.org/10.3390/biom10060958"
-            target="_blank"
-            rel="noopener noreferrer"
-            >Read the review in Biomolecules, 2020</a
-          >
-        </p>
-      </div>
-      <figure class="hb-swing">
-        <figcaption>Oxygen in the blood, over repeated cycles</figcaption>
-        <div class="hb-swing-plot">
-          <span class="hb-swing-high">Breathing oxygen under pressure</span>
-          <svg
-            viewBox="0 0 1000 176"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <path class="hb-air" d="M0 150H1000" />
-            <path
-              class="hb-level"
-              d="M0 150H60L94 26H196L230 150H290L324 26H426L460 150H520L554 26H656L690 150H750L784 26H886L920 150H1000"
-            />
-            <path class="hb-fall" d="M196 26L230 150" />
-            <path class="hb-fall" d="M426 26L460 150" />
-            <path class="hb-fall" d="M656 26L690 150" />
-            <path class="hb-fall" d="M886 26L920 150" />
-          </svg>
-          <span class="hb-swing-low">Ordinary air</span>
+    <div class="hb-inset">
+      <div class="hb-plasma" data-plasma>
+        <img
+          src="/images/hbot/plasma-2400.webp"
+          srcset="
+            /images/hbot/plasma-1400.webp 1400w,
+            /images/hbot/plasma-2400.webp 2400w
+          "
+          sizes="(min-width: 1024px) 96vw, 180vw"
+          width="2400"
+          height="1340"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="hb-how-copy">
+          <h2 id="hbot-how-title">Oxygen, under pressure.</h2>
+          <p class="hb-lead">
+            Under pressure, much more oxygen dissolves into your blood than when
+            you breathe ordinary air. Then you go back to ordinary air, and the
+            level falls.
+          </p>
         </div>
-        <p class="hb-key">
-          <i></i>Each fall is what the body appears to read as a shortage
-        </p>
-        <p class="hb-note">Schematic, not a measurement.</p>
-      </figure>
+      </div>
+      <div class="hb-card hb-how-card">
+        <figure class="hb-swing" data-swing>
+          <figcaption>Oxygen in the blood, over repeated cycles</figcaption>
+          <div class="hb-swing-plot">
+            <svg
+              viewBox="0 0 1000 176"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path class="hb-air" d="M0 150H1000" />
+              <path
+                class="hb-level"
+                d="M0 150H60L94 26H196L230 150H290L324 26H426L460 150H520L554 26H656L690 150H750L784 26H886L920 150H1000"
+              />
+              <path
+                class="hb-fall"
+                d="M196 26L230 150M426 26L460 150M656 26L690 150M886 26L920 150"
+              />
+            </svg>
+            <i class="hb-swing-dot"></i>
+          </div>
+          <div class="hb-swing-foot">
+            <p class="hb-swing-now" data-now>Breathing oxygen under pressure</p>
+          </div>
+          <p class="hb-note">
+            <span class="hb-key">Orange marks each fall.</span> Green dots show
+            dissolved oxygen. Schematic, not a measurement.
+          </p>
+        </figure>
+        <div class="hb-how-why">
+          <p>
+            That fall is the interesting part. The body appears to read it as
+            running short of oxygen, and it switches on the same repair signals,
+            without a real shortage. Researchers call this the hyperoxic-hypoxic
+            paradox.
+          </p>
+          <p>
+            It’s why a program is a series. The studies look at many sessions in
+            a row, not at a single one.
+          </p>
+          <p>
+            <a
+              class="oh-link oh-link--out"
+              href="https://doi.org/10.3390/biom10060958"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Read the review in Biomolecules, 2020</a
+            >
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1528,30 +2038,95 @@
     id="evidence"
     aria-labelledby="hbot-evidence-title"
   >
-    <div class="hb-wrap">
-      <div class="hb-head">
-        <h2 id="hbot-evidence-title">Potential longevity-related benefits.</h2>
-        <p class="hb-lead">
-          Researchers have looked at four areas. Here is what they found, who
-          they studied, and what is still unknown, so you can make an informed
-          decision.
-        </p>
+    <div class="hb-wrap hb-head">
+      <h2 id="hbot-evidence-title">Potential longevity-related benefits.</h2>
+      <p class="hb-lead">
+        Researchers have looked at four areas. Here is what they found, who they
+        studied, and what is still unknown, so you can make an informed
+        decision.
+      </p>
+    </div>
+    <div class="hb-inset hb-areas">
+      <div class="hb-views" data-tabs aria-label="Research areas" hidden>
+        <button
+          type="button"
+          id="tab-cells"
+          data-panel="area-cells"
+          class="hb-view hb-view--cells"
+        >
+          <img
+            src="/images/hbot/cells-1500.webp"
+            srcset="
+              /images/hbot/cells-900.webp   900w,
+              /images/hbot/cells-1500.webp 1500w
+            "
+            sizes="(min-width: 900px) 1100px, 120vw"
+            width="1500"
+            height="1120"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          /><span>Cells</span></button
+        ><button
+          type="button"
+          id="tab-tissue"
+          data-panel="area-tissue"
+          class="hb-view hb-view--tissue"
+        >
+          <img
+            src="/images/hbot/tissue-1500.webp"
+            srcset="
+              /images/hbot/tissue-900.webp   900w,
+              /images/hbot/tissue-1500.webp 1500w
+            "
+            sizes="(min-width: 900px) 1100px, 120vw"
+            width="1500"
+            height="1120"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          /><span>Skin and tissue</span></button
+        ><button
+          type="button"
+          id="tab-brain"
+          data-panel="area-brain"
+          class="hb-view hb-view--brain"
+        >
+          <img
+            src="/images/hbot/brain-cell-1500.webp"
+            srcset="
+              /images/hbot/brain-cell-900.webp   900w,
+              /images/hbot/brain-cell-1500.webp 1500w
+            "
+            sizes="(min-width: 900px) 1100px, 120vw"
+            width="1500"
+            height="1120"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          /><span>Brain</span></button
+        ><button
+          type="button"
+          id="tab-cellpower"
+          data-panel="area-cellpower"
+          class="hb-view hb-view--cellpower"
+        >
+          <img
+            src="/images/hbot/mito-1500.webp"
+            srcset="
+              /images/hbot/mito-900.webp   900w,
+              /images/hbot/mito-1500.webp 1500w
+            "
+            sizes="(min-width: 900px) 1100px, 120vw"
+            width="1500"
+            height="1120"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          /><span>Mitochondria</span>
+        </button>
       </div>
-      <div class="hb-areas">
-        <div class="oh-tabs" data-tabs aria-label="Research areas" hidden>
-          <button type="button" id="tab-cells" data-panel="area-cells">
-            Cells
-          </button>
-          <button type="button" id="tab-tissue" data-panel="area-tissue">
-            Skin and tissue
-          </button>
-          <button type="button" id="tab-brain" data-panel="area-brain">
-            Brain
-          </button>
-          <button type="button" id="tab-cellpower" data-panel="area-cellpower">
-            Mitochondria
-          </button>
-        </div>
+      <div class="hb-area-cards">
         <article class="hb-area" id="area-cells">
           <div class="hb-area-claim">
             <p class="hb-label">Cellular aging markers</p>
@@ -1560,139 +2135,134 @@
               aging adults.
             </h3>
           </div>
-          <div>
-            <dl class="hb-facts">
-              <div>
-                <dt>Who was studied</dt>
-                <dd>
-                  35 healthy adults aged 64 and older, over 60 daily sessions.
-                  There was no comparison group.
-                </dd>
-              </div>
-              <div>
-                <dt>What else changed</dt>
-                <dd>
-                  In a second paper, with the same number of people and
-                  sessions, the activity of many genes in the blood shifted.
-                </dd>
-              </div>
-              <div>
-                <dt>What it doesn’t show</dt>
-                <dd>
-                  These are early biomarker findings. They are not yet proven to
-                  change how we age.
-                </dd>
-              </div>
-            </dl>
-            <details class="hb-sources">
-              <summary>Sources (3)</summary>
-              <ol>
-                <li>
-                  Hachmo Y, Hadanny A, Abu Hamed R, et al. (2020). Hyperbaric
-                  oxygen therapy increases telomere length and decreases
-                  immunosenescence in isolated blood cells: a prospective trial.
-                  <i>Aging (Albany NY)</i>, 12(22).
-                  <a
-                    href="https://doi.org/10.18632/aging.202188"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >10.18632/aging.202188</a
-                  >
-                </li>
-                <li>
-                  Hadanny A, Forer R, Volodarsky D, et al. (2021). Hyperbaric
-                  oxygen therapy induces transcriptome changes in elderly: a
-                  prospective trial. <i>Aging (Albany NY)</i>, 13(22).
-                  <a
-                    href="https://doi.org/10.18632/aging.203709"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >10.18632/aging.203709</a
-                  >
-                </li>
-                <li>
-                  Ferrucci L, Fabbri E. (2018). Inflammageing: chronic
-                  inflammation in ageing, cardiovascular disease, and frailty.
-                  Background reading on aging, not a study of HBOT.
-                  <i>Nat Rev Cardiol</i>, 15(9).
-                  <a
-                    href="https://doi.org/10.1038/s41569-018-0064-2"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >10.1038/s41569-018-0064-2</a
-                  >
-                </li>
-              </ol>
-            </details>
-          </div>
+          <dl class="hb-facts">
+            <div>
+              <dt>Who was studied</dt>
+              <dd>
+                35 healthy adults aged 64 and older, over 60 daily sessions.
+                There was no comparison group.
+              </dd>
+            </div>
+            <div>
+              <dt>What else changed</dt>
+              <dd>
+                In a second paper, with the same number of people and sessions,
+                the activity of many genes in the blood shifted.
+              </dd>
+            </div>
+            <div>
+              <dt>What it doesn’t show</dt>
+              <dd>
+                These are early biomarker findings. They are not yet proven to
+                change how we age.
+              </dd>
+            </div>
+          </dl>
+          <details class="hb-sources">
+            <summary>Sources (3)</summary>
+            <ol>
+              <li>
+                Hachmo Y, Hadanny A, Abu Hamed R, et al. (2020). Hyperbaric
+                oxygen therapy increases telomere length and decreases
+                immunosenescence in isolated blood cells: a prospective trial.
+                <i>Aging (Albany NY)</i>, 12(22).
+                <a
+                  href="https://doi.org/10.18632/aging.202188"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >10.18632/aging.202188</a
+                >
+              </li>
+              <li>
+                Hadanny A, Forer R, Volodarsky D, et al. (2021). Hyperbaric
+                oxygen therapy induces transcriptome changes in elderly: a
+                prospective trial. <i>Aging (Albany NY)</i>, 13(22).
+                <a
+                  href="https://doi.org/10.18632/aging.203709"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >10.18632/aging.203709</a
+                >
+              </li>
+              <li>
+                Ferrucci L, Fabbri E. (2018). Inflammageing: chronic
+                inflammation in ageing, cardiovascular disease, and frailty.
+                Background reading on aging, not a study of HBOT.
+                <i>Nat Rev Cardiol</i>, 15(9).
+                <a
+                  href="https://doi.org/10.1038/s41569-018-0064-2"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >10.1038/s41569-018-0064-2</a
+                >
+              </li>
+            </ol>
+          </details>
         </article>
         <article class="hb-area" id="area-tissue">
           <div class="hb-area-claim">
             <p class="hb-label">Tissue and regeneration</p>
             <h3>More blood vessels and denser collagen in aging skin.</h3>
           </div>
-          <div>
-            <dl class="hb-facts">
-              <div>
-                <dt>Who was studied</dt>
-                <dd>
-                  Skin samples from 13 healthy men, average age 68, before and
-                  after three months of sessions.
-                </dd>
-              </div>
-              <div>
-                <dt>What else is studied</dt>
-                <dd>
-                  How oxygen under pressure affects tissue oxygenation and wound
-                  healing.
-                </dd>
-              </div>
-              <div>
-                <dt>What it doesn’t show</dt>
-                <dd>
-                  These are signals from repair biology, in a very small group.
-                  They are still being studied in healthy people.
-                </dd>
-              </div>
-            </dl>
-            <details class="hb-sources">
-              <summary>Sources (3)</summary>
-              <ol>
-                <li>
-                  Hachmo Y, Hadanny A, Mendelovic S, et al. (2021). The effect
-                  of hyperbaric oxygen therapy on the pathophysiology of skin
-                  aging: a prospective clinical trial. <i>Aging (Albany NY)</i>,
-                  13(22).
-                  <a
-                    href="https://doi.org/10.18632/aging.203701"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >10.18632/aging.203701</a
-                  >
-                </li>
-                <li>
-                  Thom SR. (2011). Hyperbaric oxygen: its mechanisms and
-                  efficacy. <i>Plast Reconstr Surg</i>, 127(Suppl 1).
-                  <a
-                    href="https://doi.org/10.1097/PRS.0b013e3181fbe2bf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >10.1097/PRS.0b013e3181fbe2bf</a
-                  >
-                </li>
-                <li>
-                  Gill AL, Bell CNA. (2004). Hyperbaric oxygen: its uses,
-                  mechanisms of action and outcomes. <i>QJM</i>, 97(7).
-                  <a
-                    href="https://doi.org/10.1093/qjmed/hch074"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >10.1093/qjmed/hch074</a
-                  >
-                </li>
-              </ol>
-            </details>
-          </div>
+          <dl class="hb-facts">
+            <div>
+              <dt>Who was studied</dt>
+              <dd>
+                Skin samples from 13 healthy men, average age 68, before and
+                after three months of sessions.
+              </dd>
+            </div>
+            <div>
+              <dt>What else is studied</dt>
+              <dd>
+                How oxygen under pressure affects tissue oxygenation and wound
+                healing.
+              </dd>
+            </div>
+            <div>
+              <dt>What it doesn’t show</dt>
+              <dd>
+                These are signals from repair biology, in a very small group.
+                They are still being studied in healthy people.
+              </dd>
+            </div>
+          </dl>
+          <details class="hb-sources">
+            <summary>Sources (3)</summary>
+            <ol>
+              <li>
+                Hachmo Y, Hadanny A, Mendelovic S, et al. (2021). The effect of
+                hyperbaric oxygen therapy on the pathophysiology of skin aging:
+                a prospective clinical trial. <i>Aging (Albany NY)</i>, 13(22).
+                <a
+                  href="https://doi.org/10.18632/aging.203701"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >10.18632/aging.203701</a
+                >
+              </li>
+              <li>
+                Thom SR. (2011). Hyperbaric oxygen: its mechanisms and efficacy.
+                <i>Plast Reconstr Surg</i>, 127(Suppl 1).
+                <a
+                  href="https://doi.org/10.1097/PRS.0b013e3181fbe2bf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >10.1097/PRS.0b013e3181fbe2bf</a
+                >
+              </li>
+              <li>
+                Gill AL, Bell CNA. (2004). Hyperbaric oxygen: its uses,
+                mechanisms of action and outcomes. <i>QJM</i>, 97(7).
+                <a
+                  href="https://doi.org/10.1093/qjmed/hch074"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >10.1093/qjmed/hch074</a
+                >
+              </li>
+            </ol>
+          </details>
         </article>
         <article class="hb-area" id="area-brain">
           <div class="hb-area-claim">
@@ -1702,83 +2272,80 @@
               and executive function.
             </h3>
           </div>
-          <div>
-            <dl class="hb-facts">
-              <div>
-                <dt>Who was studied</dt>
-                <dd>
-                  Mostly people months or years after a stroke or a concussion.
-                  One trial followed 63 healthy adults over 64.
-                </dd>
-              </div>
-              <div>
-                <dt>How it was tested</dt>
-                <dd>
-                  Three of these four studies assigned people to groups at
-                  random.
-                </dd>
-              </div>
-              <div>
-                <dt>What it doesn’t show</dt>
-                <dd>
-                  Most of this work is about recovery after an injury. One trial
-                  in healthy older adults is a start, not an answer.
-                </dd>
-              </div>
-            </dl>
-            <details class="hb-sources">
-              <summary>Sources (4)</summary>
-              <ol>
-                <li>
-                  Efrati S, Fishlev G, Bechor Y, et al. (2013). Hyperbaric
-                  oxygen induces late neuroplasticity in post stroke patients:
-                  randomized, prospective trial. <i>PLoS ONE</i>, 8(1).
-                  <a
-                    href="https://doi.org/10.1371/journal.pone.0053716"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >10.1371/journal.pone.0053716</a
-                  >
-                </li>
-                <li>
-                  Boussi-Gross R, Golan H, Fishlev G, et al. (2013). Hyperbaric
-                  oxygen therapy can improve post concussion syndrome years
-                  after mild traumatic brain injury: randomized prospective
-                  trial. <i>PLoS ONE</i>, 8(11).
-                  <a
-                    href="https://doi.org/10.1371/journal.pone.0079995"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >10.1371/journal.pone.0079995</a
-                  >
-                </li>
-                <li>
-                  Tal S, Hadanny A, Sasson E, et al. (2017). Hyperbaric oxygen
-                  therapy can induce angiogenesis and regeneration of nerve
-                  fibers in traumatic brain injury patients.
-                  <i>Front Hum Neurosci</i>, 11:508.
-                  <a
-                    href="https://doi.org/10.3389/fnhum.2017.00508"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >10.3389/fnhum.2017.00508</a
-                  >
-                </li>
-                <li>
-                  Hadanny A, Daniel-Kotovsky M, Suzin G, et al. (2020).
-                  Cognitive enhancement of healthy older adults using hyperbaric
-                  oxygen: a randomized controlled trial.
-                  <i>Aging (Albany NY)</i>, 12(13).
-                  <a
-                    href="https://doi.org/10.18632/aging.103571"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >10.18632/aging.103571</a
-                  >
-                </li>
-              </ol>
-            </details>
-          </div>
+          <dl class="hb-facts">
+            <div>
+              <dt>Who was studied</dt>
+              <dd>
+                Mostly people months or years after a stroke or a concussion.
+                One trial followed 63 healthy adults over 64.
+              </dd>
+            </div>
+            <div>
+              <dt>How it was tested</dt>
+              <dd>
+                Three of these four studies assigned people to groups at random.
+              </dd>
+            </div>
+            <div>
+              <dt>What it doesn’t show</dt>
+              <dd>
+                Most of this work is about recovery after an injury. One trial
+                in healthy older adults is a start, not an answer.
+              </dd>
+            </div>
+          </dl>
+          <details class="hb-sources">
+            <summary>Sources (4)</summary>
+            <ol>
+              <li>
+                Efrati S, Fishlev G, Bechor Y, et al. (2013). Hyperbaric oxygen
+                induces late neuroplasticity in post stroke patients:
+                randomized, prospective trial. <i>PLoS ONE</i>, 8(1).
+                <a
+                  href="https://doi.org/10.1371/journal.pone.0053716"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >10.1371/journal.pone.0053716</a
+                >
+              </li>
+              <li>
+                Boussi-Gross R, Golan H, Fishlev G, et al. (2013). Hyperbaric
+                oxygen therapy can improve post concussion syndrome years after
+                mild traumatic brain injury: randomized prospective trial.
+                <i>PLoS ONE</i>, 8(11).
+                <a
+                  href="https://doi.org/10.1371/journal.pone.0079995"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >10.1371/journal.pone.0079995</a
+                >
+              </li>
+              <li>
+                Tal S, Hadanny A, Sasson E, et al. (2017). Hyperbaric oxygen
+                therapy can induce angiogenesis and regeneration of nerve fibers
+                in traumatic brain injury patients.
+                <i>Front Hum Neurosci</i>, 11:508.
+                <a
+                  href="https://doi.org/10.3389/fnhum.2017.00508"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >10.3389/fnhum.2017.00508</a
+                >
+              </li>
+              <li>
+                Hadanny A, Daniel-Kotovsky M, Suzin G, et al. (2020). Cognitive
+                enhancement of healthy older adults using hyperbaric oxygen: a
+                randomized controlled trial.
+                <i>Aging (Albany NY)</i>, 12(13).
+                <a
+                  href="https://doi.org/10.18632/aging.103571"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >10.18632/aging.103571</a
+                >
+              </li>
+            </ol>
+          </details>
         </article>
         <article class="hb-area" id="area-cellpower">
           <div class="hb-area-claim">
@@ -1788,68 +2355,59 @@
               body’s own antioxidant defences.
             </h3>
           </div>
-          <div>
-            <dl class="hb-facts">
-              <div>
-                <dt>The idea</dt>
-                <dd>
-                  A small, controlled stress that the body adapts to.
-                  Researchers call this hormesis.
-                </dd>
-              </div>
-              <div>
-                <dt>What it rests on</dt>
-                <dd>
-                  A review of the mechanism, and a study that found more stem
-                  cells in the blood after sessions.
-                </dd>
-              </div>
-              <div>
-                <dt>What it doesn’t show</dt>
-                <dd>
-                  The mechanism is plausible. The link to a longer or healthier
-                  life isn’t established.
-                </dd>
-              </div>
-            </dl>
-            <details class="hb-sources">
-              <summary>Sources (2)</summary>
-              <ol>
-                <li>
-                  Hadanny A, Efrati S. (2020). The hyperoxic-hypoxic paradox.
-                  <i>Biomolecules</i>, 10(6):958.
-                  <a
-                    href="https://doi.org/10.3390/biom10060958"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >10.3390/biom10060958</a
-                  >
-                </li>
-                <li>
-                  Thom SR, Bhopale VM, Velazquez OC, et al. (2006). Stem cell
-                  mobilization by hyperbaric oxygen.
-                  <i>Am J Physiol Heart Circ Physiol</i>, 290(4).
-                  <a
-                    href="https://doi.org/10.1152/ajpheart.00888.2005"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >10.1152/ajpheart.00888.2005</a
-                  >
-                </li>
-              </ol>
-            </details>
-          </div>
+          <dl class="hb-facts">
+            <div>
+              <dt>The idea</dt>
+              <dd>
+                A small, controlled stress that the body adapts to. Researchers
+                call this hormesis.
+              </dd>
+            </div>
+            <div>
+              <dt>What it rests on</dt>
+              <dd>
+                A review of the mechanism, and a study that found more stem
+                cells in the blood after sessions.
+              </dd>
+            </div>
+            <div>
+              <dt>What it doesn’t show</dt>
+              <dd>
+                The mechanism is plausible. The link to a longer or healthier
+                life isn’t established.
+              </dd>
+            </div>
+          </dl>
+          <details class="hb-sources">
+            <summary>Sources (2)</summary>
+            <ol>
+              <li>
+                Hadanny A, Efrati S. (2020). The hyperoxic-hypoxic paradox.
+                <i>Biomolecules</i>, 10(6):958.
+                <a
+                  href="https://doi.org/10.3390/biom10060958"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >10.3390/biom10060958</a
+                >
+              </li>
+              <li>
+                Thom SR, Bhopale VM, Velazquez OC, et al. (2006). Stem cell
+                mobilization by hyperbaric oxygen.
+                <i>Am J Physiol Heart Circ Physiol</i>, 290(4).
+                <a
+                  href="https://doi.org/10.1152/ajpheart.00888.2005"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >10.1152/ajpheart.00888.2005</a
+                >
+              </li>
+            </ol>
+          </details>
         </article>
       </div>
-      <div class="hb-bottom-line">
-        <h3>The bottom line</h3>
-        <p>
-          These are early findings at the level of biology, from small studies,
-          many of them by one research group. A longer lifespan, disease
-          prevention in healthy people, and reversal of aging haven’t been
-          proven.
-        </p>
-      </div>
+    </div>
+    <div class="hb-wrap">
       <p class="hb-note hb-nlm">
         Many of these studies are indexed in PubMed by the National Library of
         Medicine. Being indexed there does not imply endorsement by NLM or the
@@ -1857,27 +2415,78 @@
         endorsement of any specific outcome.
       </p>
     </div>
-  </section>
-
-  <section class="hb-fits" id="fits" aria-labelledby="hbot-fits-title">
-    <div class="hb-wrap hb-fits-grid">
-      <div>
-        <h2 id="hbot-fits-title">Where this fits, plainly.</h2>
-        <div class="hb-prose">
+    <div class="hb-inset">
+      <div class="hb-bottom-line">
+        <picture>
+          <source
+            media="(max-width: 767px)"
+            srcset="/images/hbot/lake-tall-900.webp"
+            width="900"
+            height="1524"
+          />
+          <img
+            src="/images/hbot/lake-2400.webp"
+            srcset="
+              /images/hbot/lake-1600.webp 1600w,
+              /images/hbot/lake-2400.webp 2400w
+            "
+            sizes="96vw"
+            width="2400"
+            height="1283"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+        <div>
+          <h3>The bottom line</h3>
           <p>
-            HBOT is a well-established treatment for a specific set of medical
-            conditions. Its use for longevity, healthy aging and wellness is
-            newer. That use is still being researched, and Health Canada has not
-            approved it.
-          </p>
-          <p>
-            We offer it as a wellness service. It is not a covered medical
-            treatment and it is not billed to OHIP. Most people pay privately.
-            Some employer HSA plans may apply.
+            These are early findings at the level of biology, from small
+            studies, many of them by one research group.
+            <b
+              >A longer lifespan, disease prevention in healthy people, and
+              reversal of aging haven’t been proven.</b
+            >
           </p>
         </div>
       </div>
-      <div class="oh-panel hb-established">
+    </div>
+  </section>
+
+  <section class="hb-fits" id="fits" aria-labelledby="hbot-fits-title">
+    <div class="hb-wrap hb-head">
+      <h2 id="hbot-fits-title">Where this fits, plainly.</h2>
+      <div class="hb-prose">
+        <p class="hb-lead">
+          HBOT is a well-established treatment for a specific set of medical
+          conditions. Its use for longevity, healthy aging and wellness is
+          newer. That use is still being researched, and Health Canada has not
+          approved it.
+        </p>
+        <p>
+          We offer it as a wellness service. It is not a covered medical
+          treatment and it is not billed to OHIP. Most people pay privately.
+          Some employer HSA plans may apply.
+        </p>
+      </div>
+    </div>
+    <div class="hb-inset hb-over hb-over--right">
+      <figure class="hb-shot">
+        <img
+          src="/images/hbot/panel.webp"
+          srcset="
+            /images/hbot/panel-900.webp  900w,
+            /images/hbot/panel.webp     1448w
+          "
+          sizes="(min-width: 1024px) 900px, 100vw"
+          width="1448"
+          height="1086"
+          alt="A made-up bed inside a chamber, above a panel of pressure gauges and a handset"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+      <div class="hb-card hb-established">
         <h3>Where HBOT is an established treatment</h3>
         <ul>
           <li>Non-healing and diabetic wounds</li>
@@ -1945,59 +2554,61 @@
   </section>
 
   <section class="hb-who" id="clinic" aria-labelledby="hbot-who-title">
-    <div class="hb-wrap">
-      <div class="hb-who-grid">
-        <figure class="hb-who-photo">
-          <img
-            src="/images/hbot/panel.webp"
-            srcset="
-              /images/hbot/panel-900.webp  900w,
-              /images/hbot/panel.webp     1448w
-            "
-            sizes="(min-width: 1024px) 560px, 100vw"
-            width="1448"
-            height="1086"
-            alt="A made-up bed inside a chamber, above a panel of pressure gauges and a handset"
-            loading="lazy"
-            decoding="async"
-          />
-        </figure>
+    <div class="hb-inset hb-who-stage">
+      <figure class="hb-shot">
+        <img
+          src="/images/hbot/room.webp"
+          srcset="/images/hbot/room-900.webp 900w, /images/hbot/room.webp 1448w"
+          sizes="96vw"
+          width="1448"
+          height="1086"
+          alt="A bright room with a row of hyperbaric chambers: clear barrels on cream bases, each with a round door"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+      <div class="hb-card hb-who-card">
         <div>
           <h2 id="hbot-who-title">Who runs your sessions.</h2>
           <p class="hb-lead">
             A physician at our partner hyperbaric clinic. Your primary care
             providers at Optimal have no part in this program.
           </p>
-          <div class="hb-roles">
-            <div>
-              <h3>The hyperbaric physician</h3>
-              <ul>
-                <li>Screens you</li>
-                <li>Sets your protocol</li>
-                <li>Supervises every session</li>
-                <li>Holds clinical responsibility</li>
-              </ul>
-            </div>
-            <div>
-              <h3>Your providers at Optimal</h3>
-              <ul class="is-not">
-                <li>Don’t support or recommend it</li>
-                <li>Don’t plan or manage your program</li>
-                <li>Don’t review your results</li>
-              </ul>
-            </div>
-          </div>
           <p>
             Optimal makes the introduction. Whether HBOT suits you is a question
             for the hyperbaric physician.
           </p>
         </div>
-      </div>
-      <div class="hb-wait" id="eligibility">
-        <div>
-          <h2>Who should not, or should wait.</h2>
-          <p>Everyone is screened for these. This is not a complete list.</p>
+        <div class="hb-roles">
+          <div>
+            <h3>The hyperbaric physician</h3>
+            <ul>
+              <li>Screens you</li>
+              <li>Sets your protocol</li>
+              <li>Supervises every session</li>
+              <li>Holds clinical responsibility</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Your providers at Optimal</h3>
+            <ul class="is-not">
+              <li>Don’t support or recommend it</li>
+              <li>Don’t plan or manage your program</li>
+              <li>Don’t review your results</li>
+            </ul>
+          </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hb-wait" id="eligibility" aria-labelledby="hbot-wait-title">
+    <div class="hb-wrap hb-wait-grid">
+      <div class="hb-wait-list">
+        <h2 id="hbot-wait-title">Who should not, or should wait.</h2>
+        <p class="hb-lead">
+          Everyone is screened for these. This is not a complete list.
+        </p>
         <ul class="oh-list">
           <li>
             <div>
@@ -2026,6 +2637,47 @@
             </div>
           </li>
         </ul>
+      </div>
+      <div class="hb-ready">
+        <figure class="hb-shot">
+          <img
+            src="/images/hbot/cotton-1200.webp"
+            srcset="
+              /images/hbot/cotton-800.webp   800w,
+              /images/hbot/cotton-1200.webp 1200w
+            "
+            sizes="(min-width: 1024px) 640px, 100vw"
+            width="1200"
+            height="1187"
+            alt="Folded cotton clothes on an oak bench, beside a tray holding a watch, a ring and keys"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+        <dl class="hb-card hb-after">
+          <div>
+            <dt>Before anything is booked</dt>
+            <dd>
+              A medical screening. The physician reviews your history before any
+              session is booked.
+            </dd>
+          </div>
+          <div>
+            <dt>Common, mild effects</dt>
+            <dd>
+              Temporary ear or sinus pressure, and lightheadedness. Less common
+              effects, including temporary changes in near vision, are discussed
+              on your call.
+            </dd>
+          </div>
+          <div>
+            <dt>Across the series</dt>
+            <dd>
+              The team at the hyperbaric clinic tracks how you tolerate each
+              session.
+            </dd>
+          </div>
+        </dl>
       </div>
     </div>
   </section>
@@ -2104,11 +2756,36 @@
   </section>
 
   <section class="hb-close" id="book" aria-labelledby="hbot-book-title">
-    <div class="hb-wrap">
-      <div class="oh-stand oh-panel">
-        <div class="oh-stand__words">
+    <div class="hb-inset">
+      <div class="hb-close-stage">
+        <picture>
+          <source
+            media="(max-width: 767px)"
+            srcset="
+              /images/hbot/light-tall-750.webp   750w,
+              /images/hbot/light-tall-1100.webp 1100w
+            "
+            sizes="96vw"
+            width="1100"
+            height="1968"
+          />
+          <img
+            src="/images/hbot/light-2400.webp"
+            srcset="
+              /images/hbot/light-1600.webp 1600w,
+              /images/hbot/light-2400.webp 2400w
+            "
+            sizes="96vw"
+            width="2400"
+            height="1732"
+            alt="A woman at rest inside a clear chamber, hands folded, with morning light on the wall behind her"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+        <div class="hb-close-copy">
           <h2 id="hbot-book-title">Curious whether HBOT is right for you?</h2>
-          <p>
+          <p class="hb-lead">
             Start with a conversation. No obligation, no pressure. Just a clear
             look at the evidence and whether a program makes sense for you.
           </p>
@@ -2121,17 +2798,9 @@
             >Book an info call</a
           >
         </div>
-        <div class="oh-stand__photo">
-          <img
-            src="/images/hbot/room-900.webp"
-            width="900"
-            height="675"
-            alt=""
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
       </div>
+    </div>
+    <div class="hb-wrap">
       <div class="hb-disclosure">
         <p>
           Hyperbaric oxygen therapy is offered as an investigational longevity
@@ -2139,6 +2808,11 @@
           aging, and it is not OHIP-covered. Treatment is delivered and
           administered by a physician (MD) at our partner hyperbaric clinic.
           This page is for information only and is not medical advice.
+        </p>
+        <p>
+          The photographs of the room and the gauges are real. The people, the
+          still life, the lake and the pictures of cells are illustrative, and
+          the chamber you scroll through is a 3-D model.
         </p>
       </div>
     </div>
