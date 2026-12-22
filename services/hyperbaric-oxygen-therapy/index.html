@@ -41,9 +41,9 @@
     
     <noscript></noscript>
     <!-- End Facebook Pixel Code -->
-    <script type="module" crossorigin src="/assets/main-CqzuCieY.js"></script>
+    <script type="module" crossorigin src="/assets/main-DXX2DmYg.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="stylesheet" crossorigin href="/assets/main-CZOp2ITx.css">
+    <link rel="stylesheet" crossorigin href="/assets/main-BGCuvIn8.css">
       <link data-prerender-head rel="canonical" href="https://www.beoptimal.ca/services/hyperbaric-oxygen-therapy">
     <meta data-prerender-head property="og:title" content="Hyperbaric Oxygen Therapy - Optimal Health">
     <meta data-prerender-head property="og:description" content="Explore physician-supervised hyperbaric oxygen therapy through Optimal. Learn about the protocol, published research, and screening, then book an info call.">
@@ -63,12 +63,12 @@
 
    Led by pictures. A person at rest; a chamber to scroll through; oxygen
    flooding into the blood and leaving it; four things researchers have looked
-   at, each an ink drawing that opens; the page's one claim, over a lake; two
-   steps, in two real rooms.
+   at, each a film that opens on its own research; the page's one claim, over a
+   lake; and five steps, cut from two real rooms.
 
    The clinic voice: Castoro headings in ink, upright, no coloured word. Cream
-   ground, one ring, round "quiet". Orange is the fall in oxygen and the ink
-   of the four drawings: one colour.
+   ground, one ring, round "quiet". Orange is the fall in oxygen. The four
+   films keep the colours of the stains they imitate, on black.
 
    The .oh- classes are the design system's own (components.css, patterns.css,
    v2.0 draft), copied here and scoped, because the site does not load it yet.
@@ -267,8 +267,7 @@
     transform: rotate(-4deg) scale(1.045, 1.075);
   }
 }
-.hbot-page .oh-link,
-.hbot-page .hb-sources a {
+.hbot-page .oh-link {
   color: var(--go);
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -308,16 +307,6 @@
   box-shadow:
     0 1px 2px rgb(15 31 12 / 6%),
     0 24px 60px -24px rgb(15 31 12 / 28%);
-}
-.hb-shot {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--round);
-}
-.hb-shot img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 .hbot-page .oh-btn--clear {
   background: rgb(255 252 247 / 82%);
@@ -1093,141 +1082,488 @@
 .hb-evidence {
   padding-top: var(--gap);
 }
-.hb-areas {
-  margin-top: clamp(32px, 4vw, 56px);
+/* one line, as wide as the page */
+.hb-evidence .hb-head {
+  display: block;
 }
-/* Four pictures in the manner of a fluorescence microscope. Picture and card are the
-   same black, so the words can stand on the empty part. Their foot padding is the
-   height of what is shown, so the two can't meet. */
+@media (min-width: 760px) {
+  .hb-evidence .hb-head > div {
+    container-type: inline-size;
+  }
+  .hb-evidence .hb-head h2 {
+    font-size: 6.86cqw;
+    white-space: nowrap;
+  }
+}
+.hb-areas {
+  --card: #06070a;
+  --g: 10px;
+  --soft: rgb(255 252 247 / 74%);
+
+  margin-top: clamp(28px, 3.4vw, 48px);
+}
+
+/* Four films in the manner of a fluorescence microscope. Each is a <details>
+   and only one opens at a time (they share a name). The film keeps to the
+   lower part of its picture, so the words stand on black. */
 .hb-area-row {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--g);
 }
 .hb-area {
-  display: grid;
+  position: relative;
+  grid-column: span 3;
   overflow: hidden;
   border-radius: 18px;
-  background: #06070a;
+  background: var(--card);
   color: var(--cream);
 }
-.hb-area > * {
-  grid-area: 1 / 1;
+#area-cells {
+  --tint: #9cc9ff;
 }
-.hb-area img {
-  display: block;
-  align-self: end;
+#area-tissue {
+  --tint: #8fe3b0;
+}
+#area-brain {
+  --tint: #f0a8ec;
+}
+#area-cellpower {
+  --tint: #ffb48a;
+}
+.hb-area summary {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: clamp(312px, 88vw, 440px);
+  padding: 18px 14px 14px;
+  list-style: none;
+  cursor: pointer;
+}
+.hb-area summary::-webkit-details-marker {
+  display: none;
+}
+.hbot-page .hb-area :focus-visible {
+  border-radius: 14px;
+  outline-color: var(--cream);
+  outline-offset: -6px;
+}
+.hb-area summary > :is(img, video) {
+  position: absolute;
+  inset: auto 0 0;
   width: 100%;
-  height: auto;
-  -webkit-mask-image: linear-gradient(transparent 17%, #000 42%);
-  mask-image: linear-gradient(transparent 17%, #000 42%);
+  height: 82%;
+  object-fit: cover;
+  object-position: 50% 100%;
+  -webkit-mask-image: linear-gradient(transparent 14%, #000 44%);
+  mask-image: linear-gradient(transparent 14%, #000 44%);
 }
-.hb-area-words {
+.hb-area summary > video {
+  opacity: 0;
+  transition: opacity 500ms linear;
+}
+.hb-area summary > video.is-on {
+  opacity: 1;
+}
+/* the foot goes dark, for the words that open the card */
+.hb-area summary::before {
+  content: '';
+  position: absolute;
   z-index: 1;
-  padding: 18px 14px 106%;
+  inset: auto 0 -1px;
+  height: 120px;
+  background: linear-gradient(transparent, rgb(6 7 10 / 90%) 74%, var(--card));
 }
-.hb-area h3 {
-  font-size: clamp(18px, 5.4vw, 21px);
+.hb-area summary > :is(h3, span) {
+  position: relative;
+  z-index: 2;
+}
+.hbot-page .hb-area h3 {
+  font-size: clamp(19px, 5.6vw, 22px);
   line-height: 1.1;
 }
-.hb-area p {
+.hb-area-line {
   margin-top: 8px;
   font-size: 16px;
   line-height: 1.35;
   text-wrap: pretty;
 }
-@media (min-width: 600px) {
-  .hb-area-words {
-    padding: 24px 24px 104%;
+.hb-area-open {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+/* a plus, which turns into a cross */
+.hb-area-open::after {
+  content: '';
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background:
+    linear-gradient(currentColor, currentColor) 50% / 100% 2px no-repeat,
+    linear-gradient(currentColor, currentColor) 50% / 2px 100% no-repeat;
+  transition: transform 500ms var(--out);
+}
+.hb-area[open] .hb-area-open::after {
+  transform: rotate(135deg);
+}
+.hb-area[open] .hb-area-open span {
+  display: none;
+}
+.hb-area[open] .hb-area-open::before {
+  content: 'Close';
+}
+
+/* What was found, and the papers it was found in. */
+.hb-area-study {
+  padding: 26px 20px 10px;
+}
+.hbot-page .hb-area-study h4 {
+  margin: 0;
+  color: var(--tint);
+  font-family: var(--serif);
+  font-size: clamp(27px, 2.3vw, 34px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+.hb-area-study p {
+  margin-top: 12px;
+  font-size: 17px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.hb-area-study ol {
+  margin-top: 22px;
+}
+.hb-area-study a {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  row-gap: 6px;
+  padding: 16px 0;
+  border-top: 1px solid rgb(255 252 247 / 18%);
+  color: inherit;
+  font-size: 16px;
+  line-height: 1.38;
+  text-decoration: none;
+}
+.hb-area-study b {
+  color: var(--tint);
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.05;
+}
+.hb-area-study strong {
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgb(255 252 247 / 34%);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-wrap: pretty;
+}
+.hb-area-study a > span {
+  grid-column: 2;
+  color: var(--soft);
+  font-size: 15px;
+}
+@media (hover: hover) {
+  .hb-area-study a:hover strong {
+    text-decoration-color: currentColor;
   }
-  .hb-area h3 {
+}
+/* the research arrives line by line */
+@media (prefers-reduced-motion: no-preference) {
+  .hb-area[open] .hb-area-study > :is(h4, p),
+  .hb-area[open] .hb-area-study li {
+    animation: hb-arrive 520ms var(--out) backwards;
+  }
+  .hb-area[open] .hb-area-study > h4 {
+    animation-delay: 140ms;
+  }
+  .hb-area[open] .hb-area-study > p {
+    animation-delay: 190ms;
+  }
+  .hb-area[open] .hb-area-study li {
+    animation-delay: calc(250ms + var(--i, 0) * 60ms);
+  }
+  .hb-area-study li:nth-child(2) {
+    --i: 1;
+  }
+  .hb-area-study li:nth-child(3) {
+    --i: 2;
+  }
+  .hb-area-study li:nth-child(4) {
+    --i: 3;
+  }
+}
+@keyframes hb-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+/* On a phone or a tablet the open card takes the full width, and the other
+   three stand over it in a row, to choose from. enhance.ts moves them there. */
+@media (max-width: 1199px) {
+  .hb-area-row:has(> [open]) > :not([open]) {
+    grid-column: span 2;
+  }
+  .hb-area-row > [open] {
+    grid-column: 1 / -1;
+    order: 1;
+  }
+  .hb-area-row > [open] summary {
+    height: 340px;
+    padding: 22px 20px 18px;
+  }
+  .hb-area-row:has(> [open]) summary > :is(img, video) {
+    height: 100%;
+  }
+  .hb-area-row > [open] summary > :is(img, video) {
+    object-position: 50% 82%;
+    -webkit-mask-image: linear-gradient(transparent 14%, #000 56%);
+    mask-image: linear-gradient(transparent 14%, #000 56%);
+  }
+  .hbot-page .hb-area[open] h3 {
+    font-size: 32px;
+  }
+  .hb-area[open] .hb-area-line {
+    max-width: 26ch;
+    font-size: 17px;
+  }
+  .hb-area-row:has(> [open]) > :not([open]) summary {
+    height: 168px;
+    padding: 12px 9px;
+  }
+  .hb-area-row:has(> [open]) > :not([open]) summary::before {
+    content: none;
+  }
+  .hb-area-row:has(> [open]) > :not([open]) h3 {
+    font-size: 15px;
+    letter-spacing: -0.03em;
+  }
+  .hb-area-row:has(> [open]) > :not([open]) :is(.hb-area-line, .hb-area-open) {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+}
+@media (min-width: 600px) {
+  .hb-area summary {
+    height: 540px;
+    padding: 26px 24px 22px;
+  }
+  .hb-area summary > :is(img, video) {
+    height: 100%;
+  }
+  .hbot-page .hb-area h3 {
     font-size: 30px;
   }
-  .hb-area p {
+  .hb-area-line {
     max-width: 24ch;
+    margin-top: 10px;
     font-size: 18px;
+  }
+  .hb-area-open {
+    font-size: 17px;
   }
 }
 @media (min-width: 900px) {
   .hb-area-row {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(10px, 1vw, 16px);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
   }
-  .hb-area {
-    border-radius: 22px;
+  .hb-area summary {
+    height: 470px;
+    padding: 22px 20px 20px;
   }
-  .hb-area-words {
-    padding: clamp(20px, 1.8vw, 28px) clamp(18px, 1.7vw, 26px) 106%;
+  .hbot-page .hb-area h3 {
+    font-size: 25px;
   }
-  .hb-area h3 {
-    font-size: clamp(22px, 2.1vw, 32px);
-  }
-  .hb-area p {
-    margin-top: 10px;
-    font-size: clamp(16px, 1.25vw, 18px);
+  .hb-area-line {
+    font-size: 17px;
   }
 }
-.hb-areas > .hb-sources {
-  margin-top: 20px;
+/* a tablet: the film stands beside its research */
+@media (min-width: 700px) and (max-width: 1199px) {
+  .hb-area-row:has(> [open]) > :not([open]) {
+    grid-column: span 2;
+  }
+  .hb-area-row > [open] summary {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 36%;
+    height: auto;
+  }
+  .hb-area-row > [open] .hb-area-study {
+    min-height: 520px;
+    margin-left: 36%;
+    padding: 34px 32px 14px;
+  }
+  .hb-area-row > [open] summary > :is(img, video) {
+    object-position: 50% 100%;
+  }
+  .hb-area-row:has(> [open]) > :not([open]) h3 {
+    font-size: 20px;
+  }
+  .hb-area-row:has(> [open]) > :not([open]) summary > :is(img, video) {
+    -webkit-mask-image: linear-gradient(transparent 12%, #000 72%);
+    mask-image: linear-gradient(transparent 12%, #000 72%);
+  }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  .hb-area-row:has(> [open]) > :not([open]) {
+    grid-column: span 4;
+  }
 }
 
-/* The studies: a row that opens. */
-.hb-sources summary {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 64px;
-  list-style: none;
-  color: var(--go);
-  font-weight: 600;
-  cursor: pointer;
+/* On a wide screen the row is one strip. The open card widens to show its
+   research, and the others draw in to slips of film with their names turned. */
+@media (min-width: 1200px) {
+  .hb-areas > div {
+    container-type: inline-size;
+  }
+  .hb-areas {
+    --g: clamp(10px, 1vw, 16px);
+    --slip: clamp(66px, 5.6vw, 80px);
+    --film: clamp(276px, 26cqw, 400px);
+    --tall: clamp(620px, 50vw, 730px);
+  }
+  .hb-area-row {
+    display: flex;
+    min-height: var(--tall);
+  }
+  .hb-area {
+    flex: 1 1 0;
+    min-width: 0;
+    border-radius: 22px;
+    transition: flex 620ms cubic-bezier(0.3, 0.8, 0.2, 1);
+  }
+  .hb-area summary {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 100%;
+    max-width: var(--film);
+    height: auto;
+    padding: clamp(22px, 2vw, 30px) clamp(20px, 1.8vw, 28px);
+  }
+  .hbot-page .hb-area h3 {
+    font-size: clamp(25px, 2.15vw, 32px);
+    white-space: nowrap;
+  }
+  .hb-area-line {
+    /* the words keep their lines while the card changes width */
+    width: calc(var(--film) - 56px);
+    max-width: 24ch;
+    font-size: clamp(17px, 1.25vw, 18px);
+  }
+  /* beside its research the film fades out to the side as well */
+  .hb-area[open] summary > :is(img, video) {
+    -webkit-mask-image: linear-gradient(transparent 14%, #000 44%),
+      linear-gradient(90deg, #000 72%, transparent);
+    mask-image: linear-gradient(transparent 14%, #000 44%),
+      linear-gradient(90deg, #000 72%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  .hb-area-row:not(:has(> [open])) > .hb-area:hover {
+    flex-grow: 1.14;
+  }
+  .hb-area-row:has(> [open]) > :not([open]) {
+    flex: 0 0 var(--slip);
+  }
+  .hb-area-row:has(> [open]) > :not([open]):hover {
+    flex-basis: calc(var(--slip) + 22px);
+  }
+  .hb-area-row:has(> [open]) > :not([open]) summary {
+    padding: 24px 0;
+  }
+  .hb-area-row:has(> [open]) > :not([open]) h3 {
+    align-self: center;
+    font-size: 27px;
+    line-height: 1;
+    writing-mode: vertical-rl;
+    animation: hb-turn 420ms 160ms var(--out) backwards;
+  }
+  .hb-area-row:has(> [open]) > :not([open]) .hb-area-line {
+    display: none;
+  }
+  .hb-area-row:has(> [open]) > :not([open]) .hb-area-open {
+    justify-content: center;
+  }
+  .hb-area-row:has(> [open]) > :not([open]) .hb-area-open span {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+  .hb-area-study {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: calc(100cqw - var(--film) - 3 * (var(--slip) + var(--g)));
+    min-height: var(--tall);
+    margin-left: var(--film);
+    padding: 28px clamp(24px, 2.9vw, 56px);
+  }
+  .hb-area-study p {
+    max-width: 62ch;
+    font-size: 18px;
+  }
+  .hb-area-study a {
+    grid-template-columns: 76px minmax(0, 1fr);
+    row-gap: 3px;
+    padding: 13px 0;
+    font-size: 17px;
+  }
+  .hb-area-study b {
+    font-size: 25px;
+  }
 }
-.hb-sources summary::-webkit-details-marker {
+@keyframes hb-turn {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hb-area,
+  .hbot-page .hb-area h3,
+  .hb-area-open::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* the move, where the browser can carry one layout into the next */
+.hb-moving::view-transition-old(root) {
   display: none;
 }
-.hb-sources summary::after,
-.hbot-page .oh-rows summary::after {
-  content: '';
-  width: 9px;
-  height: 9px;
-  border: solid currentColor;
-  border-width: 0 1.5px 1.5px 0;
-  transform: translateY(-2px) rotate(45deg);
-  transition: transform 150ms var(--out);
+.hb-moving::view-transition-new(root) {
+  animation: none;
 }
-.hb-sources[open] summary::after,
-.hbot-page .oh-rows details[open] summary::after {
-  transform: translateY(2px) rotate(-135deg);
+::view-transition-group(.hb-area) {
+  overflow: clip;
+  border-radius: 18px;
+  background: #06070a;
+  animation-duration: 460ms;
+  animation-timing-function: cubic-bezier(0.3, 0.8, 0.2, 1);
 }
-.hb-studies {
-  display: grid;
-  gap: 32px clamp(32px, 5vw, 72px);
-  padding: 10px 0 36px;
-}
-.hb-studies h4 {
-  margin: 0;
-  font-size: 17px;
-  font-weight: 600;
-}
-.hb-studies p {
-  margin-top: 6px;
-  text-wrap: pretty;
-}
-.hb-studies ol {
-  display: grid;
-  gap: 14px;
-  margin-top: 14px;
-}
-.hb-studies li {
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-@media (min-width: 900px) {
-  .hb-studies {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+::view-transition-old(.hb-area),
+::view-transition-new(.hb-area) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+  animation-duration: 300ms;
 }
 
 /* The one thing to say about it all, over water. */
@@ -1267,14 +1603,23 @@
 
 /* ---------- How it works: two places, one line through them ---------- */
 
-/* The rooms are shown whole. Under them runs the page's own line (the one that
-   carries the oxygen), with a stop for each thing that happens, in order. */
+/* Five steps, as steps. The two rooms are cut to a stair, and the page's own
+   line (the one that carries the oxygen) climbs it, with a stop on each tread.
+   A tread's height is --base and so many --rise; the words stand on it. */
 .hb-who {
   padding-top: var(--gap);
 }
 .hb-path {
   --dot: 17px;
   --line: 2.5px;
+  /* between the line and the room under it */
+  --off: 13px;
+  --round: 18px;
+  /* where a column's words begin */
+  --lead: 12px;
+  --base: 178px;
+  --rise: 62px;
+  --g: 0px;
 
   position: relative;
 }
@@ -1282,76 +1627,187 @@
   padding-inline: calc(var(--pad) - var(--inset));
 }
 .hb-flow {
-  margin-top: 30px !important;
   counter-reset: step;
 }
 .hb-flow-step {
   counter-increment: step;
 }
-.hb-flow-step .hb-shot {
-  height: min(104vw, 520px);
+.hb-flow-step + .hb-flow-step {
+  margin-top: 44px;
 }
-.hb-flow-step .hb-shot img {
-  object-position: 50% 58%;
-}
-.hb-flow-step + .hb-flow-step .hb-shot img {
-  object-position: 36% 50%;
-}
-/* on a phone the line runs down the page, from one room to the next */
-.hb-flow-words {
-  --rail: 34px;
-
-  position: relative;
-  padding: 26px 8px 34px calc(var(--pad) - var(--inset) + var(--rail));
-}
-.hb-flow-words::before {
-  content: '';
-  position: absolute;
-  inset: 0 auto 0
-    calc(var(--pad) - var(--inset) + (var(--dot) - var(--line)) / 2);
-  width: var(--line);
-  background: var(--ink);
-  transform-origin: 50% 0;
-}
-.hbot-page .hb-flow-words h3 {
-  font-size: clamp(31px, 3.1vw, 44px);
+.hbot-page .hb-flow-step h3 {
+  padding-left: var(--lead);
+  font-size: clamp(30px, 3.1vw, 44px);
   line-height: 1.05;
   letter-spacing: -0.03em;
 }
-.hb-flow-words h3::before {
+.hbot-page .hb-flow > :first-child h3 {
+  margin-top: 26px;
+}
+.hb-flow-step h3::before {
   content: counter(step) '. ';
 }
-.hb-flow-words li {
+.hb-climb {
+  --n: 2;
+  /* one column, and the place where a riser is cut */
+  --col: calc((100% + var(--g)) / var(--n));
+  --cut: calc(var(--lead) + var(--dot) / 2 + var(--off));
+  --x2: calc(var(--col) + var(--cut));
+  --x3: calc(2 * var(--col) + var(--cut));
+
+  display: grid;
+  align-items: end;
+  margin-top: 18px;
+}
+.hb-climb > * {
+  grid-area: 1 / 1;
+}
+.hb-climb img {
+  width: 100%;
+  height: calc(var(--base) + (var(--n) - 1) * var(--rise));
+  object-fit: cover;
+  object-position: 22% 100%;
+  clip-path: polygon(
+    0 var(--rise),
+    var(--x2) var(--rise),
+    var(--x2) 0,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+  clip-path: shape(
+    from 0 calc(var(--rise) + var(--round)),
+    arc to var(--round) var(--rise) of var(--round) cw,
+    hline to calc(var(--x2) - var(--round)),
+    arc to var(--x2) calc(var(--rise) - var(--round)) of var(--round) ccw,
+    vline to var(--round),
+    arc to calc(var(--x2) + var(--round)) 0 of var(--round) cw,
+    hline to calc(100% - var(--round)),
+    arc to 100% var(--round) of var(--round) cw,
+    vline to calc(100% - var(--round)),
+    arc to calc(100% - var(--round)) 100% of var(--round) cw,
+    hline to var(--round),
+    arc to 0 calc(100% - var(--round)) of var(--round) cw,
+    close
+  );
+}
+.hb-flow-step + .hb-flow-step .hb-climb {
+  --n: 3;
+}
+.hb-flow-step + .hb-flow-step img {
+  object-position: 40% 100%;
+  clip-path: polygon(
+    0 calc(2 * var(--rise)),
+    var(--x2) calc(2 * var(--rise)),
+    var(--x2) var(--rise),
+    var(--x3) var(--rise),
+    var(--x3) 0,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+  clip-path: shape(
+    from 0 calc(2 * var(--rise) + var(--round)),
+    arc to var(--round) calc(2 * var(--rise)) of var(--round) cw,
+    hline to calc(var(--x2) - var(--round)),
+    arc to var(--x2) calc(2 * var(--rise) - var(--round)) of var(--round) ccw,
+    vline to calc(var(--rise) + var(--round)),
+    arc to calc(var(--x2) + var(--round)) var(--rise) of var(--round) cw,
+    hline to calc(var(--x3) - var(--round)),
+    arc to var(--x3) calc(var(--rise) - var(--round)) of var(--round) ccw,
+    vline to var(--round),
+    arc to calc(var(--x3) + var(--round)) 0 of var(--round) cw,
+    hline to calc(100% - var(--round)),
+    arc to 100% var(--round) of var(--round) cw,
+    vline to calc(100% - var(--round)),
+    arc to calc(100% - var(--round)) 100% of var(--round) cw,
+    hline to var(--round),
+    arc to 0 calc(100% - var(--round)) of var(--round) cw,
+    close
+  );
+}
+.hb-climb ul {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  column-gap: var(--g);
+  align-items: end;
+  height: 100%;
+}
+.hb-climb li {
+  --k: 0;
+
   position: relative;
-  margin-top: 16px;
-  font-size: clamp(17px, 1.4vw, 19px);
-  line-height: 1.4;
-  text-wrap: pretty;
+  padding: 0 6px
+    calc(var(--base) + var(--k) * var(--rise) + var(--off) + var(--dot) + 12px)
+    var(--lead);
+  font-size: clamp(16px, 4.3vw, 17px);
+  line-height: 1.32;
+  text-wrap: balance;
+}
+.hb-climb li:nth-child(2) {
+  --k: 1;
+}
+.hb-climb li:nth-child(3) {
+  --k: 2;
 }
 /* a stop */
-.hb-flow-words li::before {
+.hb-climb li::before {
   content: '';
   position: absolute;
-  top: 3px;
-  left: calc(var(--rail) * -1);
+  z-index: 1;
+  bottom: calc(var(--base) + var(--k) * var(--rise) + var(--off));
+  left: var(--lead);
   width: var(--dot);
   height: var(--dot);
   border: 3px solid var(--ink);
   border-radius: 50%;
   background: var(--cream);
 }
+/* along this tread, and up to the next */
+.hb-climb li::after {
+  content: '';
+  position: absolute;
+  bottom: calc(
+    var(--base) + var(--k) * var(--rise) + var(--off) +
+      (var(--dot) - var(--line)) / 2
+  );
+  left: calc(var(--lead) + var(--dot) / 2);
+  width: calc(100% + var(--g) + var(--line) / 2);
+  height: var(--rise);
+  border: solid var(--ink);
+  border-width: 0 var(--line) var(--line) 0;
+  border-bottom-right-radius: 14px;
+}
 /* where the line ends: the ringed dot that rides the oxygen line */
-.hb-flow-step:last-child .hb-flow-words {
-  padding-bottom: 8px;
-}
-.hb-flow-step:last-child .hb-flow-words::before {
-  bottom: 24px;
-}
-.hb-flow-step:last-child li:last-child::before {
+.hb-flow > :last-child li:last-child::before {
   background: var(--ink);
   box-shadow:
     0 0 0 5px var(--cream),
     0 0 0 7.5px var(--ink);
+}
+.hb-flow > :last-child li:last-child::after {
+  content: none;
+}
+@media (max-width: 759px) {
+  /* the first stair's line runs off the page, and on to the second's */
+  .hb-flow > :first-child li:last-child::after {
+    width: calc(100% - var(--lead) - var(--dot) / 2 + var(--inset));
+    height: var(--line);
+    border-width: 0 0 var(--line);
+    border-radius: 0;
+  }
+  .hb-flow > :last-child .hb-climb {
+    position: relative;
+  }
+  .hb-flow > :last-child .hb-climb::before {
+    content: '';
+    grid-area: 1 / 1;
+    width: calc(var(--lead) + var(--inset));
+    height: var(--line);
+    margin: 0 0 calc(var(--base) + var(--off) + (var(--dot) - var(--line)) / 2)
+      calc(var(--inset) * -1);
+    background: var(--ink);
+  }
 }
 .hb-flow-book {
   margin-top: 30px;
@@ -1363,89 +1819,80 @@
 @media (min-width: 760px) {
   .hb-path {
     --g: clamp(12px, 1.4vw, 20px);
-    --head: clamp(92px, 11vw, 172px);
-    --tall: clamp(400px, 43.5vw, 680px);
-    --edge: var(--site-content-gutter, 24px);
+    --round: 24px;
+    --off: 16px;
+    --lead: 0px;
+    --base: clamp(190px, 22.5vw, 330px);
+    --rise: clamp(48px, 5.4vw, 80px);
 
+    display: grid;
     max-width: var(--site-content-max-width, 1440px);
-    padding-inline: var(--edge);
+    padding-inline: var(--site-content-gutter, 24px);
   }
-  /* five columns, one for each stop: two in the first room, three in the second.
-     The title stands on the second, lower, picture. */
+  .hb-path > :is(h2, ol) {
+    grid-area: 1 / 1;
+  }
+  .hbot-page .hb-path > h2 {
+    z-index: 1;
+    align-self: start;
+    padding: 0;
+    font-size: clamp(48px, 7vw, 104px);
+    line-height: 1;
+  }
+  /* one stair, five columns: two in the first room, three in the second */
   .hb-flow {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     column-gap: var(--g);
-    margin-top: 0 !important;
+    align-items: end;
   }
   .hb-flow-step {
+    display: flex;
+    flex-direction: column;
     grid-column: span 2;
   }
   .hb-flow-step + .hb-flow-step {
     grid-column: span 3;
-    padding-top: var(--head);
-  }
-  .hb-flow-step .hb-shot {
-    height: var(--tall);
-  }
-  .hb-flow-step + .hb-flow-step .hb-shot {
-    height: calc(var(--tall) - var(--head));
-  }
-  .hb-flow-step + .hb-flow-step .hb-shot img {
-    object-position: 50% 72%;
-  }
-  .hbot-page .hb-path > h2 {
-    position: absolute;
-    top: calc(var(--head) - 0.36em);
-    left: calc(var(--edge) + (100% - 2 * var(--edge) + var(--g)) * 0.4);
-    padding: 0;
-    font-size: clamp(48px, 6.6vw, 96px);
-    line-height: 1;
-    transform: translateY(-100%);
-  }
-  .hb-flow-words {
-    padding: clamp(22px, 2.2vw, 32px) 0 0;
-  }
-  .hbot-page .hb-flow-words h3 {
-    font-size: clamp(26px, 3.1vw, 44px);
-  }
-  .hb-flow-words ul {
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--g);
-    margin-top: clamp(20px, 2vw, 30px) !important;
-  }
-  .hb-flow-step + .hb-flow-step ul {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .hb-flow-words::before {
-    content: none;
-  }
-  /* the line, across the gap and on to the last stop */
-  .hb-flow-words ul::before {
-    content: '';
-    position: absolute;
-    top: calc((var(--dot) - var(--line)) / 2);
-    left: 0;
-    width: calc(100% + var(--g));
-    height: var(--line);
-    background: var(--ink);
-    transform-origin: 0 50%;
-  }
-  .hb-flow-step + .hb-flow-step ul::before {
-    width: calc((100% + var(--g)) * 2 / 3);
-  }
-  .hb-flow-words li {
     margin-top: 0;
-    padding: 38px 12px 0 0;
   }
-  .hb-flow-words li::before {
-    top: 0;
-    left: 0;
+  .hbot-page .hb-flow-step h3 {
+    order: 1;
+    margin-top: clamp(18px, 1.8vw, 26px) !important;
+    padding: 0;
   }
-  .hb-flow-step:last-child li:last-child::before {
-    left: 6px;
+  .hb-climb {
+    margin-top: 0;
+  }
+  .hb-flow-step + .hb-flow-step .hb-climb {
+  }
+  /* the line climbs from the first room to the second in the space between */
+  .hb-flow-step + .hb-flow-step img {
+    --x2: calc(var(--col) + var(--cut) / var(--n));
+    --x3: calc(2 * var(--x2));
+
+    width: calc(100% - var(--cut));
+    height: calc(var(--base) + 4 * var(--rise));
+    margin-left: var(--cut);
+    object-position: 50% 100%;
+  }
+  .hbot-page .hb-flow-step + .hb-flow-step h3 {
+    padding-left: calc(var(--dot) / 2 + var(--off));
+  }
+  .hb-flow-step + .hb-flow-step li {
+    --k: 2;
+  }
+  .hb-flow-step + .hb-flow-step li:nth-child(2) {
+    --k: 3;
+  }
+  .hb-flow-step + .hb-flow-step li:nth-child(3) {
+    --k: 4;
+  }
+  .hb-climb img {
+    object-position: 30% 100%;
+  }
+  .hb-climb li {
+    padding-right: 14px;
+    font-size: clamp(16px, 1.4vw, 19px);
   }
   .hb-flow-book {
     display: none;
@@ -1485,8 +1932,17 @@
   display: none;
 }
 .hbot-page .oh-rows summary::after {
+  content: '';
   justify-self: center;
-  border-color: var(--muted);
+  width: 9px;
+  height: 9px;
+  border: solid var(--muted);
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 150ms var(--out);
+}
+.hbot-page .oh-rows details[open] summary::after {
+  transform: translateY(2px) rotate(-135deg);
 }
 .hbot-page .oh-rows details > p {
   max-width: 64ch;
@@ -1605,38 +2061,55 @@
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .hb-shot img,
     .hb-bottom-line img,
     .hb-close-stage img {
       animation: hb-drift linear both;
       animation-timeline: view();
     }
-    /* the line under the two rooms is drawn as it comes up the screen */
-    .hb-flow-words::before,
-    .hb-flow-words ul::before {
-      animation: hb-line-down linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 46%;
+    /* the line climbs the stair as it comes up the screen */
+    .hb-flow-step {
+      view-timeline: --stair block;
+    }
+    .hb-climb li::after {
+      animation: hb-climb linear both;
+      animation-timeline: --stair;
+      animation-range: cover 14% cover 27%;
+    }
+    .hb-climb li:nth-child(2)::after {
+      animation-range: cover 27% cover 40%;
     }
     @media (min-width: 760px) {
-      .hb-flow-words ul::before {
-        animation-name: hb-line-along;
-        animation-range: cover 0% cover 6%;
+      .hb-flow {
+        view-timeline: --stair block;
       }
-      .hb-flow-step + .hb-flow-step ul::before {
-        animation-range: cover 6% cover 12%;
+      .hb-flow-step {
+        view-timeline: none;
+      }
+      .hb-climb li::after {
+        animation-range: cover 16% cover 24%;
+      }
+      .hb-climb li:nth-child(2)::after {
+        animation-range: cover 24% cover 32%;
+      }
+      .hb-flow-step + .hb-flow-step li::after {
+        animation-range: cover 32% cover 40%;
+      }
+      .hb-flow-step + .hb-flow-step li:nth-child(2)::after {
+        animation-range: cover 40% cover 48%;
       }
     }
   }
 }
-@keyframes hb-line-down {
+/* along the tread, then up the riser */
+@keyframes hb-climb {
   from {
-    transform: scaleY(0);
+    clip-path: inset(calc(100% - 3px) 100% 0 0);
   }
-}
-@keyframes hb-line-along {
-  from {
-    transform: scaleX(0);
+  70% {
+    clip-path: inset(calc(100% - 16px) 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
   }
 }
 @keyframes hb-drift {
@@ -1903,95 +2376,40 @@
     aria-labelledby="hbot-evidence-title"
   >
     <div class="hb-wrap hb-head">
-      <h2 id="hbot-evidence-title">Potential longevity-related benefits.</h2>
+      <div>
+        <h2 id="hbot-evidence-title">Potential longevity-related benefits.</h2>
+      </div>
     </div>
     <div class="hb-wrap hb-areas">
       <div class="hb-area-row">
-        <article class="hb-area" id="area-cells">
-          <img
-            src="/images/hbot/micro-telomeres-1024.webp"
-            srcset="
-              /images/hbot/micro-telomeres-560.webp   560w,
-              /images/hbot/micro-telomeres-720.webp   720w,
-              /images/hbot/micro-telomeres-1024.webp 1024w
-            "
-            sizes="(min-width: 900px) 22vw, 44vw"
-            width="1024"
-            height="1536"
-            alt=""
-            loading="lazy"
-            decoding="async"
-          />
-          <div class="hb-area-words">
+        <details
+          class="hb-area"
+          id="area-cells"
+          name="hbot-research"
+          data-film="telomeres"
+        >
+          <summary>
+            <img
+              src="/images/hbot/micro-telomeres-1024.webp"
+              srcset="
+                /images/hbot/micro-telomeres-560.webp   560w,
+                /images/hbot/micro-telomeres-720.webp   720w,
+                /images/hbot/micro-telomeres-1024.webp 1024w
+              "
+              sizes="(min-width: 900px) 30vw, 60vw"
+              width="1024"
+              height="1536"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
             <h3>Longer telomeres</h3>
-            <p>In the blood of 35 healthy adults, 64 and older.</p>
-          </div>
-        </article>
-        <article class="hb-area" id="area-tissue">
-          <img
-            src="/images/hbot/micro-collagen-1024.webp"
-            srcset="
-              /images/hbot/micro-collagen-560.webp   560w,
-              /images/hbot/micro-collagen-720.webp   720w,
-              /images/hbot/micro-collagen-1024.webp 1024w
-            "
-            sizes="(min-width: 900px) 22vw, 44vw"
-            width="1024"
-            height="1536"
-            alt=""
-            loading="lazy"
-            decoding="async"
-          />
-          <div class="hb-area-words">
-            <h3>Denser collagen</h3>
-            <p>In skin samples from 13 healthy men.</p>
-          </div>
-        </article>
-        <article class="hb-area" id="area-brain">
-          <img
-            src="/images/hbot/micro-neurons-1024.webp"
-            srcset="
-              /images/hbot/micro-neurons-560.webp   560w,
-              /images/hbot/micro-neurons-720.webp   720w,
-              /images/hbot/micro-neurons-1024.webp 1024w
-            "
-            sizes="(min-width: 900px) 22vw, 44vw"
-            width="1024"
-            height="1536"
-            alt=""
-            loading="lazy"
-            decoding="async"
-          />
-          <div class="hb-area-words">
-            <h3>Gains in attention</h3>
-            <p>On some tests, in a trial of 63 healthy adults.</p>
-          </div>
-        </article>
-        <article class="hb-area" id="area-cellpower">
-          <img
-            src="/images/hbot/micro-mitochondria-1024.webp"
-            srcset="
-              /images/hbot/micro-mitochondria-560.webp   560w,
-              /images/hbot/micro-mitochondria-720.webp   720w,
-              /images/hbot/micro-mitochondria-1024.webp 1024w
-            "
-            sizes="(min-width: 900px) 22vw, 44vw"
-            width="1024"
-            height="1536"
-            alt=""
-            loading="lazy"
-            decoding="async"
-          />
-          <div class="hb-area-words">
-            <h3>Mitochondria</h3>
-            <p>Oxygen cycling appears to nudge how they signal.</p>
-          </div>
-        </article>
-      </div>
-      <details class="hb-sources">
-        <summary>Read the studies (12)</summary>
-        <div class="hb-studies">
-          <div>
+            <span class="hb-area-line"
+              >In the blood of 35 healthy adults, 64 and older.</span
+            >
+            <span class="hb-area-open"><span>The research</span></span>
+          </summary>
+          <div class="hb-area-study">
             <h4>Cellular aging markers</h4>
             <p>
               Longer telomeres and fewer senescent immune cells in the blood of
@@ -2002,43 +2420,82 @@
             </p>
             <ol>
               <li>
-                Hachmo Y, Hadanny A, Abu Hamed R, et al. (2020). Hyperbaric
-                oxygen therapy increases telomere length and decreases
-                immunosenescence in isolated blood cells: a prospective trial.
-                <i>Aging (Albany NY)</i>, 12(22).
                 <a
                   href="https://doi.org/10.18632/aging.202188"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >10.18632/aging.202188</a
+                  ><b>2020</b
+                  ><strong
+                    >Hyperbaric oxygen therapy increases telomere length and
+                    decreases immunosenescence in isolated blood cells: a
+                    prospective trial.</strong
+                  ><span
+                    >Hachmo Y, Hadanny A, Abu Hamed R, et al.
+                    <i>Aging (Albany NY)</i>, 12(22).</span
+                  ></a
                 >
               </li>
               <li>
-                Hadanny A, Forer R, Volodarsky D, et al. (2021). Hyperbaric
-                oxygen therapy induces transcriptome changes in elderly: a
-                prospective trial. <i>Aging (Albany NY)</i>, 13(22).
                 <a
                   href="https://doi.org/10.18632/aging.203709"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >10.18632/aging.203709</a
+                  ><b>2021</b
+                  ><strong
+                    >Hyperbaric oxygen therapy induces transcriptome changes in
+                    elderly: a prospective trial.</strong
+                  ><span
+                    >Hadanny A, Forer R, Volodarsky D, et al.
+                    <i>Aging (Albany NY)</i>, 13(22).</span
+                  ></a
                 >
               </li>
               <li>
-                Ferrucci L, Fabbri E. (2018). Inflammageing: chronic
-                inflammation in ageing, cardiovascular disease, and frailty.
-                Background reading on aging, not a study of HBOT.
-                <i>Nat Rev Cardiol</i>, 15(9).
                 <a
                   href="https://doi.org/10.1038/s41569-018-0064-2"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >10.1038/s41569-018-0064-2</a
+                  ><b>2018</b
+                  ><strong
+                    >Inflammageing: chronic inflammation in ageing,
+                    cardiovascular disease, and frailty.</strong
+                  ><span
+                    >Ferrucci L, Fabbri E. <i>Nat Rev Cardiol</i>, 15(9).
+                    Background reading on aging, not a study of HBOT.</span
+                  ></a
                 >
               </li>
             </ol>
           </div>
-          <div>
+        </details>
+        <details
+          class="hb-area"
+          id="area-tissue"
+          name="hbot-research"
+          data-film="collagen"
+        >
+          <summary>
+            <img
+              src="/images/hbot/micro-collagen-1024.webp"
+              srcset="
+                /images/hbot/micro-collagen-560.webp   560w,
+                /images/hbot/micro-collagen-720.webp   720w,
+                /images/hbot/micro-collagen-1024.webp 1024w
+              "
+              sizes="(min-width: 900px) 30vw, 60vw"
+              width="1024"
+              height="1536"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+            <h3>Denser collagen</h3>
+            <span class="hb-area-line"
+              >In skin samples from 13 healthy men.</span
+            >
+            <span class="hb-area-open"><span>The research</span></span>
+          </summary>
+          <div class="hb-area-study">
             <h4>Tissue and regeneration</h4>
             <p>
               More blood vessels and denser collagen in aging skin: samples from
@@ -2048,39 +2505,77 @@
             </p>
             <ol>
               <li>
-                Hachmo Y, Hadanny A, Mendelovic S, et al. (2021). The effect of
-                hyperbaric oxygen therapy on the pathophysiology of skin aging:
-                a prospective clinical trial. <i>Aging (Albany NY)</i>, 13(22).
                 <a
                   href="https://doi.org/10.18632/aging.203701"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >10.18632/aging.203701</a
+                  ><b>2021</b
+                  ><strong
+                    >The effect of hyperbaric oxygen therapy on the
+                    pathophysiology of skin aging: a prospective clinical
+                    trial.</strong
+                  ><span
+                    >Hachmo Y, Hadanny A, Mendelovic S, et al.
+                    <i>Aging (Albany NY)</i>, 13(22).</span
+                  ></a
                 >
               </li>
               <li>
-                Thom SR. (2011). Hyperbaric oxygen: its mechanisms and efficacy.
-                <i>Plast Reconstr Surg</i>, 127(Suppl 1).
                 <a
                   href="https://doi.org/10.1097/PRS.0b013e3181fbe2bf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >10.1097/PRS.0b013e3181fbe2bf</a
+                  ><b>2011</b
+                  ><strong
+                    >Hyperbaric oxygen: its mechanisms and efficacy.</strong
+                  ><span
+                    >Thom SR. <i>Plast Reconstr Surg</i>, 127(Suppl 1).</span
+                  ></a
                 >
               </li>
               <li>
-                Gill AL, Bell CNA. (2004). Hyperbaric oxygen: its uses,
-                mechanisms of action and outcomes. <i>QJM</i>, 97(7).
                 <a
                   href="https://doi.org/10.1093/qjmed/hch074"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >10.1093/qjmed/hch074</a
+                  ><b>2004</b
+                  ><strong
+                    >Hyperbaric oxygen: its uses, mechanisms of action and
+                    outcomes.</strong
+                  ><span>Gill AL, Bell CNA. <i>QJM</i>, 97(7).</span></a
                 >
               </li>
             </ol>
           </div>
-          <div>
+        </details>
+        <details
+          class="hb-area"
+          id="area-brain"
+          name="hbot-research"
+          data-film="neurons"
+        >
+          <summary>
+            <img
+              src="/images/hbot/micro-neurons-1024.webp"
+              srcset="
+                /images/hbot/micro-neurons-560.webp   560w,
+                /images/hbot/micro-neurons-720.webp   720w,
+                /images/hbot/micro-neurons-1024.webp 1024w
+              "
+              sizes="(min-width: 900px) 30vw, 60vw"
+              width="1024"
+              height="1536"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+            <h3>Gains in attention</h3>
+            <span class="hb-area-line"
+              >On some tests, in a trial of 63 healthy adults.</span
+            >
+            <span class="hb-area-open"><span>The research</span></span>
+          </summary>
+          <div class="hb-area-study">
             <h4>Brain and neuroplasticity</h4>
             <p>
               Changes in brain blood flow, and gains on some tests of attention
@@ -2091,55 +2586,98 @@
             </p>
             <ol>
               <li>
-                Efrati S, Fishlev G, Bechor Y, et al. (2013). Hyperbaric oxygen
-                induces late neuroplasticity in post stroke patients:
-                randomized, prospective trial. <i>PLoS ONE</i>, 8(1).
                 <a
                   href="https://doi.org/10.1371/journal.pone.0053716"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >10.1371/journal.pone.0053716</a
+                  ><b>2013</b
+                  ><strong
+                    >Hyperbaric oxygen induces late neuroplasticity in post
+                    stroke patients: randomized, prospective trial.</strong
+                  ><span
+                    >Efrati S, Fishlev G, Bechor Y, et al. <i>PLoS ONE</i>,
+                    8(1).</span
+                  ></a
                 >
               </li>
               <li>
-                Boussi-Gross R, Golan H, Fishlev G, et al. (2013). Hyperbaric
-                oxygen therapy can improve post concussion syndrome years after
-                mild traumatic brain injury: randomized prospective trial.
-                <i>PLoS ONE</i>, 8(11).
                 <a
                   href="https://doi.org/10.1371/journal.pone.0079995"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >10.1371/journal.pone.0079995</a
+                  ><b>2013</b
+                  ><strong
+                    >Hyperbaric oxygen therapy can improve post concussion
+                    syndrome years after mild traumatic brain injury: randomized
+                    prospective trial.</strong
+                  ><span
+                    >Boussi-Gross R, Golan H, Fishlev G, et al. <i>PLoS ONE</i>,
+                    8(11).</span
+                  ></a
                 >
               </li>
               <li>
-                Tal S, Hadanny A, Sasson E, et al. (2017). Hyperbaric oxygen
-                therapy can induce angiogenesis and regeneration of nerve fibers
-                in traumatic brain injury patients.
-                <i>Front Hum Neurosci</i>, 11:508.
                 <a
                   href="https://doi.org/10.3389/fnhum.2017.00508"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >10.3389/fnhum.2017.00508</a
+                  ><b>2017</b
+                  ><strong
+                    >Hyperbaric oxygen therapy can induce angiogenesis and
+                    regeneration of nerve fibers in traumatic brain injury
+                    patients.</strong
+                  ><span
+                    >Tal S, Hadanny A, Sasson E, et al.
+                    <i>Front Hum Neurosci</i>, 11:508.</span
+                  ></a
                 >
               </li>
               <li>
-                Hadanny A, Daniel-Kotovsky M, Suzin G, et al. (2020). Cognitive
-                enhancement of healthy older adults using hyperbaric oxygen: a
-                randomized controlled trial.
-                <i>Aging (Albany NY)</i>, 12(13).
                 <a
                   href="https://doi.org/10.18632/aging.103571"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >10.18632/aging.103571</a
+                  ><b>2020</b
+                  ><strong
+                    >Cognitive enhancement of healthy older adults using
+                    hyperbaric oxygen: a randomized controlled trial.</strong
+                  ><span
+                    >Hadanny A, Daniel-Kotovsky M, Suzin G, et al.
+                    <i>Aging (Albany NY)</i>, 12(13).</span
+                  ></a
                 >
               </li>
             </ol>
           </div>
-          <div>
+        </details>
+        <details
+          class="hb-area"
+          id="area-cellpower"
+          name="hbot-research"
+          data-film="mitochondria"
+        >
+          <summary>
+            <img
+              src="/images/hbot/micro-mitochondria-1024.webp"
+              srcset="
+                /images/hbot/micro-mitochondria-560.webp   560w,
+                /images/hbot/micro-mitochondria-720.webp   720w,
+                /images/hbot/micro-mitochondria-1024.webp 1024w
+              "
+              sizes="(min-width: 900px) 30vw, 60vw"
+              width="1024"
+              height="1536"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+            <h3>Mito&shy;chondria</h3>
+            <span class="hb-area-line"
+              >Oxygen cycling appears to nudge how they signal.</span
+            >
+            <span class="hb-area-open"><span>The research</span></span>
+          </summary>
+          <div class="hb-area-study">
             <h4>Mitochondria and oxidative signalling</h4>
             <p>
               Oxygen cycling appears to nudge how mitochondria signal, and the
@@ -2150,30 +2688,33 @@
             </p>
             <ol>
               <li>
-                Hadanny A, Efrati S. (2020). The hyperoxic-hypoxic paradox.
-                <i>Biomolecules</i>, 10(6):958.
                 <a
                   href="https://doi.org/10.3390/biom10060958"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >10.3390/biom10060958</a
+                  ><b>2020</b><strong>The hyperoxic-hypoxic paradox.</strong
+                  ><span
+                    >Hadanny A, Efrati S. <i>Biomolecules</i>, 10(6):958.</span
+                  ></a
                 >
               </li>
               <li>
-                Thom SR, Bhopale VM, Velazquez OC, et al. (2006). Stem cell
-                mobilization by hyperbaric oxygen.
-                <i>Am J Physiol Heart Circ Physiol</i>, 290(4).
                 <a
                   href="https://doi.org/10.1152/ajpheart.00888.2005"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >10.1152/ajpheart.00888.2005</a
+                  ><b>2006</b
+                  ><strong>Stem cell mobilization by hyperbaric oxygen.</strong
+                  ><span
+                    >Thom SR, Bhopale VM, Velazquez OC, et al.
+                    <i>Am J Physiol Heart Circ Physiol</i>, 290(4).</span
+                  ></a
                 >
               </li>
             </ol>
           </div>
-        </div>
-      </details>
+        </details>
+      </div>
     </div>
     <div class="hb-inset">
       <div class="hb-bottom-line">
@@ -2210,24 +2751,22 @@
       <h2 id="hbot-who-title">How it works.</h2>
       <ol class="hb-flow">
         <li class="hb-flow-step">
-          <figure class="hb-shot">
+          <h3>Optimal connects</h3>
+          <div class="hb-climb">
             <img
-              src="/images/hbot/front-desk-1000.webp"
+              src="/images/hbot/optimal-front-desk-1400.webp"
               srcset="
-                /images/hbot/front-desk-560.webp   560w,
-                /images/hbot/front-desk-1000.webp 1000w,
-                /images/hbot/front-desk-1600.webp 1600w
+                /images/hbot/optimal-front-desk-800.webp   800w,
+                /images/hbot/optimal-front-desk-1400.webp 1400w,
+                /images/hbot/optimal-front-desk-2400.webp 2400w
               "
-              sizes="(min-width: 760px) 44vw, 96vw"
-              width="1600"
-              height="2001"
+              sizes="(min-width: 760px) 50vw, 122vw"
+              width="2400"
+              height="1350"
               alt="The front desk and waiting lounge at Optimal in Barrie: the Optimal sign on an oak wall, a stone desk, and a small pine growing from a boulder"
               loading="lazy"
               decoding="async"
             />
-          </figure>
-          <div class="hb-flow-words">
-            <h3>Optimal providers</h3>
             <ul>
               <li>An information presentation at our clinic</li>
               <li>
@@ -2237,23 +2776,21 @@
           </div>
         </li>
         <li class="hb-flow-step">
-          <figure class="hb-shot">
+          <h3>Hyperbaric clinic</h3>
+          <div class="hb-climb">
             <img
               src="/images/hbot/room.webp"
               srcset="
                 /images/hbot/room-900.webp  900w,
                 /images/hbot/room.webp     1448w
               "
-              sizes="(min-width: 760px) 60vw, 128vw"
+              sizes="(min-width: 760px) 60vw, 108vw"
               width="1448"
               height="1086"
               alt="A bright room with a row of hyperbaric chambers: clear barrels on white bases, each with a round door"
               loading="lazy"
               decoding="async"
             />
-          </figure>
-          <div class="hb-flow-words">
-            <h3>Hyperbaric clinic</h3>
             <ul>
               <li>Hyperbaric physician consultation</li>
               <li>Safety training</li>
@@ -2411,8 +2948,8 @@
           The photographs of the chamber room and the Optimal front desk are
           real, with light and colour adjusted. Every other picture is an
           illustration: the people at rest, the mountain, the lake and the
-          blood. The four microscope-style pictures are illustrations too, not
-          images from the studies. The chamber you scroll through is a 3-D
+          blood. The four microscope-style films are illustrations too, not
+          footage from the studies. The chamber you scroll through is a 3-D
           model, and its lakeside setting is imagined. Sessions take place
           indoors, at our partner clinic. The oxygen line is schematic, and
           exact parameters are decided with the physician.
