@@ -41,9 +41,9 @@
     
     <noscript></noscript>
     <!-- End Facebook Pixel Code -->
-    <script type="module" crossorigin src="/assets/main-BuZq64pt.js"></script>
+    <script type="module" crossorigin src="/assets/main-DeOcWIt4.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="stylesheet" crossorigin href="/assets/main-D6uPZ_HU.css">
+    <link rel="stylesheet" crossorigin href="/assets/main-Bv7jEnvS.css">
       <link data-prerender-head rel="canonical" href="https://www.beoptimal.ca/services/hyperbaric-oxygen-therapy">
     <meta data-prerender-head property="og:title" content="Hyperbaric Oxygen Therapy - Optimal Health">
     <meta data-prerender-head property="og:description" content="Explore physician-supervised hyperbaric oxygen therapy through Optimal. Learn about the protocol, published research, and screening, then book an info call.">
@@ -1553,6 +1553,7 @@
   object-position: 50% 100%;
 }
 /* the water, moving (water.ts) */
+.hb-close-stage canvas,
 .hb-bottom-line canvas {
   position: absolute;
   inset: auto 0 0;
@@ -2064,7 +2065,7 @@
   display: grid;
   overflow: hidden;
   border-radius: var(--round);
-  background: #cbd5c4;
+  background: #dfe7ee;
 }
 .hb-close-stage picture,
 .hb-bottom-line picture {
@@ -2084,7 +2085,7 @@
   justify-items: start;
   align-content: start;
   gap: 18px;
-  padding: 40px var(--pad) min(82vw, 560px);
+  padding: 40px var(--pad) min(98vw, 620px);
 }
 .hb-close-copy h2 {
   max-width: 7.4em;
@@ -2138,25 +2139,6 @@
   /* the long one stands beside the two short ones */
   .hb-disclosure p:nth-child(2) {
     grid-area: 1 / 2 / span 2;
-  }
-}
-
-/* ---------- Photographs drift a little inside their frames ---------- */
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .hb-close-stage img {
-      animation: hb-drift linear both;
-      animation-timeline: view();
-    }
-  }
-}
-@keyframes hb-drift {
-  from {
-    transform: scale(1.09) translateY(-2.6%);
-  }
-  to {
-    transform: scale(1.09) translateY(2.6%);
   }
 }
 
@@ -2946,28 +2928,28 @@
 
   <section class="hb-close" id="book" aria-labelledby="hbot-book-title">
     <div class="hb-inset">
-      <div class="hb-close-stage">
+      <div class="hb-close-stage" data-water="afloat">
         <picture>
           <source
             media="(max-width: 767px)"
             srcset="
-              /images/hbot/light-tall-750.webp   750w,
-              /images/hbot/light-tall-1100.webp 1100w
+              /images/hbot/afloat-tall-750.webp   750w,
+              /images/hbot/afloat-tall-1100.webp 1100w
             "
             sizes="(max-width: 700px) 56vw, 96vw"
             width="1100"
-            height="1948"
+            height="2229"
           />
           <img
-            src="/images/hbot/light-2400.webp"
+            src="/images/hbot/afloat-2400.webp"
             srcset="
-              /images/hbot/light-1600.webp 1600w,
-              /images/hbot/light-2400.webp 2400w
+              /images/hbot/afloat-1600.webp 1600w,
+              /images/hbot/afloat-2400.webp 2400w
             "
             sizes="96vw"
             width="2400"
-            height="1346"
-            alt="A woman at rest inside a clear chamber, eyes closed, hands folded"
+            height="1485"
+            alt="A woman at rest in a clear chamber that floats on a still lake, eyes closed, hands folded"
             loading="lazy"
             decoding="async"
           />
